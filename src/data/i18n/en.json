@@ -9,7 +9,17 @@
     "expandRail": "Expand navigation rail",
     "collapseRail": "Collapse navigation rail",
     "primaryNavLabel": "Primary navigation",
-    "mobileNavLabel": "Mobile navigation"
+    "mobileNavLabel": "Mobile navigation",
+    "footerNavLabel": "Footer navigation",
+    "sidebarLabel": "Site sidebar"
+  },
+  "meta": {
+    "homeTitle": "{name} — Principal & Lead Full-Stack Developer",
+    "pageTitle": "{page} — {name}"
+  },
+  "a11y": {
+    "opensInNewTab": "(opens in a new tab)",
+    "pageLoaded": "{title} page loaded"
   },
   "controls": {
     "paletteTitle": "Dynamic M3 Palette",
@@ -17,9 +27,13 @@
     "switchToDark": "Switch to dark theme",
     "switchToLight": "Switch to light theme",
     "switchLanguage": "Switch language",
+    "switchLanguageTo": "Switch language to {name}",
     "paletteSwitched": "Switched to {name} dynamic palette",
     "languageSwitched": "Language switched to {name}",
-    "dismissNotification": "Dismiss notification"
+    "dismissNotification": "Dismiss notification",
+    "enterFullscreen": "Enter full screen",
+    "exitFullscreen": "Exit full screen",
+    "fullscreenFailed": "Full screen is not available right now"
   },
   "pwa": {
     "installButton": "Install App",
@@ -29,7 +43,8 @@
     "dismissAction": "Later",
     "installedSnackbar": "App installed successfully!",
     "offlineSnackbar": "You are offline — cached pages remain available.",
-    "onlineSnackbar": "Back online."
+    "onlineSnackbar": "Back online.",
+    "iosInstallHint": "Tap Share, then “Add to Home Screen” to install the app."
   },
   "home": {
     "greeting": "Hi, I'm {name} — {role}",
@@ -61,10 +76,14 @@
     "subtitle": "Essays and field notes on Model Context Protocol (MCP), autonomous AI agents, full-stack web architecture, and developer tooling.",
     "articleSingular": "Article",
     "articlePlural": "Articles",
-    "searchPlaceholder": "Search articles, topics, or tags (e.g. MCP, AI, agents, Astro)...",
+    "searchPlaceholder": "Search articles, topics, or tags (e.g. MCP, Java, Angular, AWS)...",
     "searchAriaLabel": "Search blog articles",
     "clearSearch": "Clear search",
     "filterAriaLabel": "Filter articles by category",
+    "resultsOne": "1 article found",
+    "resultsMany": "{count} articles found",
+    "loadMore": "Load more articles",
+    "showingCount": "Showing {shown} of {total} articles",
     "bookmarkedOnly": "Saved ({count})",
     "featuredEssay": "Featured Essay",
     "readFullArticle": "Read full article",
@@ -110,6 +129,10 @@
     "elsewhere": "Elsewhere on the web",
     "formTitle": "Send a message",
     "formSubtitle": "Pick a topic and tell me what you're working on.",
+    "requiredHint": "Fields marked with * are required.",
+    "required": "required",
+    "errorSummaryOne": "Please fix the highlighted field below.",
+    "errorSummaryMany": "Please fix the {count} highlighted fields below.",
     "topicLabel": "Topic",
     "topicAriaLabel": "Message topic",
     "topics": {

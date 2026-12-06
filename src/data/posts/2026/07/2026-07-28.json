@@ -1,0 +1,64 @@
+{
+  "slug": "dynatrace-intelligence-agentic-observability",
+  "title": "Dynatrace Intelligence: agentic operations, MCP and AI observability",
+  "excerpt": "Dynatrace announced an agentic operations system in January and followed with autonomous incident handling on July 27.",
+  "category": "Engineering",
+  "date": "Jul 28, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "dynatrace",
+    "observability",
+    "ai agents",
+    "mcp",
+    "aiops"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "arch",
+  "icon": "monitoring",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Dynatrace had two main announcement rounds in 2026: its Perform conference in January, and a July 27 update focused on autonomous incident handling."
+    },
+    {
+      "type": "heading",
+      "text": "January: Perform"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Dynatrace Intelligence, an agentic operations system that fuses deterministic and agentic AI.",
+        "Smartscape, a real-time dependency graph that serves as a shared source of truth for people and AI agents.",
+        "An MCP Server so AI assistants can reach Dynatrace data, and observability data for Bedrock agents.",
+        "A new AI Observability app covering agents, LLMs, orchestration layers and tools, with wider framework support across AWS, Azure and Google Cloud.",
+        "The acquisition of DevCycle and a new Error Inspector app for frontend real user monitoring."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "July 27"
+    },
+    {
+      "type": "paragraph",
+      "text": "At its Boston event Dynatrace announced advances to Dynatrace Intelligence aimed at resolving incidents with less human involvement. dtctl, a CLI built for AI agents and humans, appears in the July list."
+    },
+    {
+      "type": "callout",
+      "title": "Pair it with open standards",
+      "text": "Agentic tools are only as good as the signals feeding them. Standard telemetry such as OpenTelemetry keeps your data portable across vendors."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Perform 2026 ignites a new era (Dynatrace)",
+          "url": "https://www.dynatrace.com/news/press-release/perform-2026-ignites-new-era/"
+        },
+        {
+          "label": "Dynatrace news",
+          "url": "https://www.dynatrace.com/news/?p=72793"
+        }
+      ]
+    }
+  ]
+}

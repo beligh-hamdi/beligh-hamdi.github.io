@@ -1,0 +1,63 @@
+{
+  "slug": "apache-kafka-4-2-queues-streams-dlq",
+  "title": "Apache Kafka 4.2: queues, server-side rebalancing and Streams dead letter queues",
+  "excerpt": "Kafka 4.2 makes Kafka Queues (share groups) production-ready, takes Streams server-side rebalancing to GA and adds dead letter queue support for Streams.",
+  "category": "Engineering",
+  "date": "Mar 27, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "kafka",
+    "streaming",
+    "queues",
+    "kafka streams",
+    "messaging"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "sync_alt",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Apache Kafka 4.2 is out. The announcement is dated February 17, 2026 on the Apache blog, while Confluent dates its release post to March 26, so sources disagree on the exact day. It includes 38 Kafka Improvement Proposals from 155 community contributors, according to Confluent."
+    },
+    {
+      "type": "heading",
+      "text": "Headline features"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Kafka Queues, built on share groups, are production-ready with new scheduling. They let consumers share a partition's work the way a work queue does, without strict partition-to-consumer binding.",
+        "Kafka Streams server-side rebalancing is generally available.",
+        "Kafka Streams gains dead letter queue support for records it cannot process.",
+        "CLI tools and metrics are standardized further."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Looking ahead"
+    },
+    {
+      "type": "paragraph",
+      "text": "Several items are marked for removal in Kafka 5.0, including MX4j support (KIP-1193). Check your deprecation warnings now."
+    },
+    {
+      "type": "callout",
+      "title": "Where queues fit",
+      "text": "Share groups help with job-style workloads where ordering by key is not required. Keep consumer groups for ordered, partitioned streams."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Apache Kafka 4.2.0 release announcement (Apache Kafka blog)",
+          "url": "https://kafka.apache.org/blog/2026/02/17/apache-kafka-4.2.0-release-announcement/"
+        },
+        {
+          "label": "Apache Kafka 4.2 release (Confluent)",
+          "url": "https://www.confluent.io/es-mx/blog/apache-kafka-4-2-release/"
+        }
+      ]
+    }
+  ]
+}

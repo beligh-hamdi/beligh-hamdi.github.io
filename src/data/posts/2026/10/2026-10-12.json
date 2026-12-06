@@ -1,0 +1,65 @@
+{
+  "slug": "deno-team-joins-cloudflare",
+  "title": "Deno's team joins Cloudflare: what happens to Deno Deploy and the runtime",
+  "excerpt": "On October 9, 2026 Deno announced its team is joining Cloudflare. Deno Deploy winds down after six months, and runtime development is reported to slow.",
+  "category": "Web & Dev",
+  "date": "Oct 12, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "deno",
+    "cloudflare",
+    "javascript",
+    "runtime",
+    "workers"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "cloud",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "On October 9, 2026, Deno announced that its entire team is joining Cloudflare. Both companies published posts the same day. Some outlets call it an acquisition, while the Deno wording is that the team is joining, and no financial terms were disclosed."
+    },
+    {
+      "type": "heading",
+      "text": "The technical plan"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cloudflare says the teams plan to combine Deno's work with its open-source workerd runtime to improve self-hosted Workers. Deno co-founders Ryan Dahl and Bert Belder will lead that effort inside Cloudflare."
+    },
+    {
+      "type": "heading",
+      "text": "What happens to existing products"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Deno Deploy keeps operating for six months after the announcement and then shuts down. Deno says it will give migration support to paying customers who move to Cloudflare Workers.",
+        "One aggregator reports the Deno runtime gets a year of monthly fix releases before development ends, and that JSR, the JavaScript package registry, keeps operating with its infrastructure moving to Cloudflare. Confirm both against Deno's own post."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "If you deploy on Deno Deploy",
+      "text": "Put the shutdown date on your calendar, inventory what depends on Deploy-specific APIs, and trial a Cloudflare Workers deployment early."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Deno team joins Cloudflare (AlternativeTo)",
+          "url": "https://alternativeto.net/news/2026/10/deno-team-joins-cloudflare-as-runtime-development-winds-down/"
+        },
+        {
+          "label": "Cloudflare and Deno (The New Stack)",
+          "url": "https://thenewstack.io/cloudflare-acquires-deno-ryan-dahl/"
+        },
+        {
+          "label": "Cloudflare has acquired Deno (BetaNews)",
+          "url": "https://betanews.com/article/cloudflare-has-acquired-deno-and-will-use-it-to-boost-workers/"
+        }
+      ]
+    }
+  ]
+}

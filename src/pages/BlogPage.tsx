@@ -1,8 +1,9 @@
-import { useMemo, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogPost } from '../data/posts';
+import { BLOG_CATEGORIES, BLOG_PAGE_SIZE, BLOG_POSTS, type BlogPost } from '../data/posts';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
+  loadMorePosts,
   resetBlogFilters,
   setSearchQuery,
   setSelectedCategory,
@@ -27,8 +28,14 @@ function getCoverToneClasses(tone: BlogPost['coverTone']) {
 
 export function BlogPage() {
   const dispatch = useAppDispatch();
-  const { selectedCategory, searchQuery, showBookmarkedOnly, bookmarkedSlugs, readSlugs } =
-    useAppSelector((state) => state.blog);
+  const {
+    selectedCategory,
+    searchQuery,
+    showBookmarkedOnly,
+    visibleCount,
+    bookmarkedSlugs,
+    readSlugs,
+  } = useAppSelector((state) => state.blog);
   const { t, format } = useI18n();
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -62,6 +69,27 @@ export function BlogPage() {
   const gridPosts = featuredPost
     ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
     : filteredPosts;
+
+  // The featured article counts toward the first batch, so a batch is exactly BLOG_PAGE_SIZE articles.
+  const gridLimit = visibleCount - (featuredPost ? 1 : 0);
+  const visiblePosts = gridPosts.slice(0, gridLimit);
+  const hasMore = gridPosts.length > gridLimit;
+  const loadMoreRef = useRef<HTMLDivElement>(null);
+
+  // Lazy reveal: load the next batch when the "Load more" control nears the viewport.
+  // The button below stays as the keyboard / no-IntersectionObserver fallback.
+  useEffect(() => {
+    const node = loadMoreRef.current;
+    if (!hasMore || !node || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) dispatch(loadMorePosts());
+      },
+      { rootMargin: '240px 0px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount, dispatch]);
 
   const handleBookmarkClick = (event: MouseEvent<HTMLButtonElement>, slug: string) => {
     event.preventDefault();
@@ -278,14 +306,14 @@ export function BlogPage() {
         </div>
       ) : (
         <section aria-label={t.blog.articlePlural} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {gridPosts.map((post, index) => {
+          {visiblePosts.map((post, index) => {
             const isBookmarked = bookmarkedSlugs.includes(post.slug);
             const isRead = readSlugs.includes(post.slug);
             return (
               <Link
                 key={post.slug}
                 to={`/blog/${post.slug}`}
-                style={{ animationDelay: `${Math.min(index * 55, 300)}ms` }}
+                style={{ animationDelay: `${Math.min((index % BLOG_PAGE_SIZE) * 55, 300)}ms` }}
                 className="group m3-card m3-card-interactive m3-stagger-enter overflow-hidden flex flex-col justify-between"
               >
                 <div>
@@ -354,6 +382,34 @@ export function BlogPage() {
             );
           })}
         </section>
+      )}
+
+      {/* 4. Lazy "Load more" */}
+      {filteredPosts.length > 0 && (
+        <div className="flex flex-col items-center gap-3">
+          <p
+            role="status"
+            aria-live="polite"
+            className="m3-label-large text-[var(--md-sys-color-on-surface-variant)]"
+          >
+            {format(t.blog.showingCount, {
+              shown: visiblePosts.length + (featuredPost ? 1 : 0),
+              total: filteredPosts.length,
+            })}
+          </p>
+          {hasMore && (
+            <div ref={loadMoreRef}>
+              <button
+                type="button"
+                onClick={() => dispatch(loadMorePosts())}
+                className="m3-btn-tonal"
+              >
+                <MaterialSymbol name="expand_more" size={19} />
+                <span>{t.blog.loadMore}</span>
+              </button>
+            </div>
+          )}
+        </div>
       )}
     </div>
   );

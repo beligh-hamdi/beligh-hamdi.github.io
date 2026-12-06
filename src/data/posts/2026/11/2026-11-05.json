@@ -1,0 +1,74 @@
+{
+  "slug": "code-mode-mcp-tokens",
+  "title": "Code Mode: two tools instead of a thousand",
+  "excerpt": "Cloudflare gives agents two MCP tools and lets them write code against the whole API. Here is why that matters and where the cost goes.",
+  "category": "AI",
+  "date": "Nov 5, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "mcp",
+    "code mode",
+    "cloudflare",
+    "agents",
+    "tokens"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "code",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Every tool an MCP server exposes is described to the model in its context. For a large API, those definitions become the bottleneck long before the model's reasoning does. Code Mode flips the approach: the server exposes a small, fixed set of tools, and the agent writes code against the API."
+    },
+    {
+      "type": "heading",
+      "text": "The numbers Cloudflare published"
+    },
+    {
+      "type": "paragraph",
+      "text": "In February 2026 Cloudflare introduced an MCP server for its whole API built on Code Mode. Cloudflare says an equivalent server without Code Mode would consume about 1.17 million tokens, more than the context window of the most capable models, while the Code Mode version fits in roughly 1,000 tokens. Those figures come from Cloudflare's own announcement and have not been independently verified."
+    },
+    {
+      "type": "heading",
+      "text": "Two tools and a sandbox"
+    },
+    {
+      "type": "paragraph",
+      "text": "The server exposes search and execute. The agent searches the API surface, then writes code that runs inside a Dynamic Worker Loader sandbox. Cloudflare notes that Anthropic explored the same pattern in its code execution with MCP work, which suggests the idea is converging across vendors."
+    },
+    {
+      "type": "heading",
+      "text": "Rolling out to portals and policies"
+    },
+    {
+      "type": "list",
+      "items": [
+        "March 2026: @cloudflare/codemode v0.2.1 added an entry point that wraps MCP servers with Code Mode.",
+        "March 2026: MCP server portals gained Code Mode, turned on by default.",
+        "July 30, 2026: portals added four admin policies (Off, Opt-in, On by default, Enforced). Under On by default, clients can opt out to avoid nested code execution when they run their own Code Mode."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "The trade-off",
+      "text": "Code execution moves the risk from token cost to sandbox design. Generated code needs isolation, resource limits and an audit trail, and those controls are now part of the MCP server, not an afterthought."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Code Mode: give agents an entire API in 1,000 tokens (Cloudflare)",
+          "url": "https://blog.cloudflare.com/code-mode-mcp/"
+        },
+        {
+          "label": "MCP server portal Code Mode (Cloudflare changelog)",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-03-26-mcp-portal-code-mode/"
+        },
+        {
+          "label": "MCP portal Code Mode policies (Cloudflare changelog)",
+          "url": "https://developers.cloudflare.com/changelog/post/2026-07-30-mcp-portal-code-mode-policies/"
+        }
+      ]
+    }
+  ]
+}

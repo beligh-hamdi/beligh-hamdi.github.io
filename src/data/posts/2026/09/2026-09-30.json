@@ -1,0 +1,57 @@
+{
+  "slug": "mongodb-9-atlas-infinite-agent-engine",
+  "title": "MongoDB 9.0 and Atlas Infinite: separating compute and storage",
+  "excerpt": "MongoDB 9.0 arrived on September 29 alongside Atlas Infinite and an Atlas Agent Engine, both in public preview.",
+  "category": "Engineering",
+  "date": "Sep 30, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "mongodb",
+    "database",
+    "atlas",
+    "voyage ai",
+    "agents"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "cookie",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "On September 29, 2026 MongoDB announced MongoDB 9.0, a major release with expanded performance, security, observability and resilience features. MongoDB claims up to twice the throughput for 9.0, a vendor figure you should verify on your own workload."
+    },
+    {
+      "type": "heading",
+      "text": "Atlas Infinite"
+    },
+    {
+      "type": "paragraph",
+      "text": "Atlas Infinite, in public preview, is described by TechTarget as a new architecture for the platform that separates compute from storage."
+    },
+    {
+      "type": "heading",
+      "text": "AI and agents"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Data retrieval powered by MongoDB's Voyage AI embedding and reranking models.",
+        "Built-in memory so agents improve over time, and prebuilt governance for agents.",
+        "Atlas Agent Engine in public preview, and a native reranking option in Atlas."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Earlier, on June 30, MongoDB announced Voyage AI capabilities and Search for on-premises and private cloud deployments."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "MongoDB product updates",
+          "url": "https://www.mongodb.com/products/updates/"
+        }
+      ]
+    }
+  ]
+}

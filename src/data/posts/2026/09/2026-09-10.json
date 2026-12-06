@@ -1,0 +1,62 @@
+{
+  "slug": "vite-8-rolldown-migration",
+  "title": "Vite 8 and Rolldown: one Rust bundler, and how to migrate",
+  "excerpt": "Vite 8 replaced the esbuild and Rollup pair with Rolldown. Here is what changed, what the maintainers recommend for migration, and what 8.1 added.",
+  "category": "Web & Dev",
+  "date": "Sep 10, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "vite",
+    "rolldown",
+    "bundler",
+    "frontend",
+    "tooling"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "speed",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Vite 8 became stable on March 12, 2026, with Vite 8.1 following on June 23. The headline is that Rolldown, a Rust-based bundler, is now the single bundler under Vite, replacing the earlier combination of esbuild and Rollup. The project claims up to 10 to 30 times faster builds."
+    },
+    {
+      "type": "heading",
+      "text": "How mature was it at launch?"
+    },
+    {
+      "type": "paragraph",
+      "text": "Coverage at launch noted that Rolldown was still at release-candidate status and that its minification feature was in alpha. Treat build-time claims as workload-dependent, and measure your own project."
+    },
+    {
+      "type": "heading",
+      "text": "Migrating"
+    },
+    {
+      "type": "list",
+      "items": [
+        "For larger projects, the team suggests switching from vite to the rolldown-vite package on Vite 7 first, then upgrading to Vite 8.",
+        "Built-in tsconfig path support means alias plugins are no longer needed when resolve.tsconfigPaths is set.",
+        "@vitejs/plugin-react v6 replaces Babel with Oxc for React Refresh transforms, so Babel-based tools need to be added explicitly."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "This site",
+      "text": "This site still builds with Vite 6. If you run a similar setup, the Babel and plugin changes are the part most likely to need attention during an upgrade."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Announcing Vite 8 (vite.dev)",
+          "url": "https://vite.dev/blog/announcing-vite8"
+        },
+        {
+          "label": "Vite 8 beta announcement (vite.dev)",
+          "url": "https://vite.dev/blog/announcing-vite8-beta"
+        }
+      ]
+    }
+  ]
+}

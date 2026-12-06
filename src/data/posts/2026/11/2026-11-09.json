@@ -1,0 +1,74 @@
+{
+  "slug": "material-3-expressive-web",
+  "title": "Material 3 Expressive: what it means for web teams",
+  "excerpt": "Material 3 Expressive started as a Google design update in 2025 and became the visual language of Google's own apps. Here is how web teams can adopt its parts.",
+  "category": "Web & Dev",
+  "date": "Nov 9, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "material design",
+    "m3",
+    "design system",
+    "ui",
+    "expressive"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "palette",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Google introduced Material 3 Expressive in May 2025 as an extension of Material You rather than a new \"Material 4\". Google calls it the most heavily researched update to its design system. It debuted on Pixel devices running Android 16 in September 2025."
+    },
+    {
+      "type": "heading",
+      "text": "What changed in practice"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Shape: corners and containers carry more meaning, with shape morphing used to signal emphasis.",
+        "Motion: spring-based transitions replace many fixed easing curves.",
+        "Color and type: a richer set of color roles and an expanded type scale."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Google's own apps adopted it"
+    },
+    {
+      "type": "paragraph",
+      "text": "Gmail, Google Docs, Chrome, Google Keep and Files are among the apps that moved to the design, and the rollout was largely complete by December 2025. The reporting we reviewed did not describe a 2026 revision to the system, so the specifics here reflect the 2025 baseline."
+    },
+    {
+      "type": "heading",
+      "text": "What this means for a web app"
+    },
+    {
+      "type": "paragraph",
+      "text": "Material 3 Expressive is a token-and-component system, so a web app can adopt the parts it needs: color roles, shape scales and motion tokens. This site does that with CSS custom properties and utilities in an @layer components block for Tailwind CSS v4. Spring motion is reserved for transform and shape changes, while color, background and opacity transitions use zero bounce."
+    },
+    {
+      "type": "callout",
+      "title": "Keep the accessibility basics",
+      "text": "Honor prefers-reduced-motion, keep touch targets at least 44 to 48 px, and show a visible focus halo for keyboard users. Expressive does not mean inaccessible."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Material 3 Expressive launch (Google)",
+          "url": "https://blog.google/products/android/material-3-expressive-android-wearos-launch/"
+        },
+        {
+          "label": "Google Material 3 Expressive redesign (9to5Google)",
+          "url": "https://9to5google.com/2025/11/17/google-material-3-expressive-redesign/"
+        },
+        {
+          "label": "Material 3 Expressive features and availability (Android Authority)",
+          "url": "https://www.androidauthority.com/google-material-3-expressive-features-changes-availability-supported-devices-3556392/"
+        }
+      ]
+    }
+  ]
+}

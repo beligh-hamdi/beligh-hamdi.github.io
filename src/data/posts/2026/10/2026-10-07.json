@@ -1,0 +1,67 @@
+{
+  "slug": "openssh-10-6-compression-usernames",
+  "title": "OpenSSH 10.6 disables part of compression and tightens usernames",
+  "excerpt": "OpenSSH 10.6 turns off the LZ77 half of deflate, rejects $ and backslash in command-line usernames and warns on scp -R. Check your configs before upgrading.",
+  "category": "Security",
+  "date": "Oct 7, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "openssh",
+    "ssh",
+    "security",
+    "linux",
+    "hardening"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "lock",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "OpenSSH 10.6 was announced on the oss-security list on October 6, 2026. It removes or disables several things that the maintainers consider risky, so review your configuration before you roll it out."
+    },
+    {
+      "type": "heading",
+      "text": "What changes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Compression: the LZ77 part of deflate is disabled in both ssh and sshd, while Huffman coding stays. The Compression option becomes less effective, and the release notes recommend application-level compression where practical.",
+        "Usernames: a username given directly on the ssh command line can no longer contain $ or a backslash, which reduces shell-injection risk in scripts that build commands from untrusted input.",
+        "Post-quantum hybrid: the hybrid signature algorithm drops its experimental @openssh.com suffix, so keys created with the earlier implementation need to be regenerated or removed.",
+        "scp -R still works but now produces a warning, and will eventually be ignored."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Looking ahead"
+    },
+    {
+      "type": "paragraph",
+      "text": "sshd will drop support for platforms that cannot pass file descriptors and also need root privilege for PTY allocation, such as SCO OpenServer 5 and QNX 6 under the stated conditions. That removal is planned for a future release."
+    },
+    {
+      "type": "callout",
+      "title": "Check these first",
+      "text": "Search your automation for ssh calls with Compression yes, usernames assembled from variables, and scp -R. Fix those before the upgrade reaches production hosts."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "OpenSSH 10.6 announcement (oss-security)",
+          "url": "https://openwall.com/lists/oss-security/2026/10/06/2"
+        },
+        {
+          "label": "OpenSSH 10.6 released (Help Net Security)",
+          "url": "https://helpnetsecurity.com/2026/10/07/openssh-10-6-released"
+        },
+        {
+          "label": "OpenSSH breaks compression and usernames (The New Stack)",
+          "url": "https://thenewstack.io/openssh-breaks-compression-usernames/"
+        }
+      ]
+    }
+  ]
+}

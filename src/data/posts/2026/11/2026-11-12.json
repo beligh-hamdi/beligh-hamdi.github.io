@@ -1,0 +1,79 @@
+{
+  "slug": "github-actions-2026-updates",
+  "title": "GitHub Actions in 2026: multi-cloud runners and new token controls",
+  "excerpt": "Linux jobs can now run on AWS as well as Azure, runner deprecation data is exposed through an API, and GITHUB_TOKEN gets a vulnerability-alerts permission.",
+  "category": "Engineering",
+  "date": "Nov 12, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "github actions",
+    "ci/cd",
+    "runners",
+    "devops",
+    "security"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "rocket_launch",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "GitHub Actions had a busy 2026. Several changes affect how you run and secure pipelines, and a few have dates you should put on the calendar."
+    },
+    {
+      "type": "heading",
+      "text": "Linux jobs can run on AWS"
+    },
+    {
+      "type": "paragraph",
+      "text": "On October 28, 2026, GitHub announced that eligible Linux jobs can run on AWS as well as Azure, which is meant to improve reliability. Free, Pro and Team plans get it automatically, while Enterprise Cloud customers must opt in."
+    },
+    {
+      "type": "heading",
+      "text": "Dates to plan around"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The macOS 14 runner image was scheduled to retire on November 2, 2026, according to an October changelog, so move any remaining macOS 14 jobs to a newer image.",
+        "A runner deprecation API at repository, organization and enterprise level reports runtime and registration deprecation dates for each runner version (early September 2026)."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tokens, permissions and self-hosted runners"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A vulnerability-alerts permission for GITHUB_TOKEN (early September 2026).",
+        "Minimum version enforcement for self-hosted runners (June 2026).",
+        "Bot-created pull requests can run workflows once approved (June 2026).",
+        "A limit of 50 reruns per workflow (April 2026).",
+        "The runner scale set client entered public preview in February 2026, a Go module for building custom autoscaling without Kubernetes."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Good defaults for now",
+      "text": "Pin third-party actions to a full commit SHA, give GITHUB_TOKEN the narrowest permissions the job needs, and review which workflows run on pull_request events from forks."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Multi-cloud compute for GitHub Actions (GitHub changelog)",
+          "url": "https://github.blog/changelog/2026-10-28-github-actions-adds-multi-cloud-compute-to-improve-reliability/"
+        },
+        {
+          "label": "GitHub Actions: early September 2026 updates (GitHub changelog)",
+          "url": "https://github.blog/changelog/2026-09-03-github-actions-early-september-2026-updates"
+        },
+        {
+          "label": "GitHub Actions: early February 2026 updates (GitHub changelog)",
+          "url": "https://github.blog/changelog/2026-02-05-github-actions-early-february-2026-updates/"
+        }
+      ]
+    }
+  ]
+}

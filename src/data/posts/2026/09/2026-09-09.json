@@ -1,0 +1,67 @@
+{
+  "slug": "kotlin-2-4-context-parameters-stable",
+  "title": "Kotlin 2.4: context parameters are stable",
+  "excerpt": "Kotlin 2.4.0 stabilized context parameters and explicit backing fields. Kotlin 2.4.20 followed on September 7.",
+  "category": "Engineering",
+  "date": "Sep 9, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "kotlin",
+    "jetbrains",
+    "context parameters",
+    "gradle",
+    "jvm"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "code",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Kotlin 2.4.0 shipped in June 2026, and the 2.4.20 update followed on September 7."
+    },
+    {
+      "type": "heading",
+      "text": "Kotlin 2.4.0"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Context parameters, explicit backing fields and annotation use-site targets reach Stable, and context parameters gain explicit context arguments.",
+        "The standard library stabilizes UUID support and adds a way to check whether collections are sorted.",
+        "Build tooling works with Gradle 9.5.0 and aligns Java and JVM versions automatically in Maven projects.",
+        "The K1 compiler is no longer supported, since the compiler dropped -language-version=1.9."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Kotlin 2.4.20"
+    },
+    {
+      "type": "paragraph",
+      "text": "Highlights include standard library support for coroutine stack trace recovery, a native Swift export feature and a renamed kotlinr runner command."
+    },
+    {
+      "type": "callout",
+      "title": "Migration note",
+      "text": "If you still pin the 1.9 language version, you must move to the K2 compiler. Run your full test suite with the new compiler before you upgrade a shared build."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What's new in Kotlin 2.4",
+          "url": "https://kotlinlang.org/docs/whatsnew24.html"
+        },
+        {
+          "label": "Kotlin 2.4.0 released (JetBrains)",
+          "url": "https://blog.jetbrains.com/kotlin/2026/06/kotlin-2-4-0-released/"
+        },
+        {
+          "label": "What's new in Kotlin 2.4.20",
+          "url": "https://kotlinlang.org/docs/whatsnew2420.html"
+        }
+      ]
+    }
+  ]
+}

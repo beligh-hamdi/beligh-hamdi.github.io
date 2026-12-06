@@ -1,0 +1,62 @@
+{
+  "slug": "playwright-1-65-bun-webmcp-testing",
+  "title": "Playwright 1.63 to 1.65: Bun support, WebMCP testing and test locks",
+  "excerpt": "Recent Playwright releases add Bun support, WebMCP tool testing, shuffled runs and named test locks. Check breaking changes before you bump.",
+  "category": "Web & Dev",
+  "date": "Nov 19, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "playwright",
+    "testing",
+    "e2e",
+    "bun",
+    "webmcp"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "clover",
+  "icon": "science",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Playwright shipped a quick series of releases this autumn. Dates vary a little between third-party sources, so confirm them on playwright.dev before upgrading."
+    },
+    {
+      "type": "heading",
+      "text": "What each release adds"
+    },
+    {
+      "type": "list",
+      "items": [
+        "1.63 (September): named test locks, cross-frame locators, a visible-only locator method, structured step data for reporters, and ARIA and screen snapshots inside traces.",
+        "1.64 (October): WebMCP tool testing, shuffled runs, locator.within() and VP9 videos.",
+        "1.65 (reported November 5): running Playwright Test under Bun, failure-only reporting and an exclusive test lock."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Upgrade carefully"
+    },
+    {
+      "type": "paragraph",
+      "text": "The new features are opt-in, but one source notes the breaking changes apply as soon as you bump the version, and 1.64 is not purely additive. Run your suite in a branch and read the release notes."
+    },
+    {
+      "type": "callout",
+      "title": "Why WebMCP testing matters",
+      "text": "Angular 22 and other frameworks now expose app actions to browser agents through WebMCP. A way to test those tools in end-to-end suites keeps that surface from drifting."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What's new with Playwright in 2026 (Decipher)",
+          "url": "https://getdecipher.com/blog/whats-new-with-playwright-in-2026"
+        },
+        {
+          "label": "Playwright 2026 new features (TestDino)",
+          "url": "https://testdino.com/blog/playwright-2026-new-features/"
+        }
+      ]
+    }
+  ]
+}

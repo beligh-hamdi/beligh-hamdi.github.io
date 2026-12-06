@@ -1,0 +1,59 @@
+{
+  "slug": "sonatype-q1-2026-open-source-malware-index",
+  "title": "Sonatype Q1 2026 malware index: 21,764 new malicious packages",
+  "excerpt": "Sonatype identified 21,764 open source malware packages in the first quarter of 2026, bringing its logged total to roughly 1.35 million.",
+  "category": "Security",
+  "date": "Apr 16, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "supply chain",
+    "malware",
+    "sonatype",
+    "npm",
+    "maven"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "cookie",
+  "icon": "shield",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Sonatype's quarterly Open Source Malware Index shows the trend from its January report continuing. For the first quarter of 2026 it identified 21,764 open source malware packages across ecosystems, bringing the total it has logged to 1,346,867."
+    },
+    {
+      "type": "heading",
+      "text": "What it means for developers"
+    },
+    {
+      "type": "paragraph",
+      "text": "Malware in packages mostly aims to run code on developer machines and CI runners, where credentials and tokens live. A single poisoned dependency in a build can expose secrets that reach production."
+    },
+    {
+      "type": "heading",
+      "text": "Defensive habits"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Block newly published packages for a short cooling-off period before they enter your builds.",
+        "Use a repository firewall or proxy that screens packages against known malware.",
+        "Run CI with short-lived credentials and no standing access to production secrets.",
+        "Review lockfile diffs in pull requests, not only direct dependency changes."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Count differences",
+      "text": "Sonatype's own reports state the starting year of its tally differently (2017 and 2019), so compare totals only within the same report."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Sonatype Q1 2026 open source malware index",
+          "url": "https://www.sonatype.com/press-releases/sonatype-q1-2026-open-source-malware-index"
+        }
+      ]
+    }
+  ]
+}

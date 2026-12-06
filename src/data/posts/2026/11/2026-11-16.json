@@ -1,0 +1,79 @@
+{
+  "slug": "jdk-28-jeps-valhalla-zgc-json",
+  "title": "JDK 28 JEP watch: Value Objects, ZGC and a simple JSON API",
+  "excerpt": "Value Objects land as a preview, ZGC gets adaptive heap sizing, and a JSON API enters incubation. A guide to the JEPs targeted for JDK 28.",
+  "category": "Engineering",
+  "date": "Nov 16, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "java",
+    "jdk 28",
+    "jep",
+    "valhalla",
+    "zgc"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "arch",
+  "icon": "coffee",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "JDK 28 is scheduled for general availability in March 2027, and its feature list is taking shape. The statuses below come from InfoQ's mid-October 2026 Java news roundups, so check the official JEP index before you rely on any single item."
+    },
+    {
+      "type": "heading",
+      "text": "Targeted for JDK 28"
+    },
+    {
+      "type": "list",
+      "items": [
+        "JEP 401, Value Objects (Preview): the first real Project Valhalla feature, and the headline of the release.",
+        "JEP 539, Strict Field Initialization in the JVM (Preview).",
+        "JEP 540, Simple JSON API (Incubator).",
+        "JEP 541, Deprecate the macOS/x64 Port for Removal.",
+        "JEP 543, Structured Concurrency, and two ZGC JEPs: 546, Adaptive Heap Sizing, and 545, Faster Startup and Warmup. These moved from Proposed to Target to Targeted in the October roundups."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Moving through review"
+    },
+    {
+      "type": "list",
+      "items": [
+        "JEP 542, PEM Encodings of Cryptographic Objects, proposed for the target after the preview in JDK 27.",
+        "JEP 535, Shenandoah GC: Generational Mode by Default, also proposed to target."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Why Value Objects matter"
+    },
+    {
+      "type": "paragraph",
+      "text": "Value objects let you declare types that are identified by their state instead of their identity, which gives the JVM room to flatten them in memory and avoid pointer chasing. A preview means you can try the model, but you should not build production APIs on it yet. The Register describes the JDK 28 preview as the point where Valhalla finally lands."
+    },
+    {
+      "type": "callout",
+      "title": "How to follow along",
+      "text": "The openjdk.org JEP index shows each JEP's status and release. A JEP that is Targeted can still be dropped or deferred before the feature freeze."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Java news roundup, October 12, 2026 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/10/java-news-roundup-oct12-2026/"
+        },
+        {
+          "label": "Java's Project Valhalla finally lands a preview in JDK 28 (The Register)",
+          "url": "https://theregister.com/devops/2026/06/15/javas-project-valhalla-finally-lands-a-preview-in-jdk-28/5255557"
+        },
+        {
+          "label": "Value Objects are coming to JDK 28 (DEV Community)",
+          "url": "https://dev.to/ashish_sharda_a540db2e50e/java-might-finally-kill-a-decade-old-pain-point-value-objects-are-coming-to-jdk-28-10ak"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "slug": "github-copilot-fusion-generally-available",
+  "title": "GitHub Copilot Fusion is generally available: model routing in the picker",
+  "excerpt": "Announced at GitHub Universe on October 28, 2026, Fusion lets Copilot route and orchestrate models instead of making you pick one per task.",
+  "category": "AI",
+  "date": "Oct 28, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "github copilot",
+    "ai",
+    "agents",
+    "github universe",
+    "developer tools"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "auto_awesome",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "GitHub made Copilot Fusion generally available on October 28, 2026, at GitHub Universe. Fusion lets Copilot route and orchestrate which models it uses, instead of you choosing one model per task. It turns the multi-model orchestration GitHub tested earlier, as HydraFusion, into a standard option in the model picker."
+    },
+    {
+      "type": "heading",
+      "text": "Where it works"
+    },
+    {
+      "type": "paragraph",
+      "text": "Fusion is available in Visual Studio Code, the GitHub Copilot app, GitHub Copilot CLI and JetBrains IDEs, with more clients promised."
+    },
+    {
+      "type": "heading",
+      "text": "Levels and pricing"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Fusion comes in Standard, High and Max effort levels. Reports differ on plan access: one says Standard is on all plans including Free, with High and Max on Pro+ and above, while other coverage says all plans. Check GitHub's documentation for current tiers.",
+        "Reports say there is no extra orchestration fee. Each underlying model bills at its standard rate, and paid subscribers currently get a limited-time 30% discount on those costs."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The launch came with the new GitHub Copilot app, Copilot projects and a deeper Copilot code review tier, according to Unite.AI."
+    },
+    {
+      "type": "callout",
+      "title": "Evaluate before you standardize",
+      "text": "Automatic routing makes behavior less predictable than a pinned model. Run your own tasks through Standard and High, and compare quality and cost before you set it as a team default."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Route and orchestrate models with GitHub Copilot Fusion (GitHub changelog)",
+          "url": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion"
+        },
+        {
+          "label": "GitHub makes Copilot Fusion generally available (Unite.AI)",
+          "url": "https://www.unite.ai/github-makes-copilot-fusion-generally-available-at-universe-2026/"
+        },
+        {
+          "label": "Copilot Fusion combines multiple AI models (Neowin)",
+          "url": "https://neowin.net/news/github-copilot-fusion-combines-multiple-ai-models-to-write-better-code-at-lower-cost"
+        }
+      ]
+    }
+  ]
+}

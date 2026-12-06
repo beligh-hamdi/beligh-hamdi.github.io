@@ -1,0 +1,67 @@
+{
+  "slug": "terraform-1-17-policy-provider-variables",
+  "title": "Terraform 1.17: Terraform Policy GA and variables in provider requirements",
+  "excerpt": "Terraform 1.17 makes Terraform Policy generally available, allows variables in provider requirements, supports import blocks in child modules and adds -minimal-refresh.",
+  "category": "Engineering",
+  "date": "Dec 5, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "terraform",
+    "iac",
+    "hashicorp",
+    "policy",
+    "devops"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "arch",
+  "icon": "layers",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Terraform 1.17 went through release candidates in October 2026 (RC2 on October 14), and a 1.17.2 patch is listed on November 11. Together the release notes remove several long-standing limitations in how configurations are written and planned."
+    },
+    {
+      "type": "heading",
+      "text": "What is new"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Terraform Policy is generally available. The -policies flag for plan, apply and query no longer needs an experimental build or the -allow-experimental-features flag.",
+        "Variables and locals are supported in provider requirements. Until now every version constraint in required_providers had to be a static string literal.",
+        "Import blocks work inside child modules.",
+        "-minimal-refresh makes Terraform call the provider only for resources that have proposed changes."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Security and patches"
+    },
+    {
+      "type": "paragraph",
+      "text": "1.17.0 is built with Go 1.26.10, which no longer trusts certificates issued through a set of compromised eMudhra intermediate certificate authorities. The 1.17.2 patch is described as improving configuration generation performance for large HCP Terraform queries and fixing provider dependency cycles and repeated warnings."
+    },
+    {
+      "type": "callout",
+      "title": "Upgrade tip",
+      "text": "Variables in provider requirements are convenient, but they can make dependency locking harder to reason about. Keep the lock file committed and review diffs to it, and read the release notes on GitHub for the final 1.17 wording."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Terraform v1.17.0 release (NewReleases)",
+          "url": "https://newreleases.io/project/github/hashicorp/terraform/release/v1.17.0"
+        },
+        {
+          "label": "Terraform 1.17 RC2: provider variables (ByteIota)",
+          "url": "https://byteiota.com/terraform-117-rc2-provider-variables/"
+        },
+        {
+          "label": "Terraform release updates (Releasebot)",
+          "url": "https://releasebot.io/updates/hashicorp/terraform"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "slug": "typescript-7-native-compiler-go",
+  "title": "TypeScript 7.0: the native compiler is stable",
+  "excerpt": "TypeScript 7.0 shipped on July 8, 2026 as a Go port of the compiler, with reported full-build speedups of 8x to 12x. Some framework tooling stays on TypeScript 6 for now.",
+  "category": "Web & Dev",
+  "date": "Sep 8, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "typescript",
+    "compiler",
+    "go",
+    "tooling",
+    "frontend"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "data_object",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "TypeScript 7.0 reached stable on July 8, 2026, after a release candidate on June 18. Microsoft announced it as a native port of the TypeScript toolset, written in Go. InfoQ describes it as a faithful port, with reported speedups of 8x to 12x on full builds."
+    },
+    {
+      "type": "heading",
+      "text": "Installing it"
+    },
+    {
+      "type": "paragraph",
+      "text": "The new compiler is available through the standard typescript npm package, and the binary is still tsc, so most builds need no script changes. Run your full build and your test suite once and compare diagnostics before you commit to the upgrade."
+    },
+    {
+      "type": "heading",
+      "text": "Where TypeScript 6 stays"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tooling that depends on a programmatic compiler API cannot move yet. According to one report, Vue, Astro, Svelte, MDX and Angular template tooling will keep using TypeScript 6 until a stable programmatic API arrives, which Microsoft expects in TypeScript 7.1. If you maintain an Angular project, check the version your framework release requires before you bump the compiler."
+    },
+    {
+      "type": "heading",
+      "text": "Cadence"
+    },
+    {
+      "type": "paragraph",
+      "text": "New TypeScript versions are expected every three to four months."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Announcing TypeScript 7.0 (Microsoft DevBlogs)",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/"
+        }
+      ]
+    }
+  ]
+}

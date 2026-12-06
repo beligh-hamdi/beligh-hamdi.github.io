@@ -1,28 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { setPwaDismissed, setPwaInstalled, showSnackbar } from '../store/slices/uiSlice';
 import { useI18n } from '../hooks/useI18n';
+import { promptInstall, usePwaInstall } from '../hooks/usePwaInstall';
 import { MaterialSymbol } from './MaterialSymbol';
-
-interface BeforeInstallPromptEvent extends Event {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
-}
 
 export function PwaManager() {
   const dispatch = useAppDispatch();
   const { pwaDismissed, pwaInstalled } = useAppSelector((state) => state.ui);
   const { t } = useI18n();
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const { canPrompt } = usePwaInstall();
 
   useEffect(() => {
-    const handleBeforeInstall = (event: Event) => {
-      event.preventDefault();
-      setDeferredPrompt(event as BeforeInstallPromptEvent);
-    };
-
     const handleInstalled = () => {
-      setDeferredPrompt(null);
       dispatch(setPwaInstalled(true));
       dispatch(showSnackbar(t.pwa.installedSnackbar, 'download_done'));
     };
@@ -35,13 +25,11 @@ export function PwaManager() {
       dispatch(showSnackbar(t.pwa.onlineSnackbar, 'cloud_done'));
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstall);
     window.addEventListener('appinstalled', handleInstalled);
     window.addEventListener('offline', handleOffline);
     window.addEventListener('online', handleOnline);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstall);
       window.removeEventListener('appinstalled', handleInstalled);
       window.removeEventListener('offline', handleOffline);
       window.removeEventListener('online', handleOnline);
@@ -49,16 +37,13 @@ export function PwaManager() {
   }, [dispatch, t.pwa.installedSnackbar, t.pwa.offlineSnackbar, t.pwa.onlineSnackbar]);
 
   const handleInstallClick = async () => {
-    if (!deferredPrompt) return;
-    await deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
+    const outcome = await promptInstall();
     if (outcome === 'accepted') {
-      setDeferredPrompt(null);
       dispatch(setPwaInstalled(true));
     }
   };
 
-  if (!deferredPrompt || pwaDismissed || pwaInstalled) {
+  if (!canPrompt || pwaDismissed || pwaInstalled) {
     return null;
   }
 

@@ -1,0 +1,84 @@
+{
+  "slug": "spring-boot-4-whats-new",
+  "title": "Spring Boot 4: what changes when you upgrade from Boot 3",
+  "excerpt": "Spring Boot 4.0 sits on Spring Framework 7, moves to Jackson 3, and adds built-in resilience and API versioning. The 4.1 line followed in 2026.",
+  "category": "Engineering",
+  "date": "Nov 2, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "java",
+    "spring boot",
+    "spring framework",
+    "jackson",
+    "resilience"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "arch",
+  "icon": "deployed_code",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spring Boot 4.0 reached general availability on November 20, 2025. It is a major release, so treat the upgrade as a platform change, not a version bump: the foundation libraries, JSON processing and the autoconfiguration layout all moved."
+    },
+    {
+      "type": "heading",
+      "text": "The foundation: Spring Framework 7 and Jakarta EE 11"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spring Boot 4 is built on Spring Framework 7, with Jakarta EE 11 as the baseline and Kotlin 2.2 supported. The JDK 17 baseline stays in place, while Spring Framework 7 embraces JDK 25, so you can run on the newer LTS without changing the minimum supported runtime."
+    },
+    {
+      "type": "heading",
+      "text": "Jackson 3 and a modular autoconfigure"
+    },
+    {
+      "type": "paragraph",
+      "text": "JSON processing moves to Jackson 3, and the monolithic autoconfigure JAR is split into modules. Expect to adjust imports and to add the starter for each capability you use, instead of relying on one large dependency to pull everything in."
+    },
+    {
+      "type": "heading",
+      "text": "Resilience and API versioning are built in"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Retry and concurrency throttling arrive as first-class features through spring-boot-starter-resilience, with @Retryable and @ConcurrencyLimit annotations.",
+        "REST API versioning is a first-class concept, so you no longer need to hand-roll version prefixes across controllers.",
+        "Null safety standardizes on JSpecify annotations."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What to check before upgrading"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Undertow is not supported yet, because it is not compatible with Jakarta Servlet 6.1. Plan a move to Tomcat, Jetty or Netty if you depend on it.",
+        "Gradle 9 is supported, and a Kotlin Serialization module is available."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Spring Boot 4.1 added Spring gRPC auto-configuration for servers and clients, and jOOQ 3.20 support. That jOOQ integration requires Java 21, even though the JDK 17 baseline stays. A RabbitMQ change was reverted in 4.1.0-M4 and moved to 4.2."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Spring Boot 4.0.0 available now (Spring Blog)",
+          "url": "https://spring.io/blog/2025/11/20/spring-boot-4-0-0-available-now/"
+        },
+        {
+          "label": "Spring Boot 4.0 Release Notes (GitHub wiki)",
+          "url": "https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Release-Notes"
+        },
+        {
+          "label": "Spring Boot 4.1 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/06/spring-boot-4-1"
+        }
+      ]
+    }
+  ]
+}

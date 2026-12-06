@@ -1,0 +1,72 @@
+{
+  "slug": "claude-code-2-1-336-enterprise-remote-control",
+  "title": "Claude Code 2.1.336: enterprise hooks, Bedrock sign-in and Remote Control prompts",
+  "excerpt": "A large maintenance release adds managed hooks and status lines for enterprise admins, Bedrock sign-in and permission prompts from Remote Control. Two behaviors changed.",
+  "category": "AI",
+  "date": "Dec 4, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "claude code",
+    "enterprise",
+    "bedrock",
+    "remote control",
+    "hooks"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "clover",
+  "icon": "terminal",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Claude Code 2.1.336 appears to have shipped on December 3, 2026. Third-party summaries describe a large release, one counting 182 changes of which 114 were fixes. We could not confirm the entries against the official changelog, so verify wording there before you act."
+    },
+    {
+      "type": "heading",
+      "text": "For enterprise admins"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Organizations managed through the Enterprise Admin Console can apply hooks and a status line, including hooks already saved in the console.",
+        "Admins can set a base URL for Amazon Bedrock and other providers.",
+        "Bedrock sign-in is supported."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "For daily use"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Remote Control can answer an in-process agent teammate's permission prompt.",
+        "The /help command list is searchable."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Check these before rolling out"
+    },
+    {
+      "type": "paragraph",
+      "text": "Two behaviors changed: the context percentages shown in the status line, and the base URL passed to managed hooks. If you parse either in a script or a managed hook, test it against the new version first."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Claude Code 2.1.336 (ClaudeKit)",
+          "url": "https://claudekit.io/en/updates/claude-code-2-1-336/"
+        },
+        {
+          "label": "Claude Code 2.1.336 (Havoptic)",
+          "url": "https://www.havoptic.com/r/claude-code-2.1.336"
+        },
+        {
+          "label": "Claude Code changelog (Anthropic docs)",
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "oracle-ai-database-26ai-whats-new",
+  "title": "Oracle AI Database 26ai: the long-term release that replaces 23ai",
+  "excerpt": "Oracle AI Database 26ai is a long-term support release with AI vector search built in, over 300 documented new features and MCP support.",
+  "category": "Engineering",
+  "date": "May 20, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "oracle",
+    "database",
+    "26ai",
+    "vector search",
+    "mcp"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "clover",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Oracle launched AI Database 26ai in October 2025 as a long-term support release that replaces 23ai. Existing 23ai users can move by applying the October 2025 release update, with no database upgrade or application recertification needed."
+    },
+    {
+      "type": "heading",
+      "text": "What is in it"
+    },
+    {
+      "type": "paragraph",
+      "text": "The May 2026 new-features guide describes over 300 features, with a focus on artificial intelligence and developer productivity. They include AI vector search, RAFT protocol support for sharding, and SQL and PL/SQL enhancements such as new data types and language features."
+    },
+    {
+      "type": "heading",
+      "text": "Open standards"
+    },
+    {
+      "type": "paragraph",
+      "text": "Oracle positions the Autonomous AI Lakehouse as Oracle AI Database combined with an Apache Iceberg data lake. The release also supports the Model Context Protocol, popular agentic AI frameworks and ONNX embedding models."
+    },
+    {
+      "type": "callout",
+      "title": "If you are on 23ai",
+      "text": "Because the move is a release update, plan it like a patch: test your application suite on a copy, and read the new-features guide for behavior changes."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Oracle AI Database 26ai",
+          "url": "https://www.oracle.com/pl/database/ai-native-database-26ai/"
+        },
+        {
+          "label": "New features guide (Oracle docs)",
+          "url": "https://docs.oracle.com/en/database/oracle/oracle-database/26/nfcoa/all-nfg.html"
+        }
+      ]
+    }
+  ]
+}

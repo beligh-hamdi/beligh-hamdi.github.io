@@ -1,13 +1,16 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_ITEMS } from '../data/navigation';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { toggleRailExpanded } from '../store/slices/preferencesSlice';
 import { useI18n } from '../hooks/useI18n';
 import { CookieShape } from './ExpressiveShapes';
+import { ExternalLink } from './ExternalLink';
 import { MaterialSymbol } from './MaterialSymbol';
 import { ThemeControls } from './ThemeControls';
 import { PwaManager } from './PwaManager';
+import { InstallAppButton } from './InstallAppButton';
+import { FullscreenToggle } from './FullscreenToggle';
 
 export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
@@ -15,9 +18,23 @@ export function Layout({ children }: { children: ReactNode }) {
   const railExpanded = useAppSelector((state) => state.preferences.railExpanded);
   const { t, format, profile } = useI18n();
   const [bouncingPath, setBouncingPath] = useState<string | null>(null);
+  const [routeAnnouncement, setRouteAnnouncement] = useState('');
+  const mainRef = useRef<HTMLElement>(null);
+  const isFirstRender = useRef(true);
 
+  // SPA route change: reset scroll, move focus to <main>, and announce the new
+  // page title (WCAG 2.4.3 Focus Order, 4.1.3 Status Messages).
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    mainRef.current?.focus({ preventScroll: true });
+    const timer = window.setTimeout(() => {
+      setRouteAnnouncement(format(t.a11y.pageLoaded, { title: document.title }));
+    }, 150);
+    return () => window.clearTimeout(timer);
   }, [location.pathname]);
 
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -48,9 +65,14 @@ export function Layout({ children }: { children: ReactNode }) {
         {t.nav.skipToContent}
       </a>
 
+      {/* Route change announcer for screen readers */}
+      <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
+        {routeAnnouncement}
+      </div>
+
       {/* Desktop Adaptive Navigation Rail */}
       <aside
-        aria-label={t.nav.primaryNavLabel}
+        aria-label={t.nav.sidebarLabel}
         className={`hidden lg:flex flex-col justify-between sticky top-0 h-screen shrink-0 border-r border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_50%,transparent)] bg-[var(--md-sys-color-surface-container-low)] py-5 transition-[width] duration-300 ease-out ${
           railExpanded ? 'w-[244px] px-4' : 'w-[92px] px-3 items-center'
         }`}
@@ -63,25 +85,31 @@ export function Layout({ children }: { children: ReactNode }) {
           >
             <Link
               to="/"
-              className="group flex items-center gap-3 focus-visible:rounded-2xl"
-              aria-label={`${profile.fullName} ${t.nav.home}`}
+              className="group flex items-center gap-3 rounded-2xl"
             >
               <span className="relative flex h-12 w-12 items-center justify-center text-[var(--md-sys-color-primary)] transition-transform duration-300 group-hover:scale-105 group-hover:rotate-6">
                 <CookieShape className="absolute inset-0 h-full w-full" />
-                <span className="relative font-extrabold text-base tracking-tight text-[var(--md-sys-color-on-primary)]">
+                <span
+                  aria-hidden="true"
+                  className="relative font-extrabold text-base tracking-tight text-[var(--md-sys-color-on-primary)]"
+                >
                   {profile.monogram}
                 </span>
               </span>
               {railExpanded && (
-                <div className="flex flex-col leading-tight">
+                <span className="flex flex-col leading-tight">
                   <span className="m3-title-medium text-[var(--md-sys-color-on-surface)]">
                     {profile.firstName}
                   </span>
                   <span className="m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
                     {profile.lastName}
                   </span>
-                </div>
+                </span>
               )}
+              {/* WCAG 2.5.3: the accessible name starts with the visible text. */}
+              <span className="sr-only">
+                {railExpanded ? ` — ${t.nav.home}` : `${profile.fullName} — ${t.nav.home}`}
+              </span>
             </Link>
 
             <button
@@ -100,7 +128,10 @@ export function Layout({ children }: { children: ReactNode }) {
             </button>
           </div>
 
-          <nav className={`flex flex-col gap-2 ${railExpanded ? 'w-full' : 'items-center w-full'}`}>
+          <nav
+            aria-label={t.nav.primaryNavLabel}
+            className={`flex flex-col gap-2 ${railExpanded ? 'w-full' : 'items-center w-full'}`}
+          >
             {NAV_ITEMS.map((item) => {
               const label = t.nav[item.id];
               return (
@@ -117,7 +148,7 @@ export function Layout({ children }: { children: ReactNode }) {
                               ? 'is-active bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-bold'
                               : 'text-[var(--md-sys-color-on-surface-variant)] hover:bg-[color-mix(in_srgb,var(--md-sys-color-primary)_8%,transparent)] hover:text-[var(--md-sys-color-on-surface)] font-medium'
                           }`
-                        : `flex-col justify-center gap-1 py-1.5 w-full ${
+                        : `flex-col justify-center gap-1 min-h-[56px] py-1.5 w-full rounded-2xl ${
                             isActive
                               ? 'is-active text-[var(--md-sys-color-on-surface)] font-bold'
                               : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)] font-medium'
@@ -162,8 +193,8 @@ export function Layout({ children }: { children: ReactNode }) {
             className={`m3-btn-filled ${
               railExpanded ? 'w-full justify-center' : '!w-14 !h-14 !px-0 !rounded-[20px]'
             }`}
-            title={t.nav.sayHello}
-            aria-label={t.nav.sayHello}
+            title={railExpanded ? undefined : t.nav.sayHello}
+            aria-label={railExpanded ? undefined : t.nav.sayHello}
           >
             <MaterialSymbol name="chat_bubble" filled size={20} />
             {railExpanded && <span>{t.nav.sayHello}</span>}
@@ -173,31 +204,41 @@ export function Layout({ children }: { children: ReactNode }) {
 
       {/* Main Content Shell */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 backdrop-blur-md bg-[color-mix(in_srgb,var(--md-sys-color-surface)_84%,transparent)] border-b border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_42%,transparent)]">
-          <div className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-10 h-[72px]">
+        <header className="sticky top-0 z-30 backdrop-blur-md bg-[color-mix(in_srgb,var(--md-sys-color-surface)_92%,transparent)] border-b border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_42%,transparent)]">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-4 sm:px-6 lg:px-10 min-h-[72px] py-2">
             <div className="flex items-center gap-3">
               <Link
                 to="/"
-                className="flex lg:hidden items-center gap-2.5"
-                aria-label={`${profile.fullName} ${t.nav.home}`}
+                className="flex lg:hidden items-center gap-2.5 rounded-2xl"
               >
-                <span className="relative flex h-10 w-10 items-center justify-center text-[var(--md-sys-color-primary)]">
+                <span className="relative flex h-11 w-11 items-center justify-center text-[var(--md-sys-color-primary)]">
                   <CookieShape className="absolute inset-0 h-full w-full" />
-                  <span className="relative font-extrabold text-sm text-[var(--md-sys-color-on-primary)]">
+                  <span
+                    aria-hidden="true"
+                    className="relative font-extrabold text-sm text-[var(--md-sys-color-on-primary)]"
+                  >
                     {profile.monogram}
                   </span>
                 </span>
                 <span className="m3-title-large text-[var(--md-sys-color-on-surface)]">
                   {profile.firstName}
                 </span>
+                <span className="sr-only">
+                  {` ${profile.lastName} — ${t.nav.home}`}
+                </span>
               </Link>
 
               <div className="hidden lg:flex items-center gap-2.5">
-                <span className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--md-sys-color-primary)]" />
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-2.5 w-2.5 rounded-full bg-[var(--md-sys-color-primary)]"
+                />
                 <span className="m3-title-medium text-[var(--md-sys-color-on-surface)]">
                   {profile.fullName}
                 </span>
-                <span className="text-[var(--md-sys-color-outline)]">/</span>
+                <span aria-hidden="true" className="text-[var(--md-sys-color-outline)]">
+                  /
+                </span>
                 <span className="m3-label-large text-[var(--md-sys-color-on-surface-variant)]">
                   {breadcrumbLabel}
                 </span>
@@ -205,24 +246,22 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <a
+              <ExternalLink
                 href={profile.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="hidden md:inline-flex m3-btn-text !min-h-[44px]"
               >
                 <MaterialSymbol name="work" size={18} />
                 <span>LinkedIn</span>
-              </a>
-              <a
+              </ExternalLink>
+              <ExternalLink
                 href={profile.githubUrl}
-                target="_blank"
-                rel="noreferrer"
                 className="hidden md:inline-flex m3-btn-text !min-h-[44px]"
               >
                 <MaterialSymbol name="code" size={18} />
                 <span>GitHub</span>
-              </a>
+              </ExternalLink>
+              <InstallAppButton />
+              <FullscreenToggle />
               <ThemeControls />
             </div>
           </div>
@@ -230,6 +269,8 @@ export function Layout({ children }: { children: ReactNode }) {
 
         <main
           id="main-content"
+          ref={mainRef}
+          tabIndex={-1}
           className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-28 lg:pb-14"
         >
           <PwaManager />
@@ -239,7 +280,10 @@ export function Layout({ children }: { children: ReactNode }) {
         <footer className="border-t border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_45%,transparent)] bg-[var(--md-sys-color-surface-container-low)] pb-28 lg:pb-10 pt-8">
           <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
             <div className="flex items-center gap-3">
-              <span className="relative flex h-10 w-10 items-center justify-center text-[var(--md-sys-color-primary)]">
+              <span
+                aria-hidden="true"
+                className="relative flex h-10 w-10 items-center justify-center text-[var(--md-sys-color-primary)]"
+              >
                 <CookieShape className="absolute inset-0 h-full w-full" />
                 <span className="relative font-extrabold text-sm text-[var(--md-sys-color-on-primary)]">
                   {profile.monogram}
@@ -255,35 +299,25 @@ export function Layout({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <nav aria-label={t.nav.footerNavLabel} className="flex flex-wrap items-center gap-2">
               {NAV_ITEMS.map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  className="m3-btn-text !min-h-[40px] !px-3.5 text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]"
+                  className="m3-btn-text !min-h-[44px] !px-3.5 text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-primary)]"
                 >
                   {t.nav[item.id]}
                 </Link>
               ))}
-              <a
-                href={profile.linkedinUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="m3-btn-text !min-h-[40px] !px-3.5"
-              >
+              <ExternalLink href={profile.linkedinUrl} className="m3-btn-text !min-h-[44px] !px-3.5">
                 LinkedIn
                 <MaterialSymbol name="north_east" size={16} />
-              </a>
-              <a
-                href={profile.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="m3-btn-text !min-h-[40px] !px-3.5"
-              >
+              </ExternalLink>
+              <ExternalLink href={profile.githubUrl} className="m3-btn-text !min-h-[44px] !px-3.5">
                 GitHub
                 <MaterialSymbol name="north_east" size={16} />
-              </a>
-            </div>
+              </ExternalLink>
+            </nav>
           </div>
         </footer>
       </div>
@@ -293,7 +327,7 @@ export function Layout({ children }: { children: ReactNode }) {
         aria-label={t.nav.mobileNavLabel}
         className="lg:hidden fixed bottom-4 inset-x-0 z-40 flex justify-center px-4 pointer-events-none"
       >
-        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_60%,transparent)] bg-[color-mix(in_srgb,var(--md-sys-color-surface-container-high)_92%,transparent)] backdrop-blur-lg p-1.5 shadow-xl">
+        <div className="pointer-events-auto flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_60%,transparent)] bg-[color-mix(in_srgb,var(--md-sys-color-surface-container-high)_96%,transparent)] backdrop-blur-lg p-1.5 shadow-xl">
           {NAV_ITEMS.map((item) => (
             <NavLink
               key={item.to}

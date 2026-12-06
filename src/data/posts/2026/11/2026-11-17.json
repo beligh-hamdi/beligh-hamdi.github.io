@@ -1,0 +1,78 @@
+{
+  "slug": "project-leyden-aot-cache-startup",
+  "title": "Project Leyden: faster Java startup with the AOT cache",
+  "excerpt": "Leyden has shipped AOT class loading, command-line ergonomics and method profiling. Compiled code in the cache is the next step.",
+  "category": "Engineering",
+  "date": "Nov 17, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "java",
+    "project leyden",
+    "aot",
+    "startup",
+    "performance"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "speed",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Project Leyden is the OpenJDK effort to make Java applications start and warm up faster by shifting work earlier. Its building block is the AOT cache: you observe an application once, store what the JVM learned, and reuse it on later runs."
+    },
+    {
+      "type": "heading",
+      "text": "What has already shipped"
+    },
+    {
+      "type": "list",
+      "items": [
+        "JEP 483, ahead-of-time class loading and linking, arrived in JDK 24.",
+        "JEP 514, ahead-of-time cache command-line ergonomics, and JEP 515, ahead-of-time method profiling, arrived in JDK 25."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "The two-step workflow"
+    },
+    {
+      "type": "paragraph",
+      "text": "You create the cache with a training run, then use it in production runs of the same application."
+    },
+    {
+      "type": "code",
+      "language": "bash",
+      "code": "# Training run: record what the JVM learns and write the cache\njava -XX:AOTCacheOutput=app.aot -jar app.jar\n\n# Production run: start from the cache\njava -XX:AOTCache=app.aot -jar app.jar"
+    },
+    {
+      "type": "heading",
+      "text": "Next: compiled code in the cache"
+    },
+    {
+      "type": "paragraph",
+      "text": "JEP 544, ahead-of-time code compilation, would store compiled native code in the cache in addition to profiling data. Coverage we reviewed points to JDK 28 for it, but it is not in the JDK 28 JEP list in our JDK 28 article, and sources disagree on its release, so confirm its status on the JEP page. One independent benchmark reported an overall startup improvement of about 51% with AOT code caching enabled. That is one author's test, not an official figure."
+    },
+    {
+      "type": "callout",
+      "title": "Practical advice",
+      "text": "The cache is only as good as the training run. Exercise the startup paths your service really uses, and rebuild the cache whenever the JDK or the application jar changes."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "JEP 483: Ahead-of-Time Class Loading and Linking (OpenJDK)",
+          "url": "https://openjdk.org/jeps/483"
+        },
+        {
+          "label": "JEP 544: Project Leyden takes the next step (VirtusLab)",
+          "url": "https://virtuslab.com/blog/software-development/jep-544-project-leyden-takes-the-next-step/"
+        },
+        {
+          "label": "What's new in Leyden (Quarkus Insights)",
+          "url": "https://quarkus.io/blog/quarkus-insights-266-whats-new-in-leyden/"
+        }
+      ]
+    }
+  ]
+}

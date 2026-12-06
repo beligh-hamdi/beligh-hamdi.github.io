@@ -1,0 +1,70 @@
+{
+  "slug": "java-ecosystem-september-2026-roundup",
+  "title": "The Java ecosystem in September 2026: JDK 27, Groovy 6, JobRunr 9 and more",
+  "excerpt": "A month of Java releases in one place: JDK 27 GA, Groovy 6.0, TornadoVM 7.0, JobRunr 9.0, Jakarta CDI 5.0 and point releases for Quarkus, Micronaut and LangChain4j.",
+  "category": "Engineering",
+  "date": "Sep 29, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "java",
+    "jdk 27",
+    "groovy",
+    "jakarta ee",
+    "roundup"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "arch",
+  "icon": "coffee",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "This roundup follows the weekly InfoQ Java news posts for September 2026. We read headline-level summaries, so use the linked posts for detail."
+    },
+    {
+      "type": "heading",
+      "text": "Week by week"
+    },
+    {
+      "type": "list",
+      "items": [
+        "September 7: new OpenJDK JEPs, GA releases of Jakarta CDI 5.0 and ADK for Kotlin 1.0, and the September edition of Open Liberty.",
+        "September 14: the general availability of JDK 27, together with LibericaJDK 27, OpenJProxy 1.0, A2A Jakarta 1.0 and Payara 7.4.0.",
+        "September 21: GA releases of TornadoVM 7.0 and Groovy 6.0, plus point releases of GraalVM and Gradle.",
+        "September 28: GA releases of JobRunr 9.0 and OpenXava 8.0, plus point releases for Quarkus, Micronaut and LangChain4j."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Also this month"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spring Boot 4.2.0-M2 was published on September 25, the second milestone on the road to 4.2 after M1 on August 20."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Java news roundup, September 7 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/09/java-news-roundup-sep07-2026/"
+        },
+        {
+          "label": "Java news roundup, September 14 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/09/java-news-roundup-sep14-2026/"
+        },
+        {
+          "label": "Java news roundup, September 21 (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/09/java-news-roundup-sep21-2026/"
+        },
+        {
+          "label": "Java news roundup, September 28 (InfoQ)",
+          "url": "https://infoq.com/news/2026/10/java-news-roundup-sep28-2026/"
+        },
+        {
+          "label": "Spring Boot 4.2.0-M2 available now (Spring Blog)",
+          "url": "https://spring.io/blog/2026/09/25/spring-boot-4-2-0-M2-available-now/"
+        }
+      ]
+    }
+  ]
+}

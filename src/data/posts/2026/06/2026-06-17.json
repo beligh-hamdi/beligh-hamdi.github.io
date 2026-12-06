@@ -1,0 +1,61 @@
+{
+  "slug": "mysql-9-7-lts-calendar-versioning",
+  "title": "MySQL 9.7 LTS and the move to calendar versioning",
+  "excerpt": "MySQL 9.7 is the new long-term support line, MySQL 8.0 reached end of life, and Oracle announced calendar versioning on June 16.",
+  "category": "Engineering",
+  "date": "Jun 17, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "mysql",
+    "database",
+    "lts",
+    "oracle",
+    "versioning"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Oracle announced MySQL 9.7.0 LTS on April 21, 2026, establishing the 9.7.x long-term support line. A critical security patch, 9.7.1, followed on June 16."
+    },
+    {
+      "type": "heading",
+      "text": "What 9.7 brings"
+    },
+    {
+      "type": "list",
+      "items": [
+        "New capabilities across replication observability, high availability, telemetry, JSON-relational development and query optimization.",
+        "Dynamic Data Masking in Enterprise Edition.",
+        "Five components moved from Enterprise Edition into Community Edition."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Support and versioning changes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "MySQL 8.0 is end of life as of April 2026. Oracle encourages upgrading to MySQL 8.4 LTS or 9.7.",
+        "On June 16, Oracle announced a switch to calendar versioning, keeping the Innovation and LTS tracks. The first release under the new scheme is the MySQL 26.10 Innovation release."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Upgrade planning",
+      "text": "If you are still on 8.0, you are on an unsupported version. Test your schema, SQL modes and authentication plugins against 8.4 or 9.7 before you migrate."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "MySQL 9.7 is out, and the community wins (Oracle blog)",
+          "url": "https://blogs.oracle.com/mysql/mysql-9-7-is-out-and-the-community-wins"
+        }
+      ]
+    }
+  ]
+}

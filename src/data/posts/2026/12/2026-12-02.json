@@ -1,0 +1,78 @@
+{
+  "slug": "github-actions-pull-request-target-blocked",
+  "title": "GitHub Actions blocks pull_request_target by default in public repos",
+  "excerpt": "From December 2, 2026, public repositories block pull_request_target unless an Actions event policy allows it. Here is who is affected and how to fix a workflow.",
+  "category": "Security",
+  "date": "Dec 2, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "github actions",
+    "security",
+    "pull_request_target",
+    "ci/cd",
+    "supply chain"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "arch",
+  "icon": "shield",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Starting December 2, 2026, GitHub Actions blocks pull_request_target events by default in all public repositories, unless an applicable Actions event policy explicitly allows them. Enforcement was first scheduled for November 2 and was moved back by a month."
+    },
+    {
+      "type": "heading",
+      "text": "Who is affected"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Public repositories on GitHub Free, Team and Enterprise Cloud.",
+        "Not affected: GitHub Enterprise Server, and private and internal repositories.",
+        "Secondary sources report two brownouts before enforcement, on November 9 and 16, each from 16:00 to 18:00 UTC."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Why this event is risky"
+    },
+    {
+      "type": "paragraph",
+      "text": "pull_request_target runs in the context of the base repository, with access to its secrets and a write-capable token. If a workflow also checks out and runs code from the pull request, a fork can execute attacker-controlled code with those privileges. That pattern has been behind several supply chain incidents, which is why the default is changing."
+    },
+    {
+      "type": "heading",
+      "text": "What to do"
+    },
+    {
+      "type": "list",
+      "items": [
+        "If a job does not need secrets or a write token, switch the trigger to pull_request, the usual fix.",
+        "If you genuinely need pull_request_target, allow it through an Actions event policy, and scope the policy to specific workflow files where you can.",
+        "Never check out and execute untrusted pull request code in a pull_request_target job. Label-gate or split the workflow instead."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Also coming",
+      "text": "Coverage of the same changelog cycle lists ARM32 job execution ending on hosted runners for Windows and Linux by December 8, 2026. Check your runner labels."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "pull_request_target blocked by default on December 2 (GitHub changelog)",
+          "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2"
+        },
+        {
+          "label": "Securely using pull_request_target (GitHub Docs)",
+          "url": "https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target"
+        },
+        {
+          "label": "GitHub to block pull_request_target (Socket)",
+          "url": "https://socket.dev/blog/github-to-block-pull-request-target"
+        }
+      ]
+    }
+  ]
+}

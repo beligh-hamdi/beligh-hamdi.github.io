@@ -1,0 +1,62 @@
+{
+  "slug": "elasticsearch-9-5-columnar-mode-semantic-field",
+  "title": "Elasticsearch 9.5: columnar mode and semantic search for images and PDFs",
+  "excerpt": "Elasticsearch 9.5 adds a columnar index mode in technical preview and extends the semantic field to images, audio, video and PDFs.",
+  "category": "Engineering",
+  "date": "Aug 5, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "elasticsearch",
+    "elastic",
+    "search",
+    "vector search",
+    "ai agents"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "search",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Elastic's 9.x line moved quickly in 2026. Agent Builder, for building AI agents that reason over Elasticsearch data, became generally available with 9.3 in February."
+    },
+    {
+      "type": "heading",
+      "text": "What 9.5 adds"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Columnar Mode, a new index mode in technical preview. It stores each field once in the column store, with no inverted index by default.",
+        "A semantic field that extends semantic search to images, audio, video and PDF files.",
+        "Agent Builder tracing, so you can see what an agent did and why."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How to evaluate it"
+    },
+    {
+      "type": "paragraph",
+      "text": "Columnar Mode is aimed at analytics-heavy workloads where you aggregate and filter far more than you full-text search. Because it is in technical preview, test it on a copy of real data and compare storage and query speed before you rely on it."
+    },
+    {
+      "type": "callout",
+      "title": "Preview caution",
+      "text": "Technical preview features can change or be removed. Keep them out of production indices until they are generally available."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What's new in Elastic 9.5.0",
+          "url": "https://www.elastic.co/blog/whats-new-elastic-9-5-0"
+        },
+        {
+          "label": "Elastic DevRel newsletter, February 2026",
+          "url": "https://www.elastic.co/blog/devrel-newsletter-february-2026"
+        }
+      ]
+    }
+  ]
+}

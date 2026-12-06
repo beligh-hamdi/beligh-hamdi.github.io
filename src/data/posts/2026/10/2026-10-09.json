@@ -1,0 +1,63 @@
+{
+  "slug": "python-3-15-lazy-imports-frozendict",
+  "title": "Python 3.15: lazy imports, frozendict and a built-in sampling profiler",
+  "excerpt": "Python 3.15 arrived on October 9, 2026 with a lazy keyword for imports, a frozendict builtin, sentinel values, the Tachyon profiler and UTF-8 as the default encoding.",
+  "category": "Engineering",
+  "date": "Oct 9, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "python",
+    "python 3.15",
+    "pep",
+    "profiling",
+    "free-threading"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "code",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Python 3.15 was released on October 9, 2026. The official What's New page is the authoritative reference, and these are the changes most developers will notice."
+    },
+    {
+      "type": "heading",
+      "text": "Language and builtins"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Lazy imports (PEP 810): a new lazy soft keyword defers loading a module until the name is first used, which can cut startup time. Lazy imports are only allowed at module scope.",
+        "frozendict (PEP 814): an immutable dict-like type in builtins. It is not a dict subclass, and it is hashable when its keys and values are.",
+        "Sentinel (PEP 661): a builtin for creating unique sentinel values.",
+        "UTF-8 becomes the default encoding."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Tooling and runtime"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tachyon (PEP 799): a low-overhead statistical sampling profiler that attaches to a running process without a restart, in a new profiling package.",
+        "A stable ABI for free-threaded builds, and a new PyBytesWriter C API.",
+        "The profile module is deprecated and scheduled for removal in 3.17."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Upgrade tip",
+      "text": "Try lazy imports on a CLI tool where import time dominates startup. Move one heavy import first and measure, since import side effects now happen later."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What's New in Python 3.15 (Python docs)",
+          "url": "https://docs.python.org/3/whatsnew/3.15.html"
+        }
+      ]
+    }
+  ]
+}

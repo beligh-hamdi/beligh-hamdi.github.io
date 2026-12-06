@@ -1,0 +1,59 @@
+{
+  "slug": "node-js-26-lts-lithium-temporal",
+  "title": "Node.js 26 becomes LTS \"Lithium\": Temporal on by default",
+  "excerpt": "Node.js 26 entered long-term support on October 28, 2026. Temporal is enabled without flags, V8 is 14.6, and old stream modules are gone.",
+  "category": "Web & Dev",
+  "date": "Oct 29, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "node.js",
+    "lts",
+    "temporal",
+    "javascript",
+    "v8"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "cookie",
+  "icon": "terminal",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Node.js 26 shipped as a Current release on May 5, 2026 and moved to LTS, codenamed \"Lithium\", with version 26.13.0 on October 28. Reported support runs until April 2029. Node 26.12.1 on October 21 was a security release addressing several CVEs."
+    },
+    {
+      "type": "heading",
+      "text": "What is in Node 26"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Temporal, the modern date and time API, is enabled globally without harmony flags.",
+        "V8 14.6, drawn from Chromium 146, and Undici 8.0.2 for the HTTP client.",
+        "Several legacy stream modules were removed, so a package that requires them directly will break. Readable streams also read one buffer at a time instead of reading ahead.",
+        "Node 26.1.0 added an experimental node:ffi module for loading dynamic libraries and calling native symbols."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Release cadence"
+    },
+    {
+      "type": "paragraph",
+      "text": "Node 26 is the last release under the old odd and even schedule, before Node.js moves to a yearly release cadence. A Node 27.0.0 alpha followed on October 29."
+    },
+    {
+      "type": "callout",
+      "title": "Upgrading from 22 or 24",
+      "text": "Since Node 25 the official Linux binaries link against libatomic, which may need separate installation on minimal images. Test your container base images."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Node.js 26.0.0 release notes (nodejs.org)",
+          "url": "https://nodejs.org/blog/release/v26.0.0"
+        }
+      ]
+    }
+  ]
+}

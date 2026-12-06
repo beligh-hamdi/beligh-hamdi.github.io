@@ -284,6 +284,21 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    color-scheme: light;
+    /* WCAG 2.4.11 Focus Not Obscured: keep focused items clear of the sticky
+       72px top app bar and the floating bottom navigation pill. */
+    scroll-padding-top: 88px;
+    scroll-padding-bottom: 104px;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-bottom: 24px;
+    }
   }
 
   body {
@@ -308,9 +323,15 @@
     font-family: var(--m3-font-mono);
   }
 
+  /* WCAG 2.4.7 / 2.4.13: 3px primary halo, >= 3:1 against all surfaces */
   :focus-visible {
     outline: 3px solid var(--md-sys-color-primary);
     outline-offset: 2px;
+  }
+
+  /* Programmatic focus targets (route change → <main>, success headings) */
+  [tabindex='-1']:focus {
+    outline: none;
   }
 }
 
@@ -600,10 +621,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.45rem;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0 1.05rem;
     border-radius: var(--m3-shape-full);
-    border: 1px solid var(--md-sys-color-outline-variant);
+    border: 1px solid var(--md-sys-color-outline);
     background-color: var(--md-sys-color-surface-container-lowest);
     color: var(--md-sys-color-on-surface-variant);
     font-size: 0.875rem;
@@ -642,7 +663,7 @@
     min-height: 52px;
     padding: 0.85rem 1.1rem;
     border-radius: var(--m3-shape-lg);
-    border: 1.5px solid var(--md-sys-color-outline-variant);
+    border: 1.5px solid var(--md-sys-color-outline);
     background-color: var(--md-sys-color-surface-container-low);
     color: var(--md-sys-color-on-surface);
     font-family: var(--m3-font-body);
@@ -654,21 +675,48 @@
       box-shadow var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
   }
   .m3-input::placeholder {
-    color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 75%, transparent);
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 1;
   }
   .m3-input:focus {
-    outline: none;
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 1px;
     border-radius: var(--m3-shape-md);
     border-color: var(--md-sys-color-primary);
     background-color: var(--md-sys-color-surface-container-lowest);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-primary) 18%, transparent);
   }
   .m3-input.is-error {
     border-color: var(--md-sys-color-error);
     background-color: color-mix(in srgb, var(--md-sys-color-error-container) 28%, var(--md-sys-color-surface-container-lowest));
   }
   .m3-input.is-error:focus {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-error) 22%, transparent);
+    outline-color: var(--md-sys-color-error);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--md-sys-color-error) 18%, transparent);
+  }
+
+  /* Stretched card link: one focusable link per card, whole card clickable,
+     no nested interactive elements (WCAG 4.1.2 / HTML content model). */
+  .m3-stretched-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+  @supports selector(:has(*)) {
+    .m3-stretched-link:focus-visible {
+      outline: none;
+    }
+    .m3-card:has(.m3-stretched-link:focus-visible) {
+      outline: 3px solid var(--md-sys-color-primary);
+      outline-offset: 3px;
+    }
+  }
+  /* Interactive controls layered above the stretched link */
+  .m3-above-link {
+    position: relative;
+    z-index: 2;
   }
 
   /* Contrasting Cycling Icon Medallions */
@@ -861,5 +909,41 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Honor individuals — increased contrast preference (WCAG 1.4.3 / 1.4.11 → AAA-leaning) */
+@media (prefers-contrast: more) {
+  :root,
+  .dark,
+  :root[data-palette],
+  .dark[data-palette] {
+    --md-sys-color-outline-variant: var(--md-sys-color-outline);
+    --md-sys-color-on-surface-variant: var(--md-sys-color-on-surface);
+  }
+}
+
+/* Windows High Contrast / forced colors: restore boundaries and state cues */
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
+  .m3-btn-filled,
+  .m3-btn-tonal,
+  .m3-icon-btn,
+  .m3-card,
+  .m3-card-tonal,
+  .m3-snackbar {
+    border: 1px solid CanvasText;
+  }
+  .m3-chip.is-active,
+  .m3-icon-btn.is-toggled,
+  [aria-current='page'],
+  [aria-checked='true'] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+  .m3-symbol {
+    forced-color-adjust: auto;
   }
 }

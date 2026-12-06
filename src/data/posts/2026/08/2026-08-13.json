@@ -1,0 +1,54 @@
+{
+  "slug": "docker-model-runner-gordon-vmm-2026",
+  "title": "Docker in 2026: Model Runner, Gordon the agent and a new VMM",
+  "excerpt": "Docker kept pushing local AI in 2026: Gemma 4 on Docker Hub, Claude Code with Model Runner, the Gordon agent GA and a VMM public beta.",
+  "category": "Engineering",
+  "date": "Aug 13, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "docker",
+    "containers",
+    "model runner",
+    "ai",
+    "docker desktop"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "inventory_2",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Docker Model Runner reached general availability in October 2025 and is meant to work wherever Docker runs. Through 2026 Docker built on it."
+    },
+    {
+      "type": "heading",
+      "text": "Timeline"
+    },
+    {
+      "type": "list",
+      "items": [
+        "January 26: a post on running Claude Code locally with Docker Model Runner, described as free, on-device and private.",
+        "April 2: Gemma 4 became available on Docker Hub, and a Docker Desktop release added an MSI installer for Windows, smarter storage compaction for WSL2 and NVIDIA AI Workbench integration.",
+        "May 19: Gordon, Docker's AI agent for the container workflow, became generally available.",
+        "August 12: Docker VMM entered public beta as a complete overhaul built for performance."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Why it matters"
+    },
+    {
+      "type": "paragraph",
+      "text": "Running models through the same tooling as your containers makes local AI development reproducible: a Compose file can describe both your app and the model it uses."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Announcing Docker Model Runner GA",
+          "url": "https://www.docker.com/blog/announcing-docker-model-runner-ga/"
+        }
+      ]
+    }
+  ]
+}

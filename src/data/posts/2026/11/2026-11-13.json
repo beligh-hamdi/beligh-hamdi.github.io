@@ -1,0 +1,72 @@
+{
+  "slug": "claude-code-2026-agents-review",
+  "title": "Claude Code in 2026: agents, reviews and a browser",
+  "excerpt": "Through 2026 Claude Code added an agent view, a background /code-review, dynamic workflows across dozens to hundreds of subagents, and a built-in browser in the desktop app.",
+  "category": "AI",
+  "date": "Nov 13, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "claude code",
+    "ai",
+    "agents",
+    "developer tools",
+    "code review"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "terminal",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Claude Code's 2026 changelog reads like a roadmap for agent-driven development: more parallel agents, more automation, and better visibility into what is running. These are the changes that matter most for day-to-day work, drawn from the official weekly digests."
+    },
+    {
+      "type": "heading",
+      "text": "Visibility: see every agent"
+    },
+    {
+      "type": "paragraph",
+      "text": "In May an agent view showed, through claude agents, what is running, what is blocked and what has finished. Background sessions also started appearing in /resume, so work you began earlier is easier to pick back up."
+    },
+    {
+      "type": "heading",
+      "text": "Review and automation"
+    },
+    {
+      "type": "list",
+      "items": [
+        "/code-review gained a command that reports correctness bugs (week 21).",
+        "Dynamic workflows coordinate dozens to hundreds of subagents (week 22).",
+        "/code-review runs as a background subagent (week 30)."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Desktop and models"
+    },
+    {
+      "type": "list",
+      "items": [
+        "A built-in browser in the Desktop app (week 28).",
+        "Claude Fable 5.1 became available in Claude Code with a 1M-token context window (week 36, early September)."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The official digests are numbered by week, and third-party trackers disagree on some dates. Check the changelog for exact versions before you write them into a team guideline."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Claude Code what's new (Anthropic docs)",
+          "url": "https://code.claude.com/docs/en/whats-new"
+        },
+        {
+          "label": "Claude Code changelog (Anthropic docs)",
+          "url": "https://code.claude.com/docs/en/changelog"
+        }
+      ]
+    }
+  ]
+}

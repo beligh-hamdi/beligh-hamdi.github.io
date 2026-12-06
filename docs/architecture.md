@@ -20,13 +20,13 @@
 │   ├── robots.txt                 # Crawler directives
 │   └── sitemap.xml                # Search engine sitemap
 └── src/
-    ├── components/                # Layout, ThemeControls, PwaManager, SnackbarHost, Shapes
+    ├── components/                # Layout, ThemeControls, PwaManager, InstallAppButton, FullscreenToggle, SnackbarHost, Shapes
     ├── data/                      # All website data in JSON + thin typed loaders
     │   ├── i18n/en.json           # English UI strings
     │   ├── i18n/fr.json           # French UI strings
     │   ├── navigation.json        # Routes, contact topic IDs, supported languages
     │   ├── palettes.json          # Dynamic M3 color palettes
-    │   ├── posts.json             # Blog categories & articles
+    │   ├── posts/                 # index.json (categories, language, page size) + YYYY/MM/YYYY-MM-DD.json per article
     │   └── profile.json           # Profile bio, skills, pillars, projects, socials (EN/FR)
     ├── hooks/useI18n.ts           # Reads Redux language and resolves JSON data
     ├── pages/                     # HomePage, BlogPage, BlogPostPage, ContactPage
@@ -39,7 +39,7 @@ All content, configuration lists, palettes, navigation metadata, and UI strings 
 
 ## Static SPA Route Generation
 
-During `npm run build`, the `githubPagesSpaRoutes` plugin in `vite.config.ts` reads every post slug from `src/data/posts.json` and emits static `index.html` entrypoints at:
+During `npm run build`, the `githubPagesSpaRoutes` plugin in `vite.config.ts` reads every article slug from `src/data/posts/YYYY/MM/` and emits static `index.html` entrypoints at:
 
 - `dist/blog/index.html`
 - `dist/contact/index.html`

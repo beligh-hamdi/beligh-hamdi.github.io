@@ -1,0 +1,66 @@
+{
+  "slug": "spring-security-7-mfa-oauth2-defaults",
+  "title": "Spring Security 7: built-in MFA, OAuth2 defaults and breaking removals",
+  "excerpt": "Spring Security 7 moves multi-factor authentication into the core, folds in Kerberos and the Authorization Server, and removes several deprecated APIs.",
+  "category": "Security",
+  "date": "Jul 1, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "spring security",
+    "java",
+    "mfa",
+    "oauth2",
+    "authentication"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "security",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spring Security 7 is a major release with new features and breaking removals. Jenkins' LTS notes say Spring Security 6.x end of support was June 30, 2026, which makes the move to 7 a real deadline for many teams."
+    },
+    {
+      "type": "heading",
+      "text": "What is new"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Multi-factor authentication is built into the core. A builder such as AllRequiredFactorsAuthorizationManager can require several factors, for example a password plus a one-time token. Before Spring Security 7 you implemented MFA yourself or used a library.",
+        "The Kerberos and OAuth 2.0 Authorization Server modules moved into Spring Security itself.",
+        "OAuth2 defaults follow current best practice: PKCE is enforced and the password grant is gone."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Breaking changes to plan for"
+    },
+    {
+      "type": "list",
+      "items": [
+        "AccessDecisionManager, AccessDecisionVoter and related classes moved to a new spring-security-access module.",
+        "The and() method is removed from the HttpSecurity DSL, so configuration must use the lambda style.",
+        "Many APIs deprecated in earlier versions are removed."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Migration tip",
+      "text": "Upgrade to the latest 6.x first, fix every deprecation warning, then move to 7. It turns most breaking changes into compile errors you already know."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What's new in Spring Security 7 (reference)",
+          "url": "https://docs.spring.io/spring-security/reference/7.0/whats-new.html"
+        },
+        {
+          "label": "Jenkins LTS changelog",
+          "url": "https://www.jenkins.io/changelog-stable/"
+        }
+      ]
+    }
+  ]
+}

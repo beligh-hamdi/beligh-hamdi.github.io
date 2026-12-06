@@ -1,0 +1,70 @@
+{
+  "slug": "kubernetes-1-37-garhwal-whats-new",
+  "title": "Kubernetes 1.37 \"Garhwal\": Metrics API GA, scale-to-zero HPA and rootless kubelet",
+  "excerpt": "Kubernetes 1.37 shipped on August 26, 2026 with 67 enhancements. The Metrics API and DRA extended resources go stable, and HPA scale to zero reaches beta.",
+  "category": "Engineering",
+  "date": "Sep 1, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "kubernetes",
+    "k8s",
+    "devops",
+    "containers",
+    "cloud native"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "dns",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Kubernetes v1.37, codenamed \"Garhwal\", was released on August 26, 2026. By InfoQ's count it contains 67 enhancements: 27 alpha, 23 graduating to beta, 16 becoming stable, and 1 deprecation or removal."
+    },
+    {
+      "type": "heading",
+      "text": "Graduating to stable"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The Metrics API, which supplies CPU and memory usage for pods and nodes, is generally available.",
+        "Resilient watchcache initialization goes stable.",
+        "Dynamic Resource Allocation (DRA) extended resource support reaches GA, after three releases of work."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Beta and alpha"
+    },
+    {
+      "type": "list",
+      "items": [
+        "HPA scale to zero graduates to beta and is enabled by default, which matters for event-driven and cost-sensitive workloads.",
+        "Rootless kubelet is in beta.",
+        "Workload-aware scheduling is among the new alpha features."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Networking and deprecations"
+    },
+    {
+      "type": "paragraph",
+      "text": "Cluster networking continues to move away from IPVS and iptables toward nftables, the newer approach built into the Linux kernel. The release also flagged that kubectl run with the --filename flag is to be deprecated."
+    },
+    {
+      "type": "callout",
+      "title": "Before you upgrade",
+      "text": "Read the release notes for removals and check which alpha features your cluster enables by feature gate. Beta features that default on, like HPA scale to zero, change behavior for existing autoscalers only if you opt your workloads in."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Kubernetes v1.37: release blog",
+          "url": "https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/"
+        }
+      ]
+    }
+  ]
+}

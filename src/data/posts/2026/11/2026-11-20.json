@@ -1,0 +1,83 @@
+{
+  "slug": "postgresql-19-released-features",
+  "title": "PostgreSQL 19 is released: parallel autovacuum, faster inserts and property graphs",
+  "excerpt": "PostgreSQL 19 shipped on November 19, 2026 with WAIT FOR LSN, REPACK CONCURRENTLY, pg_plan_advice, SNI support and deprecated MD5 passwords.",
+  "category": "Engineering",
+  "date": "Nov 20, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "postgresql",
+    "database",
+    "sql",
+    "replication",
+    "performance"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The PostgreSQL project released PostgreSQL 19 on November 19, 2026. These are the changes most teams will notice."
+    },
+    {
+      "type": "heading",
+      "text": "Replication and maintenance"
+    },
+    {
+      "type": "list",
+      "items": [
+        "WAIT FOR LSN lets applications on standbys read data they just wrote on the primary.",
+        "Logical replication can carry sequence values, which helps online upgrades.",
+        "REPACK CONCURRENTLY rebuilds tables with less operational overhead.",
+        "Autovacuum can process table indexes with parallel workers, and a new scoring system decides which tables to vacuum first."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Performance and planning"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Foreign key checks are faster, and bulk inserts ran nearly twice as fast in testing.",
+        "pg_plan_advice lets you guide the planner.",
+        "The planner gains anti-join optimizations, broader incremental sorts and eager aggregation.",
+        "GROUP BY ALL is new SQL syntax."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Security and monitoring"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Server-side SNI support through a pg_hosts.conf file.",
+        "MD5 logins now trigger a warning. MD5 is deprecated and slated for removal in favor of SCRAM.",
+        "New views: pg_stat_lock, pg_stat_recovery and pg_stat_autovacuum_scores."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "SQL/PGQ property graph queries and temporal UPDATE and DELETE support were announced in the beta, so check the final release notes for their status."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "PostgreSQL 19 released",
+          "url": "https://postgresql.org/about/news/postgresql-19-released-3449"
+        },
+        {
+          "label": "PostgreSQL 19 press kit",
+          "url": "https://www.postgresql.org/about/press/presskit19/"
+        },
+        {
+          "label": "PostgreSQL 19 release notes",
+          "url": "https://postgresql.org/docs/release/19.0"
+        }
+      ]
+    }
+  ]
+}
