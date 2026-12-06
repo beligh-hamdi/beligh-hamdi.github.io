@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { BlogCategory } from '../../data/posts';
+import { BLOG_PAGE_SIZE, type BlogCategory } from '../../data/posts';
 
 export const BLOG_STORAGE_KEYS = {
   bookmarks: 'beligh-blog-bookmarks',
@@ -10,6 +10,8 @@ export interface BlogState {
   selectedCategory: 'All' | BlogCategory;
   searchQuery: string;
   showBookmarkedOnly: boolean;
+  /** How many grid articles are currently revealed (grows by BLOG_PAGE_SIZE on "Load more"). */
+  visibleCount: number;
   bookmarkedSlugs: string[];
   readSlugs: string[];
 }
@@ -32,6 +34,7 @@ const initialState: BlogState = {
   selectedCategory: 'All',
   searchQuery: '',
   showBookmarkedOnly: false,
+  visibleCount: BLOG_PAGE_SIZE,
   bookmarkedSlugs: loadStringArray(BLOG_STORAGE_KEYS.bookmarks),
   readSlugs: loadStringArray(BLOG_STORAGE_KEYS.readSlugs),
 };
@@ -42,12 +45,18 @@ const blogSlice = createSlice({
   reducers: {
     setSelectedCategory(state, action: PayloadAction<'All' | BlogCategory>) {
       state.selectedCategory = action.payload;
+      state.visibleCount = BLOG_PAGE_SIZE;
     },
     setSearchQuery(state, action: PayloadAction<string>) {
       state.searchQuery = action.payload;
+      state.visibleCount = BLOG_PAGE_SIZE;
     },
     toggleBookmarkedOnly(state) {
       state.showBookmarkedOnly = !state.showBookmarkedOnly;
+      state.visibleCount = BLOG_PAGE_SIZE;
+    },
+    loadMorePosts(state) {
+      state.visibleCount += BLOG_PAGE_SIZE;
     },
     toggleBookmark(state, action: PayloadAction<string>) {
       const slug = action.payload;
@@ -68,6 +77,7 @@ const blogSlice = createSlice({
       state.selectedCategory = 'All';
       state.searchQuery = '';
       state.showBookmarkedOnly = false;
+      state.visibleCount = BLOG_PAGE_SIZE;
     },
   },
 });
@@ -76,6 +86,7 @@ export const {
   setSelectedCategory,
   setSearchQuery,
   toggleBookmarkedOnly,
+  loadMorePosts,
   toggleBookmark,
   markArticleRead,
   resetBlogFilters,

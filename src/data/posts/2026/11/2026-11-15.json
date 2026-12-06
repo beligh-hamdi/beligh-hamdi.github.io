@@ -1,0 +1,74 @@
+{
+  "slug": "spring-ai-2-0-mcp-agent-skills",
+  "title": "Spring AI 2.0: MCP in the box, Agent Skills and structured-output retries",
+  "excerpt": "Spring AI 2.0 went GA in June 2026 with MCP Java SDK 2.0, annotation-based MCP servers, observability and a portable Agent Skills implementation.",
+  "category": "AI",
+  "date": "Nov 15, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "spring ai",
+    "java",
+    "mcp",
+    "agents",
+    "spring boot"
+  ],
+  "coverTone": "primary",
+  "coverShape": "clover",
+  "icon": "smart_toy",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spring AI 2.0 reached general availability on June 12, 2026, and a 2.0.1 maintenance release followed on August 21. It is designed for Spring Boot 4.0 and 4.1 and Spring Framework 7. If you are on Spring AI 1.x, plan the move as a real upgrade, not a drop-in patch."
+    },
+    {
+      "type": "heading",
+      "text": "MCP moves under the Spring AI umbrella"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Spring AI 2.0 ships with MCP Java SDK 2.0.0, which targets the 2025-11-25 MCP specification.",
+        "The WebMVC and WebFlux transports now live in Spring AI and follow its release cadence. The Spring-specific mcp-spring-webflux and mcp-spring-webmvc modules are no longer shipped by the MCP Java SDK, and STDIO remains available. Package names changed, so expect to update imports and dependencies.",
+        "MCP annotations are folded in: @McpTool, @McpResource and @McpPrompt let a Spring service expose capabilities to an MCP server through method annotations."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Production concerns: observability and security"
+    },
+    {
+      "type": "paragraph",
+      "text": "MCP integration emits Micrometer spans and OpenTelemetry-compatible metrics for server interactions. OAuth 2.0 and API-key security come from the spring-ai-community/mcp-security project, so the same identity setup you use for the rest of a Spring service can protect an MCP endpoint."
+    },
+    {
+      "type": "heading",
+      "text": "Agent Skills and self-correcting output"
+    },
+    {
+      "type": "paragraph",
+      "text": "Spring AI 2.0 adds Agent Skills, a portable, Spring AI-native implementation of the AgentSkills specification, with utilities for files, shell, web fetch, tasks and auto-memory. A new StructuredOutputValidationAdvisor can self-correct after a validation failure, which is useful when a model must return JSON that matches a schema."
+    },
+    {
+      "type": "callout",
+      "title": "Upgrade note",
+      "text": "The MCP transport move is the most likely source of compile errors. Search your project for the old mcp-spring-* artifacts and the old package names before you bump the version."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Spring AI 2.0.0 GA available now (Spring Blog)",
+          "url": "https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/"
+        },
+        {
+          "label": "Spring AI 2.0 goes GA (Visual Studio Magazine)",
+          "url": "https://visualstudiomagazine.com/articles/2026/06/29/spring-ai-2-0-goes-ga-giving-java-developers-a-more-mature-ai-app-stack.aspx"
+        },
+        {
+          "label": "Spring AI 2.0.1 available now (Spring Blog)",
+          "url": "https://spring.io/blog/2026/08/21/spring-ai-2-0-1-available-now"
+        }
+      ]
+    }
+  ]
+}

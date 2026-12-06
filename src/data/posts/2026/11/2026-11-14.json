@@ -1,0 +1,69 @@
+{
+  "slug": "ollama-2026-local-agents",
+  "title": "Ollama in 2026: local models that speak the Anthropic API",
+  "excerpt": "Ollama now implements the Anthropic Messages API, so Claude Code and other agent tools can run against local models. Here is what else changed in 2026.",
+  "category": "AI",
+  "date": "Nov 14, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "ollama",
+    "local llm",
+    "llm",
+    "privacy",
+    "open models"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "arch",
+  "icon": "memory",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Ollama started 2026 as the simplest way to run open-weight models on your own machine. The biggest change for developers is compatibility: Ollama implements the Anthropic Messages API, so tools built for Claude can point at a local model."
+    },
+    {
+      "type": "heading",
+      "text": "Coding agents on local models"
+    },
+    {
+      "type": "paragraph",
+      "text": "A newer command sets up and launches coding tools such as Claude Code, OpenCode and Codex against local or cloud models, which removes most of the manual configuration."
+    },
+    {
+      "type": "heading",
+      "text": "Cloud models and Apple Silicon"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Cloud models entered preview, so larger models can run on datacenter hardware while keeping the same client workflow.",
+        "Apple Silicon gained an MLX-based backend in preview, with notable speedups for Gemma 4 through multi-token prediction."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Versions move fast"
+    },
+    {
+      "type": "paragraph",
+      "text": "Model support moved quickly through the first half of 2026, including Gemma 4 and Qwen3-Coder-Next. Aggregator sites disagree on the latest Ollama version number, so check the GitHub releases page before pinning a version for a team."
+    },
+    {
+      "type": "callout",
+      "title": "Local is not the same as equivalent",
+      "text": "Local models keep code and prompts on your machine, but they are smaller than frontier models. Evaluate them on your own tasks before you rely on them for agent work."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Ollama releases (GitHub)",
+          "url": "https://github.com/ollama/ollama/releases"
+        },
+        {
+          "label": "Ollama February release coverage (PC Watch)",
+          "url": "https://pc.watch.impress.co.jp/docs/news/2083704.html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "frontier-ai-models-release-cadence-2026",
+  "title": "Frontier AI models in 2026: the release cadence is the story",
+  "excerpt": "Flagship models now ship every few weeks, and many do not reach full availability on announcement day. Here is what changed in mid-2026.",
+  "category": "AI",
+  "date": "Nov 1, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "ai",
+    "llm",
+    "openai",
+    "anthropic",
+    "google"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "auto_awesome",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The most useful number in AI right now is not a benchmark. It is how often a flagship model ships. A mid-2026 retrospective describes flagship cycles tightening toward quarterly at OpenAI and roughly six-weekly at Anthropic, and a similar pace shows up across Google, xAI, Moonshot and DeepSeek."
+    },
+    {
+      "type": "heading",
+      "text": "What launched this summer"
+    },
+    {
+      "type": "list",
+      "items": [
+        "OpenAI published its July 9, 2026 release post for GPT-5.6, after a limited preview that began June 26. It also released GPT-Live, a voice model family built around lower latency and more natural turn-taking.",
+        "According to the release trackers we checked, Anthropic released Claude Opus 5 on July 24 as the default model on Claude Max subscriptions, and listed Claude Sonnet 5 as a June 30 release.",
+        "Google made Gemini 3.6 Flash and Gemini 3.5 Flash-Lite generally available on July 21, 2026.",
+        "Moonshot AI published Kimi K3, which it describes as its largest model at 2.8 trillion parameters."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Launch is not the same as availability"
+    },
+    {
+      "type": "paragraph",
+      "text": "One tracker logged eleven launches between April 24 and August 3, 2026, and seven of them did not reach unrestricted general availability on their announcement date. Preview tiers, waitlists and staged regional rollouts are now normal, so a press release tells you less about what you can call from production than it did a year ago."
+    },
+    {
+      "type": "callout",
+      "title": "What to do with this",
+      "text": "Pin model versions in production, keep an evaluation suite that runs against every new candidate, and track \"announced\" and \"generally available\" as two separate states in your roadmap."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "July 2026 AI Releases: A Timeline of Frontier Model Shifts (Analytics Vidhya)",
+          "url": "https://www.analyticsvidhya.com/blog/2026/07/july-2026-ai-models-releases/"
+        },
+        {
+          "label": "State of frontier models 2026 (PulseAugur)",
+          "url": "https://pulseaugur.com/p/state-of-frontier-models-2026"
+        }
+      ]
+    }
+  ]
+}

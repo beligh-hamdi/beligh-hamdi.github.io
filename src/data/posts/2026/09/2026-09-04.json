@@ -1,0 +1,59 @@
+{
+  "slug": "jenkins-lts-2-568-spring-security-7",
+  "title": "Jenkins LTS 2.568: Spring Security 7 and a new description editor",
+  "excerpt": "Jenkins 2.568.1 arrived on July 8 with Spring Security 7, Spring Framework 7 and a new editor dialog. The LTS line no longer supports Java 17.",
+  "category": "Engineering",
+  "date": "Sep 4, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "jenkins",
+    "ci/cd",
+    "lts",
+    "spring",
+    "devops"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "arch",
+  "icon": "build",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Jenkins 2.555 LTS baseline in April 2026 was the first to drop Java 17 support, so build agents and controllers need a newer JVM. The next baseline, 2.568, followed."
+    },
+    {
+      "type": "heading",
+      "text": "Jenkins 2.568"
+    },
+    {
+      "type": "list",
+      "items": [
+        "2.568.1 was released on July 8, 2026.",
+        "A new dialog-based editor for adding and editing descriptions on jobs, builds, views and computers.",
+        "The baseline brought Spring Security 7 and Spring Framework 7, because Spring Security 6.x support ended on June 30, 2026.",
+        "2.568.3 followed on September 2 with a Winstone update."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Agents"
+    },
+    {
+      "type": "paragraph",
+      "text": "Jenkins notes that support for the agent (inbound and ssh) containers stopped in 2.579 and 2.568.3, so check which images your agents use before you pull the next update."
+    },
+    {
+      "type": "callout",
+      "title": "Upgrade checklist",
+      "text": "Verify the Java version on controller and agents, test plugins against the new baseline in staging, and read the LTS upgrade guide before you move."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Jenkins LTS changelog",
+          "url": "https://www.jenkins.io/changelog-stable/"
+        }
+      ]
+    }
+  ]
+}

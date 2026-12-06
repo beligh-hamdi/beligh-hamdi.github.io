@@ -1,0 +1,73 @@
+{
+  "slug": "opentofu-1-13-terraform-fork",
+  "title": "OpenTofu 1.13 and the Terraform fork",
+  "excerpt": "OpenTofu 1.12 added dynamic prevent_destroy and 1.13 brings experimental linting and symbol libraries. Here is what the fork ships while HashiCorp moves Terraform on.",
+  "category": "Engineering",
+  "date": "Nov 11, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "terraform",
+    "opentofu",
+    "iac",
+    "infrastructure",
+    "devops"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "cloud",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "OpenTofu, the open-source fork of Terraform under the Linux Foundation, kept shipping through 2026. Version 1.12.0 landed on May 14, and 1.13 followed in October, with patch releases into November."
+    },
+    {
+      "type": "heading",
+      "text": "OpenTofu 1.12: safer destroys"
+    },
+    {
+      "type": "paragraph",
+      "text": "The most discussed feature in 1.12 is dynamic prevent_destroy, so destroy protection can be decided from configuration values rather than set as a static flag."
+    },
+    {
+      "type": "heading",
+      "text": "OpenTofu 1.13: linting and shared symbols"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Experimental built-in linting.",
+        "Symbol Libraries for sharing values, functions and type aliases across configurations.",
+        "Windows ARM64 support and new planning functions."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Terraform: check the release index"
+    },
+    {
+      "type": "paragraph",
+      "text": "HashiCorp's Terraform release line moved on in parallel, with 1.17 release candidates in October 2026. The sources we reviewed disagreed about exact patch versions, so pin the version you have tested and read the release notes on GitHub before upgrading."
+    },
+    {
+      "type": "paragraph",
+      "text": "One OpenTofu patch in early November addressed upstream Go security advisories, a reminder to rebuild pinned binaries whenever a release lands."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "OpenTofu release, Terraform fork (InfoQ)",
+          "url": "https://infoq.com/news/2026/05/opentofu-release-terraform"
+        },
+        {
+          "label": "OpenTofu 1.13 adds Windows ARM64 and planning functions (AlternativeTo)",
+          "url": "https://alternativeto.net/news/2026/10/opentofu-1-13-adds-windows-arm64-and-planning-functions/"
+        },
+        {
+          "label": "OpenTofu release notes (Releasebot)",
+          "url": "https://releasebot.io/updates/opentofu"
+        }
+      ]
+    }
+  ]
+}

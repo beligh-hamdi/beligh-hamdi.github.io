@@ -1,0 +1,69 @@
+{
+  "slug": "aws-reinvent-2026-opening-week",
+  "title": "AWS re:Invent 2026 opens: Amplify, Project C2, Amazon Ergo and Bedrock Gateway",
+  "excerpt": "The first headlines from re:Invent 2026: Amplify, Project C2, Quick updates, an open-weights coding model and a gateway for governing AI requests.",
+  "category": "Engineering",
+  "date": "Dec 1, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "aws",
+    "reinvent",
+    "bedrock",
+    "amplify",
+    "kiro"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "cookie",
+  "icon": "cloud",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "AWS re:Invent 2026 is under way, and the opening headlines are about AI-assisted development and operating AI safely. Amazon's news hub lists AWS Amplify, Project C2, AWS Quick updates and Shared Kiro Crew among the day-one headliners. Sources disagree on which keynote ran on which day, so treat the day-by-day mapping as unconfirmed."
+    },
+    {
+      "type": "heading",
+      "text": "For developers"
+    },
+    {
+      "type": "list",
+      "items": [
+        "AWS Amplify: following the Amplify Gen3 announcement on November 30, it is one of the headline items of the week.",
+        "Amazon Ergo: a fast, cost-effective frontier open-weights model for software engineering and agentic workflows, listed as a key takeaway in Amazon's briefing.",
+        "Shared Kiro Crew: a team-oriented extension of the Kiro development environment."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "For platform teams"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Amazon Bedrock Gateway: a single place to govern all AI requests, which is the direction most enterprises need once several teams call several models.",
+        "Amazon EC2 P7-Vera Rubin and P7-Rubin instances with NVIDIA Rubin GPUs for training and inference."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Verify before you plan",
+      "text": "Keynote week produces many announcements marked preview or coming soon. Check each item's availability and regions in the AWS What's New feed, and note that a few product names circulating in roundups could not be confirmed from primary sources."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "AWS re:Invent 2026 AI news and updates (About Amazon)",
+          "url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
+        },
+        {
+          "label": "AWS re:Invent 2026 keynote (eWeek)",
+          "url": "https://www.eweek.com/news/aws-reinvent-2026-keynote-ai/"
+        },
+        {
+          "label": "re:Invent 2026 Matt Garman keynote summary (AWS Builder Center)",
+          "url": "https://builder.aws.com/content/3MuavBixZrml5VzhC5KhjHYyF8g/aws-reinvent-2026-matt-garman-keynote-summary"
+        }
+      ]
+    }
+  ]
+}

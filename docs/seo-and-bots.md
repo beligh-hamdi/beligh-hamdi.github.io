@@ -17,7 +17,7 @@
 
 ## Keeping Files in Sync
 
-Whenever you add a new article to `src/data/posts.json`:
+Whenever you add a new article file `src/data/posts/YYYY/MM/YYYY-MM-DD.json` (the file name is the publish date; `src/data/posts/index.json` holds the categories and content language):
 1. Add its `<url>` entry to `public/sitemap.xml`.
 2. Add a bullet link under **Published Articles** in `public/llms.txt`.
 3. Run `npm run build` — `vite.config.ts` automatically emits `dist/blog/<slug>/index.html`.

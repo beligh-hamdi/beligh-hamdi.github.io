@@ -1,0 +1,65 @@
+{
+  "slug": "mcp-roadmap-august-2026-agent-identity",
+  "title": "The new MCP roadmap: priority areas, working groups and agent identity",
+  "excerpt": "On August 22, 2026 the MCP maintainers published a roadmap built around priority areas instead of dates, including agent identity and progressive tool discovery.",
+  "category": "AI",
+  "date": "Sep 3, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "mcp",
+    "ai",
+    "agents",
+    "roadmap",
+    "security"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "route",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "A few weeks after the 2026-07-28 specification, the MCP Core Maintainers published a new roadmap on August 22, 2026. The post is by David Soria Parra and Den Delimarsky and covers the next six to twelve months."
+    },
+    {
+      "type": "heading",
+      "text": "Organized by priority, not by date"
+    },
+    {
+      "type": "paragraph",
+      "text": "The roadmap names five priority areas instead of a calendar of releases. The maintainers say Working Groups and Interest Groups are now the primary vehicle for protocol development, and the roadmap needed to reflect that. Each area has named owners, which makes it easier to see who to talk to."
+    },
+    {
+      "type": "heading",
+      "text": "What it prioritizes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Agent identity and enterprise-ready security, including identity for non-human callers.",
+        "Progressive tool discovery, so a client does not have to load every tool definition up front."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "The second item connects to the Code Mode pattern, which attacks the same problem from the server side: large tool catalogs are expensive to put in a model's context."
+    },
+    {
+      "type": "callout",
+      "title": "What this means for connector authors",
+      "text": "Expect identity and discovery to change faster than the core transport. Track the working groups relevant to your server, and keep your authorization code behind a small interface so you can follow the spec."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "The 2026 MCP roadmap (MCP blog)",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-mcp-roadmap/"
+        },
+        {
+          "label": "MCP roadmap (modelcontextprotocol.io)",
+          "url": "https://modelcontextprotocol.io/development/roadmap"
+        }
+      ]
+    }
+  ]
+}

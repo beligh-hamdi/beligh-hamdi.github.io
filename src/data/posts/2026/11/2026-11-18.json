@@ -1,0 +1,77 @@
+{
+  "slug": "openjdk-projects-2026-valhalla-babylon-loom-amber",
+  "title": "OpenJDK in 2026: where Valhalla, Babylon, Loom and Amber stand",
+  "excerpt": "A quick tour of the OpenJDK projects that shape what Java looks like next: Valhalla previews, Babylon GPU work, Loom and Amber.",
+  "category": "Engineering",
+  "date": "Nov 18, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "java",
+    "openjdk",
+    "valhalla",
+    "babylon",
+    "loom",
+    "amber"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "account_tree",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Java's direction is set by a handful of OpenJDK projects, each moving at its own speed. There is no single official 2026 status report, so this tour collects the project updates we could find and marks which ones are secondhand."
+    },
+    {
+      "type": "heading",
+      "text": "Valhalla: value objects reach a preview"
+    },
+    {
+      "type": "paragraph",
+      "text": "Valhalla is the project closest to a user-visible change. JEP 401, Value Objects, is targeted for JDK 28 as a preview. Early-access builds exist, and the Valhalla page warns that they lack important performance optimizations and should not be used for benchmarking. Inside Java Newscast #113 on July 19, 2026 covered JDK 27 and Valhalla."
+    },
+    {
+      "type": "heading",
+      "text": "Babylon: code reflection and GPUs"
+    },
+    {
+      "type": "paragraph",
+      "text": "Project Babylon extends Java's reflection so that code can be inspected and transformed. A July 30, 2026 Inside Java piece by Juan Fumero describes HAT, which uses that work to accelerate Java on GPUs."
+    },
+    {
+      "type": "heading",
+      "text": "Loom and Amber"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Loom: the loom-dev mailing list showed active work on the master branch in January 2026. Structured Concurrency is still a preview, and a further JEP is targeted for JDK 28.",
+        "Amber: a January 2026 newscast described the project as deep in its second pattern-matching phase. That was a forecast partly based on unofficial sources, so treat it as a direction, not a commitment."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How the pieces connect"
+    },
+    {
+      "type": "paragraph",
+      "text": "Leyden speeds startup, Valhalla changes the object model, Loom changes concurrency, Amber changes syntax, and Babylon opens new targets such as GPUs. Because each ships as a preview first, the practical habit is to enable previews in a side branch and try them before they are final."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Inside Java",
+          "url": "https://inside.java/tags/"
+        },
+        {
+          "label": "Inside Java: Loom",
+          "url": "https://inside.java/tag/loom/"
+        },
+        {
+          "label": "Dev.java: Java innovation",
+          "url": "https://dev.java/future/innovation/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "slug": "react-compiler-tooling-2026",
+  "title": "React Compiler in 2026: the tooling story",
+  "excerpt": "React Compiler 1.0 shipped in October 2025. In 2026 the news is the tooling around it: ESLint consolidation, Vite 8 and Babel wiring, and wider compiler support.",
+  "category": "Web & Dev",
+  "date": "Nov 10, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "react",
+    "react compiler",
+    "vite",
+    "eslint",
+    "performance"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "arch",
+  "icon": "bolt",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The React team announced React Compiler 1.0 on October 7, 2025. The compiler automatically memoizes components and hooks, so many hand-written useMemo and useCallback calls can go. Most of the 2026 change is in the tooling around it."
+    },
+    {
+      "type": "heading",
+      "text": "ESLint: one plugin instead of two"
+    },
+    {
+      "type": "paragraph",
+      "text": "eslint-plugin-react-compiler has been folded into eslint-plugin-react-hooks. Remove the standalone package and enable the compiler rules from the hooks plugin."
+    },
+    {
+      "type": "heading",
+      "text": "Vite 8 and Babel"
+    },
+    {
+      "type": "paragraph",
+      "text": "With Vite 8, Babel-based tools such as React Compiler need to be added explicitly through @rolldown/plugin-babel. If you upgrade Vite and skip this step, the compiler will not run in your build."
+    },
+    {
+      "type": "heading",
+      "text": "Other compilers are catching up"
+    },
+    {
+      "type": "paragraph",
+      "text": "Oxc now conforms to the latest experimental babel-plugin-react-compiler release, but its default options stay aligned with Babel React Compiler v1, because the experimental release changed some defaults. Pin the compiler version you test against."
+    },
+    {
+      "type": "callout",
+      "title": "Profile before you delete a useMemo",
+      "text": "The compiler only memoizes what it can prove is safe. Code that breaks the rules of React is skipped, so a manual memo may still be doing work the compiler does not do."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "React Compiler v1.0 (React blog)",
+          "url": "https://react.dev/blog/2025/10/07/react-compiler-1"
+        },
+        {
+          "label": "Oxc React Compiler support (oxc.rs)",
+          "url": "https://oxc.rs/blog/2026-08-18-react-compiler-support"
+        },
+        {
+          "label": "React Compiler in 2026: what it memoizes (DEV Community)",
+          "url": "https://dev.to/ahmed_mahmoud360/react-compiler-in-2026-what-it-actually-memoizes-and-what-it-doesnt-5ga1"
+        }
+      ]
+    }
+  ]
+}

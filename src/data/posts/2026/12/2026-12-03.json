@@ -1,0 +1,69 @@
+{
+  "slug": "ollama-0-40-mlx-apple-silicon",
+  "title": "Ollama 0.40: MLX becomes the default on Apple Silicon",
+  "excerpt": "Models whose architecture MLX supports now run on MLX automatically on Macs, with llama.cpp as the fallback. What to know before you upgrade.",
+  "category": "AI",
+  "date": "Dec 3, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "ollama",
+    "mlx",
+    "apple silicon",
+    "local llm",
+    "macos"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "memory",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Several sources describe Ollama v0.40.0, dated September 25, 2026, as the release that made Apple's MLX framework the default on Apple Silicon. Ollama's MLX work started earlier, with a preview announced on March 30, 2026."
+    },
+    {
+      "type": "heading",
+      "text": "How it behaves"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Models whose architecture the MLX runtime supports run on MLX automatically on Apple Silicon, with no flag.",
+        "Other models fall back to llama.cpp.",
+        "Linux and Windows are not affected."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Before you upgrade"
+    },
+    {
+      "type": "list",
+      "items": [
+        "The release notes, as quoted by secondary sources, say upgraded models take additional disk space.",
+        "Downgrading below 0.40 means re-pulling those models.",
+        "Speed claims vary: one blog says MLX nearly doubles decode throughput, while another did not measure it on a Mac. Benchmark your own model and prompt sizes."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Point releases keep extending which models run on MLX, and the 0.40 line was still shipping patch versions in late 2026. Because aggregator sites disagree on the latest version number, read the GitHub releases page when you pin a version."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Ollama taps Apple's MLX (The New Stack)",
+          "url": "https://thenewstack.io/ollama-taps-apples-mlx/"
+        },
+        {
+          "label": "Ollama 0.40: MLX default on Apple Silicon (ModelFit)",
+          "url": "https://modelfit.io/blog/ollama-0-40-0-mlx-default-apple-silicon/"
+        },
+        {
+          "label": "Ollama releases (GitHub)",
+          "url": "https://github.com/ollama/ollama/releases"
+        }
+      ]
+    }
+  ]
+}

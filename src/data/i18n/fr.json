@@ -9,7 +9,17 @@
     "expandRail": "Déplier le menu de navigation",
     "collapseRail": "Replier le menu de navigation",
     "primaryNavLabel": "Navigation principale",
-    "mobileNavLabel": "Navigation mobile"
+    "mobileNavLabel": "Navigation mobile",
+    "footerNavLabel": "Navigation de pied de page",
+    "sidebarLabel": "Barre latérale du site"
+  },
+  "meta": {
+    "homeTitle": "{name} — Développeur Full-Stack Principal & Lead",
+    "pageTitle": "{page} — {name}"
+  },
+  "a11y": {
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
+    "pageLoaded": "Page {title} chargée"
   },
   "controls": {
     "paletteTitle": "Palette M3 dynamique",
@@ -17,9 +27,13 @@
     "switchToDark": "Passer au thème sombre",
     "switchToLight": "Passer au thème clair",
     "switchLanguage": "Changer de langue",
+    "switchLanguageTo": "Passer la langue en {name}",
     "paletteSwitched": "Palette dynamique changée vers {name}",
     "languageSwitched": "Langue changée en {name}",
-    "dismissNotification": "Fermer la notification"
+    "dismissNotification": "Fermer la notification",
+    "enterFullscreen": "Passer en plein écran",
+    "exitFullscreen": "Quitter le plein écran",
+    "fullscreenFailed": "Le plein écran n'est pas disponible pour le moment"
   },
   "pwa": {
     "installButton": "Installer",
@@ -29,7 +43,8 @@
     "dismissAction": "Plus tard",
     "installedSnackbar": "Application installée avec succès !",
     "offlineSnackbar": "Vous êtes hors ligne — les pages en cache restent accessibles.",
-    "onlineSnackbar": "Connexion rétablie."
+    "onlineSnackbar": "Connexion rétablie.",
+    "iosInstallHint": "Touchez Partager, puis « Sur l'écran d'accueil » pour installer l'application."
   },
   "home": {
     "greeting": "Bonjour, je suis {name} — {role}",
@@ -61,10 +76,14 @@
     "subtitle": "Analyses et retours d'expérience sur le Model Context Protocol (MCP), les agents IA, l'architecture web full-stack et les outils développeur.",
     "articleSingular": "Article",
     "articlePlural": "Articles",
-    "searchPlaceholder": "Rechercher articles, sujets ou tags (ex. MCP, IA, agents, Astro)...",
+    "searchPlaceholder": "Rechercher articles, sujets ou tags (ex. MCP, Java, Angular, AWS)...",
     "searchAriaLabel": "Rechercher des articles",
     "clearSearch": "Effacer la recherche",
     "filterAriaLabel": "Filtrer les articles par catégorie",
+    "resultsOne": "1 article trouvé",
+    "resultsMany": "{count} articles trouvés",
+    "loadMore": "Charger plus d'articles",
+    "showingCount": "{shown} articles affichés sur {total}",
     "bookmarkedOnly": "Favoris ({count})",
     "featuredEssay": "Article mis en avant",
     "readFullArticle": "Lire l'article complet",
@@ -110,6 +129,10 @@
     "elsewhere": "Ailleurs sur le web",
     "formTitle": "Envoyer un message",
     "formSubtitle": "Choisissez un sujet et parlez-moi de votre projet.",
+    "requiredHint": "Les champs marqués d'un * sont obligatoires.",
+    "required": "obligatoire",
+    "errorSummaryOne": "Veuillez corriger le champ signalé ci-dessous.",
+    "errorSummaryMany": "Veuillez corriger les {count} champs signalés ci-dessous.",
     "topicLabel": "Sujet",
     "topicAriaLabel": "Sujet du message",
     "topics": {

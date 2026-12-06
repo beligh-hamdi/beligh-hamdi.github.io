@@ -29,14 +29,15 @@
           "icon": "dns",
           "items": [
             "Java",
+            "GraalVM",
             "Spring Boot",
             "Spring Security",
             "Jakarta EE",
-            "Apache Camel",
+            "Apache Kafka",
             "REST / SOAP",
             "Maven",
-            "MongoDB",
-            "JUnit 5 & Cucumber"
+            "JUnit 5 & Cucumber",
+            "Testcontainers"
           ]
         },
         {
@@ -49,19 +50,82 @@
             "Material Design 3",
             "Tailwind CSS",
             "RxJS",
-            "Cypress"
+            "Cypress",
+            "Playwright",
+            "Vite & Astro"
           ]
         },
         {
-          "group": "AI, Agents & DX",
+          "group": "DevOps & Cloud",
+          "icon": "cloud",
+          "items": [
+            "Docker",
+            "Kubernetes",
+            "OpenShift",
+            "AWS",
+            "CI/CD",
+            "Jenkins",
+            "GitHub Actions",
+            "Git",
+            "GitHub"
+          ]
+        },
+        {
+          "group": "Security",
+          "icon": "shield",
+          "items": [
+            "CVE Remediation",
+            "Nexus IQ",
+            "OWASP",
+            "OAuth 2.0 & OIDC",
+            "Spring Security"
+          ]
+        },
+        {
+          "group": "Databases",
+          "icon": "database",
+          "items": [
+            "MongoDB",
+            "Elasticsearch",
+            "PostgreSQL",
+            "MySQL",
+            "Oracle",
+            "Liquibase (DB Migration)"
+          ]
+        },
+        {
+          "group": "Observability",
+          "icon": "monitoring",
+          "items": [
+            "Monitoring",
+            "Logging",
+            "ELK Stack",
+            "Dynatrace",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "group": "Methodology & Collaboration",
+          "icon": "groups",
+          "items": [
+            "Agile",
+            "Scrum",
+            "Jira",
+            "Confluence"
+          ]
+        },
+        {
+          "group": "AI & Agents",
           "icon": "smart_toy",
           "items": [
             "Spring AI",
+            "RAG",
             "Model Context Protocol (MCP)",
+            "Code Mode",
             "AI Agent Skills",
-            "LLM Fundamentals",
-            "GitHub Actions",
-            "Vite & Astro"
+            "Claude Code",
+            "Ollama",
+            "LLM Fundamentals"
           ]
         }
       ],
@@ -199,14 +263,15 @@
           "icon": "dns",
           "items": [
             "Java",
+            "GraalVM",
             "Spring Boot",
             "Spring Security",
             "Jakarta EE",
-            "Apache Camel",
+            "Apache Kafka",
             "REST / SOAP",
             "Maven",
-            "MongoDB",
-            "JUnit 5 & Cucumber"
+            "JUnit 5 & Cucumber",
+            "Testcontainers"
           ]
         },
         {
@@ -219,19 +284,82 @@
             "Material Design 3",
             "Tailwind CSS",
             "RxJS",
-            "Cypress"
+            "Cypress",
+            "Playwright",
+            "Vite & Astro"
           ]
         },
         {
-          "group": "IA, Agents & DX",
+          "group": "DevOps & Cloud",
+          "icon": "cloud",
+          "items": [
+            "Docker",
+            "Kubernetes",
+            "OpenShift",
+            "AWS",
+            "CI/CD",
+            "Jenkins",
+            "GitHub Actions",
+            "Git",
+            "GitHub"
+          ]
+        },
+        {
+          "group": "Sécurité",
+          "icon": "shield",
+          "items": [
+            "Remédiation des CVE",
+            "Nexus IQ",
+            "OWASP",
+            "OAuth 2.0 & OIDC",
+            "Spring Security"
+          ]
+        },
+        {
+          "group": "Bases de données",
+          "icon": "database",
+          "items": [
+            "MongoDB",
+            "Elasticsearch",
+            "PostgreSQL",
+            "MySQL",
+            "Oracle",
+            "Liquibase (migration BD)"
+          ]
+        },
+        {
+          "group": "Observabilité",
+          "icon": "monitoring",
+          "items": [
+            "Monitoring",
+            "Journalisation",
+            "ELK Stack",
+            "Dynatrace",
+            "OpenTelemetry"
+          ]
+        },
+        {
+          "group": "Méthodes & collaboration",
+          "icon": "groups",
+          "items": [
+            "Agile",
+            "Scrum",
+            "Jira",
+            "Confluence"
+          ]
+        },
+        {
+          "group": "IA & Agents",
           "icon": "smart_toy",
           "items": [
             "Spring AI",
+            "RAG",
             "Model Context Protocol (MCP)",
+            "Code Mode",
             "AI Agent Skills",
-            "Fondamentaux LLM",
-            "GitHub Actions",
-            "Vite & Astro"
+            "Claude Code",
+            "Ollama",
+            "Fondamentaux LLM"
           ]
         }
       ],

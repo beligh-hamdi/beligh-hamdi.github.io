@@ -1,0 +1,71 @@
+{
+  "slug": "angular-22-signal-forms-stable",
+  "title": "Angular 22: Signal Forms go stable, and agents get a seat at the table",
+  "excerpt": "Angular 22 stabilizes Signal Forms, the Resource API and Angular Aria, and adds WebMCP so AI agents can call your app as a set of tools.",
+  "category": "Web & Dev",
+  "date": "Nov 8, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "angular",
+    "signals",
+    "typescript",
+    "frontend",
+    "webmcp"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "web",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Angular 22 is mostly a stabilization release. Features previewed in Angular 20 and 21 move to stable: Signal Forms, the Resource API, Angular Aria and the asynchronous reactivity APIs. Angular 22.1 followed on July 29, 2026. The coverage of that release also points to a shift to a yearly major release cadence."
+    },
+    {
+      "type": "heading",
+      "text": "Signal Forms are production-ready"
+    },
+    {
+      "type": "paragraph",
+      "text": "Forms built on signals are now stable, so form state, validation and updates follow the same reactive model as the rest of your components. If you have been waiting for the API to settle before adopting it, this is the release to start migrating."
+    },
+    {
+      "type": "heading",
+      "text": "Defaults and platform changes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Change detection: sources report OnPush as the default for new applications, with the previous default renamed Eager.",
+        "Hydration: provideClientHydration() enables incremental hydration, and withNoIncrementalHydration() opts out.",
+        "Dependency injection: a new @Service decorator is the successor to the common @Injectable({ providedIn: 'root' }) pattern.",
+        "RouterLink gains a browserUrl input.",
+        "TypeScript 6 is required, and Node 20 support is dropped."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "WebMCP: your app as an agent tool"
+    },
+    {
+      "type": "paragraph",
+      "text": "Angular 22 brings WebMCP, which lets an application and its forms expose themselves as tools that AI agents running in the browser can call directly. Treat it like any new public surface: expose only the actions you want agents to take, and keep authorization on the server."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "What is new in Angular 22.0 (Ninja Squad)",
+          "url": "https://blog.ninja-squad.com/2026/06/03/what-is-new-angular-22.0"
+        },
+        {
+          "label": "What is new in Angular 22.1 (Ninja Squad)",
+          "url": "https://blog.ninja-squad.com/2026/07/29/what-is-new-angular-22.1"
+        },
+        {
+          "label": "Angular 22 key features (Angular Architects)",
+          "url": "https://www.angulararchitects.io/en/?p=33917"
+        }
+      ]
+    }
+  ]
+}

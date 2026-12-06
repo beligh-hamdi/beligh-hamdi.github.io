@@ -1,0 +1,70 @@
+{
+  "slug": "java-25-lts-whats-new",
+  "title": "Java 25 LTS: what is worth adopting now",
+  "excerpt": "Java 25 is the current LTS. Unnamed variables and patterns are final, flexible constructor bodies are final, and Scoped Values are production-ready.",
+  "category": "Engineering",
+  "date": "Nov 6, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "java",
+    "java 25",
+    "lts",
+    "jep"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "coffee",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Java 25 shipped on September 16, 2025 as the long-term support release that succeeds Java 21. Oracle lists Premier Support for it through September 2030, which makes it the baseline most teams will standardize on. Java 26 followed in March 2026 as a non-LTS release."
+    },
+    {
+      "type": "heading",
+      "text": "Language changes you will use"
+    },
+    {
+      "type": "paragraph",
+      "text": "JEP 456 finalizes unnamed variables and patterns, written as an underscore. Use it wherever you must bind a value you never read."
+    },
+    {
+      "type": "code",
+      "language": "java",
+      "code": "int count = 0;\nfor (var _ : orders) {\n    count++;\n}\n\nif (shape instanceof Point(int x, _)) {\n    System.out.println(\"x = \" + x);\n}"
+    },
+    {
+      "type": "paragraph",
+      "text": "JEP 513 finalizes flexible constructor bodies, which let you run argument checks before the this() or super() call. Compact source files and instance main methods also simplify small programs and teaching examples."
+    },
+    {
+      "type": "heading",
+      "text": "Library and runtime"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Scoped Values (JEP 506) are production-ready, a better fit than ThreadLocal for code that runs many virtual threads.",
+        "Structured Concurrency (JEP 505) and Stable Values (JEP 502) remain previews.",
+        "The 32-bit x86 port is removed (JEP 503).",
+        "The Vector API (JEP 508) is still incubating."
+      ]
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Java 25 is released (InfoQ)",
+          "url": "https://www.infoq.com/news/2025/09/java25-released"
+        },
+        {
+          "label": "Significant changes in JDK 25 (Oracle)",
+          "url": "https://docs.oracle.com/en/java/javase/25/migrate/significant-changes-jdk-25.html"
+        },
+        {
+          "label": "A Java Champions guide to JDK 25 features (Azul)",
+          "url": "https://www.azul.com/blog/a-java-champions-guide-to-jdk-25-features/"
+        }
+      ]
+    }
+  ]
+}

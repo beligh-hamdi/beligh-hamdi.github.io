@@ -2,7 +2,7 @@ import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { VitePWA } from 'vite-plugin-pwa';
-import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -10,7 +10,7 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /**
  * Generates static HTML entrypoints for SPA routes (/blog, /contact, and every /blog/:slug)
- * by reading slugs directly from src/data/posts.json so GitHub Pages serves HTTP 200 directly.
+ * by reading slugs from the one-file-per-article tree src/data/posts/YYYY/MM/ so GitHub Pages serves HTTP 200 directly.
  */
 function githubPagesSpaRoutes(): Plugin {
   return {
@@ -18,11 +18,12 @@ function githubPagesSpaRoutes(): Plugin {
     closeBundle() {
       const distDir = resolve(rootDir, 'dist');
       const indexHtml = resolve(distDir, 'index.html');
-      const postsJson = JSON.parse(
-        readFileSync(resolve(rootDir, 'src/data/posts.json'), 'utf8'),
-      ) as { posts: { slug: string }[] };
+      const postsDir = resolve(rootDir, 'src/data/posts');
+      const articleSlugs = readdirSync(postsDir, { recursive: true, encoding: 'utf8' })
+        .filter((file) => /(^|[\\/])\d{4}-\d{2}-\d{2}\.json$/.test(file))
+        .map((file) => (JSON.parse(readFileSync(resolve(postsDir, file), 'utf8')) as { slug: string }).slug);
 
-      const routes = ['blog', 'contact', ...postsJson.posts.map((p) => `blog/${p.slug}`)];
+      const routes = ['blog', 'contact', ...articleSlugs.map((slug) => `blog/${slug}`)];
 
       for (const route of routes) {
         const targetDir = resolve(distDir, route);

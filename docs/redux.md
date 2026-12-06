@@ -7,7 +7,7 @@ Global client state is managed with **Redux Toolkit** (`@reduxjs/toolkit` + `rea
 | Slice | File | Responsibility |
 | :--- | :--- | :--- |
 | `preferences` | `src/store/slices/preferencesSlice.ts` | Theme mode (`light` default), dynamic M3 palette (`indigo` default), language (`en` default), navigation rail expanded state |
-| `blog` | `src/store/slices/blogSlice.ts` | Selected category, search query, bookmarked-only toggle, persisted `bookmarkedSlugs`, persisted `readSlugs` |
+| `blog` | `src/store/slices/blogSlice.ts` | Selected category, search query, bookmarked-only toggle, `visibleCount` for the lazy "Load more" list (page size from `src/data/posts/index.json`, reset whenever a filter changes), persisted `bookmarkedSlugs`, persisted `readSlugs` |
 | `ui` | `src/store/slices/uiSlice.ts` | Active M3 Snackbar payload (`message`, `icon`, `id`), PWA install banner dismissed/installed state |
 
 ## Recommended Patterns Followed

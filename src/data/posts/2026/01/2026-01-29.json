@@ -1,0 +1,62 @@
+{
+  "slug": "sonatype-2026-software-supply-chain-report",
+  "title": "Sonatype 2026 report: AI speeds up development and the attack surface",
+  "excerpt": "Sonatype's January 2026 report counts 9.8 trillion downloads, over 1.2 million malware packages logged since 2019, and AI assistants that invent component versions.",
+  "category": "Security",
+  "date": "Jan 29, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "supply chain",
+    "sonatype",
+    "npm",
+    "malware",
+    "ai"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "shield",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Sonatype published its 2026 State of the Software Supply Chain report on January 28, 2026. Its message is that AI-driven development accelerates risk and expands the attack surface."
+    },
+    {
+      "type": "heading",
+      "text": "The numbers"
+    },
+    {
+      "type": "list",
+      "items": [
+        "9.8 trillion downloads across Maven Central, PyPI, npm and NuGet.",
+        "1,233,219 open source malware packages logged by Sonatype since 2019.",
+        "On AI recommendations, GPT-5 hallucinated 27.8% of component versions across 37,000 recommendations, so an assistant can suggest a version that does not exist."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "2025 was a grim year for malware"
+    },
+    {
+      "type": "paragraph",
+      "text": "The report describes the first self-replicating npm malware, Shai-Hulud, quickly followed by Sha1-Hulud, as proof that open source malware can now propagate autonomously. It also finds that malware activity concentrated on one objective: executing code inside developer environments."
+    },
+    {
+      "type": "callout",
+      "title": "What to do",
+      "text": "Pin and verify dependency versions instead of accepting an assistant's suggestion blindly, run installs in a restricted environment, and put a repository firewall or policy check in front of your package registries."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Sonatype research: open source malware",
+          "url": "https://www.sonatype.com/press-releases/sonatype-research-reveals-open-malware-grows-75-percent"
+        },
+        {
+          "label": "454,000 malicious open source packages (Infosecurity Magazine)",
+          "url": "https://www.infosecurity-magazine.com/news/454000-malicious-open-source/"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "slug": "mcp-2026-07-28-stateless-spec",
+  "title": "MCP goes stateless: what the 2026-07-28 spec changes",
+  "excerpt": "The Model Context Protocol 2026-07-28 release makes the core stateless, moves Tasks and MCP Apps into extensions, and hardens authorization. Some changes break compatibility.",
+  "category": "AI",
+  "date": "Nov 3, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "mcp",
+    "ai",
+    "agents",
+    "oauth",
+    "tooling"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "hub",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Model Context Protocol shipped its 2026-07-28 specification on July 28, 2026. The maintainers called it the most substantial change to the specification since authorization was added, and some of the changes are not backward compatible."
+    },
+    {
+      "type": "heading",
+      "text": "A stateless core"
+    },
+    {
+      "type": "paragraph",
+      "text": "The protocol moves from a bidirectional, stateful model to request/response. Any request can land on any server instance behind a plain round-robin load balancer, with no shared session storage. That is what lets an MCP server run on serverless and edge platforms."
+    },
+    {
+      "type": "heading",
+      "text": "Extensions instead of core features"
+    },
+    {
+      "type": "paragraph",
+      "text": "Tasks and MCP Apps are now defined as explicitly versioned extensions rather than part of the core specification. A server can adopt them without waiting for the core protocol to change, and the core stays small."
+    },
+    {
+      "type": "heading",
+      "text": "Other changes in the release"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Multi round-trip requests, so a server can ask the client for more input mid-request.",
+        "Header-based routing and cacheable list results.",
+        "Authorization hardening, aligned with production OAuth 2.0 practice.",
+        "A feature lifecycle and deprecation policy, so future changes follow a published path."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Adoption and governance"
+    },
+    {
+      "type": "paragraph",
+      "text": "Anthropic's changelog says support is rolling out across Claude products, and Amazon Bedrock AgentCore supports the new spec. The maintainers published a roadmap on August 22, 2026, and the project's governance involves the Agentic AI Foundation under the Linux Foundation."
+    },
+    {
+      "type": "callout",
+      "title": "If you run a connector",
+      "text": "Check your server against the request/response model and the authorization changes before you rely on session affinity or server-initiated messages."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "MCP 2026-07-28 (Claude changelog)",
+          "url": "https://claude.com/changelog/mcp-2026-07-28"
+        },
+        {
+          "label": "MCP blog: 2026-07-28 specification",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+        },
+        {
+          "label": "The Register: MCP gets an enterprise makeover",
+          "url": "https://theregister.com/ai-and-ml/2026/07/29/mcp-gets-an-enterprise-makeover/5280027"
+        }
+      ]
+    }
+  ]
+}

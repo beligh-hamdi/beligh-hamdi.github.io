@@ -6,7 +6,7 @@ Instructions for AI coding agents working on **beligh-hamdi.github.io**.
 
 1. **All Data Lives in JSON (`src/data/*.json`)**:
    - Never hardcode content, profile details, navigation items, color palettes, blog posts, or UI text strings inside `.ts` or `.tsx` files.
-   - Store structured data in `src/data/profile.json`, `src/data/posts.json`, `src/data/navigation.json`, `src/data/palettes.json`, and `src/data/i18n/{en,fr}.json`.
+   - Store structured data in `src/data/profile.json`, `src/data/posts/` (`index.json` plus one `YYYY/MM/YYYY-MM-DD.json` per article), `src/data/navigation.json`, `src/data/palettes.json`, and `src/data/i18n/{en,fr}.json`.
    - Keep `.ts` files under `src/data/` strictly as typed thin loaders/helpers.
 
 2. **Material Design 3 & M3 Expressive**:
@@ -25,7 +25,7 @@ Instructions for AI coding agents working on **beligh-hamdi.github.io**.
 
 5. **PWA, SEO & Static Routes**:
    - Keep `public/robots.txt`, `public/llms.txt`, and `public/sitemap.xml` up to date when adding new routes or blog articles.
-   - `vite.config.ts` automatically generates static `index.html` files for `/blog`, `/contact`, and every `/blog/<slug>` from `src/data/posts.json`.
+   - `vite.config.ts` automatically generates static `index.html` files for `/blog`, `/contact`, and every `/blog/<slug>` from the `src/data/posts/` folder.
 
 6. **Documentation**:
    - Keep `README.md` minimal and place detailed documentation inside `/docs/`.

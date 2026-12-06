@@ -1,0 +1,67 @@
+{
+  "slug": "spring-91-cves-august-2026",
+  "title": "Broadcom patches 91 Spring vulnerabilities in one batch",
+  "excerpt": "A single August 2026 release patched 91 CVEs across Spring projects, including critical issues in Spring for GraphQL and a Spring AI tool-calling flaw.",
+  "category": "Security",
+  "date": "Aug 21, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "spring",
+    "cve",
+    "security",
+    "java",
+    "vulnerability"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "bug_report",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Broadcom, which maintains Spring, released updates that patch 91 vulnerabilities. Sonatype dates the release to August 20, 2026, and estimates the batch touches about 209,569 software components."
+    },
+    {
+      "type": "heading",
+      "text": "Notable issues"
+    },
+    {
+      "type": "list",
+      "items": [
+        "CVE-2026-59285: a critical remote code execution flaw in Spring for GraphQL.",
+        "CVE-2026-59270: reported as critical in Spring Security's embedded UnboundID LDAP server, where an attacker could authenticate and change entries in the in-memory directory. IBM's advisory lists a much lower CVSS score from NVD, so check the current rating.",
+        "CVE-2026-59318: a medium-severity Spring AI tool-calling issue that can allow privilege escalation through prompt injection.",
+        "More than a dozen issues rated high, including remote code execution and cross-site scripting."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "A bigger pattern"
+    },
+    {
+      "type": "paragraph",
+      "text": "SecurityWeek reports more than 200 Spring vulnerabilities patched so far this year, against 16 in 2025 and 22 in 2024, and attributes the surge to Broadcom's use of AI in finding them. Expect patch batches to be larger and more frequent."
+    },
+    {
+      "type": "callout",
+      "title": "What to do",
+      "text": "Automate dependency updates, scan your builds with a software composition tool, and keep Spring on a supported minor version so fixes reach you without a major upgrade."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "91 vulnerabilities patched in Spring (SecurityWeek)",
+          "url": "https://www.securityweek.com/91-vulnerabilities-patched-in-spring-application-framework/"
+        },
+        {
+          "label": "91 Spring CVEs (Sonatype)",
+          "url": "https://www.sonatype.com/blog/91-spring-cves-highlight-the-growing-ai-vulnerability-consumption-problem"
+        },
+        {
+          "label": "IBM security bulletin",
+          "url": "https://www.ibm.com/support/pages/node/7286747"
+        }
+      ]
+    }
+  ]
+}

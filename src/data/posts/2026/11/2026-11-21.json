@@ -1,0 +1,58 @@
+{
+  "slug": "hibernate-7-4-and-8-cr1-jakarta-ee-12",
+  "title": "Hibernate 7.4 and 8.0 CR1: the road to Jakarta EE 12",
+  "excerpt": "Hibernate ORM 7.4 is the stable line for Jakarta EE 11, and 8.0.0.CR1 targets Jakarta Persistence 4.0 and Jakarta EE 12.",
+  "category": "Engineering",
+  "date": "Nov 21, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "hibernate",
+    "jakarta ee",
+    "jpa",
+    "java",
+    "orm"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Hibernate ORM 7 is the stable line today. It fully implements Jakarta Persistence 3.2 and Jakarta Data 1.0, and it was the first version to fully support Jakarta EE 11. The downloads page lists 7.4.17.Final from November 19, 2026."
+    },
+    {
+      "type": "heading",
+      "text": "Hibernate 8"
+    },
+    {
+      "type": "paragraph",
+      "text": "Hibernate 8.0.0.CR1, dated November 12, 2026, is in development. Hibernate's releases page maps 8.0 to Jakarta Persistence 4.0 and Jakarta EE 12, while 7.4 maps to Persistence 3.2 and Jakarta EE 11."
+    },
+    {
+      "type": "heading",
+      "text": "Jakarta EE 12"
+    },
+    {
+      "type": "paragraph",
+      "text": "An InfoQ roundup from September reported that the Jakarta EE Platform project was preparing the Jakarta EE 12 Core Profile, planned for release before the JakartaOne Livestream on December 1. That was a plan, so check the final status."
+    },
+    {
+      "type": "callout",
+      "title": "What to do",
+      "text": "Stay on 7.4 for production. Try 8.0 release candidates in a branch if your stack follows Jakarta EE 12."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Hibernate ORM 7 (Hibernate blog)",
+          "url": "https://in.relation.to/2025/05/20/hibernate-orm-seven/"
+        },
+        {
+          "label": "What's new in Hibernate ORM 7",
+          "url": "https://docs.hibernate.org/orm/7.0/whats-new/"
+        }
+      ]
+    }
+  ]
+}

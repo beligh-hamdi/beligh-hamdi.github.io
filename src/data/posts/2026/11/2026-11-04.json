@@ -1,0 +1,70 @@
+{
+  "slug": "rag-retrieval-rebuild-2026",
+  "title": "RAG in 2026: the retrieval rebuild",
+  "excerpt": "The conversation has moved from \"is RAG dead?\" to fixing retrieval precision, hybrid search and agentic retrieval loops.",
+  "category": "AI",
+  "date": "Nov 4, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "rag",
+    "llm",
+    "retrieval",
+    "vector search",
+    "agents"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "search",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Entering 2026, a \"RAG is dead\" narrative had real momentum. Enterprise data from the first quarter tells a different story: retrieval-augmented generation stayed, but the work moved from adding retrieval layers to repairing the ones already in production."
+    },
+    {
+      "type": "heading",
+      "text": "The retrieval rebuild"
+    },
+    {
+      "type": "paragraph",
+      "text": "VentureBeat's analysis of Q1 2026 data describes a \"retrieval rebuild\", with interest in hybrid retrieval roughly tripling as enterprise programs hit a scale wall. The bottleneck has shifted from generation quality to retrieval precision: if the right chunk never reaches the model, a better prompt will not save the answer."
+    },
+    {
+      "type": "heading",
+      "text": "Naive RAG is now a prototype"
+    },
+    {
+      "type": "paragraph",
+      "text": "A single vector store, one embedding model and a top-k chunk list is increasingly treated as a prototype. The fixes teams are adopting include chunking that respects document structure, combining lexical and vector search, reranking, and evaluating retrieval separately from generation."
+    },
+    {
+      "type": "heading",
+      "text": "Agentic retrieval and its risks"
+    },
+    {
+      "type": "paragraph",
+      "text": "The March 2026 survey SoK: Agentic Retrieval-Augmented Generation (arXiv:2603.07379) models agentic retrieval loops as partially observable decision processes and flags systemic risks in autonomous loops. An agent that decides what to search next can over-retrieve, loop, or pull in untrusted content, so budgets and stop conditions are part of the design."
+    },
+    {
+      "type": "callout",
+      "title": "A practical checklist",
+      "text": "Measure recall at k before you tune prompts, cap the number of retrieval steps an agent may take, and log every retrieved chunk with its source so you can audit an answer."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "The retrieval rebuild (VentureBeat)",
+          "url": "https://venturebeat.com/ai/the-retrieval-rebuild-why-hybrid-retrieval-intent-tripled-as-enterprise-rag-programs-hit-the-scale-wall"
+        },
+        {
+          "label": "SoK: Agentic Retrieval-Augmented Generation (arXiv:2603.07379)",
+          "url": "https://arxiv.org/abs/2603.07379"
+        },
+        {
+          "label": "Mastering RAG in 2026 (DEV Community)",
+          "url": "https://dev.to/sahil_waykar/mastering-retrieval-augmented-generation-rag-in-2026-concepts-architectures-and-tools-3e0k"
+        }
+      ]
+    }
+  ]
+}

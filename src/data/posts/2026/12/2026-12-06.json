@@ -1,0 +1,67 @@
+{
+  "slug": "git-3-0-roadmap-sha256-reftable-rust",
+  "title": "Git 3.0 roadmap: SHA-256, reftable and Rust become the defaults",
+  "excerpt": "Git 2.98 release candidates are out. Git 3.0 is planned for spring 2027 with SHA-256, reftable and a required Rust toolchain.",
+  "category": "Engineering",
+  "date": "Dec 6, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "git",
+    "version control",
+    "sha-256",
+    "reftable",
+    "rust"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "account_tree",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Git 3.0 has not shipped yet. On November 30, 2026 Phoronix reported Git 2.98-rc0, which maintainer Junio Hamano called the antepenultimate release before 3.0. Git 2.98 adds a squash subcommand to git history."
+    },
+    {
+      "type": "heading",
+      "text": "The schedule"
+    },
+    {
+      "type": "paragraph",
+      "text": "Per GitLab's September write-up of the Contributor Summit and LWN's report, 2.98 is planned for December 2026, with 2.99 and 3.0 in spring 2027. 2.99 is meant as a long-term-support release, around April 2027, that keeps platforms without a Rust toolchain supported. Git's own breaking-changes document gives no firm date."
+    },
+    {
+      "type": "heading",
+      "text": "What changes in 3.0"
+    },
+    {
+      "type": "list",
+      "items": [
+        "SHA-256 becomes the default object hash.",
+        "Reftable becomes the default ref storage.",
+        "Rust is a required build dependency.",
+        "The default branch name becomes main, according to thoughtbot."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "What to check now",
+      "text": "Tools that assume SHA-1 object IDs or the files-based ref layout may break. Try your build and CI tooling against 2.98 release candidates."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Git 2.98-rc0 (Phoronix)",
+          "url": "https://phoronix.com/news/Git-2.98-rc0"
+        },
+        {
+          "label": "What's new in Git in 2026 (DEV Community)",
+          "url": "https://dev.to/truongandev/whats-new-in-git-in-2026-the-road-to-git-30-30e"
+        },
+        {
+          "label": "Git 3.0 will use main as the default branch (thoughtbot)",
+          "url": "https://thoughtbot.com/blog/git-3-0-will-use-main-as-the-default-branch"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "slug": "opentelemetry-declarative-configuration-stable",
+  "title": "OpenTelemetry declarative configuration is now stable",
+  "excerpt": "Key parts of the declarative configuration specification are stable, including a 1.0.0 JSON schema. One YAML file can configure SDKs across languages.",
+  "category": "Engineering",
+  "date": "Feb 27, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "opentelemetry",
+    "observability",
+    "yaml",
+    "sdk",
+    "configuration"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "monitoring",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "OpenTelemetry marked key portions of its declarative configuration specification as stable in early 2026, including the JSON schema for the data model, which reached a stable 1.0.0 release. Datadog's February 2026 news digest reported the same milestone."
+    },
+    {
+      "type": "heading",
+      "text": "What it gives you"
+    },
+    {
+      "type": "paragraph",
+      "text": "Instead of setting up each SDK through environment variables and code, you describe the SDK and instrumentation in a single YAML file with a defined schema. That makes configuration easier to review, version and share across services written in different languages."
+    },
+    {
+      "type": "heading",
+      "text": "A process change behind it"
+    },
+    {
+      "type": "paragraph",
+      "text": "The project also adjusted its specification proposal process to be \"declarative configuration first\". When a feature is proposed for the SDKs, the matching declarative configuration types and properties should be proposed with it, so new features arrive configurable."
+    },
+    {
+      "type": "callout",
+      "title": "Adoption note",
+      "text": "Language SDKs implement the schema at different speeds. Check your language's SDK release notes before you move configuration out of environment variables."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Stable declarative configuration (OpenTelemetry blog)",
+          "url": "https://opentelemetry.io/blog/2026/stable-declarative-config/"
+        },
+        {
+          "label": "OpenTelemetry news, February 2026 (Datadog)",
+          "url": "https://opensource.datadoghq.com/otel-news/2026/02/"
+        }
+      ]
+    }
+  ]
+}

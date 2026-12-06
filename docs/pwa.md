@@ -16,6 +16,9 @@ PWA capabilities are configured with `vite-plugin-pwa` (Workbox) in `vite.config
 
 `src/components/PwaManager.tsx`:
 - Captures the browser `beforeinstallprompt` event and displays an M3 Expressive install banner with **Install** and **Later** actions (tracked in Redux `ui` slice).
+- Reads the shared install state from `src/hooks/usePwaInstall.ts`, which captures `beforeinstallprompt` once at module load (so the event is never missed) and exposes `canPrompt`, `needsManualInstall` (iOS Safari) and `installed`.
+- `src/components/InstallAppButton.tsx` adds a persistent header icon button that stays available after the banner is dismissed; on iOS Safari it shows an "Add to Home Screen" hint snackbar. It is hidden once the app is installed.
+- `src/components/FullscreenToggle.tsx` adds a header full-screen switch (Fullscreen API), kept in sync with `fullscreenchange`; hidden where `document.fullscreenEnabled` is false.
 - Shows an M3 Snackbar when the app is installed (`appinstalled`) or when connectivity toggles (`offline` / `online`).
 
 ## Caching Strategy

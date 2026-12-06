@@ -1,0 +1,71 @@
+{
+  "slug": "jdk-26-released-http3-aot-cache",
+  "title": "JDK 26 is out: HTTP/3, Applet API removed and AOT caching for any GC",
+  "excerpt": "JDK 26 shipped on March 17, 2026 with 10 JEPs, five of them previews or incubators. It is a non-LTS release.",
+  "category": "Engineering",
+  "date": "Mar 17, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "java",
+    "jdk 26",
+    "jep",
+    "http3",
+    "leyden"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "arch",
+  "icon": "coffee",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "JDK 26 shipped on March 17, 2026 with 10 JEPs, five of which are still in preview or incubation. It is a non-LTS release, and JDK 25 remains the last LTS."
+    },
+    {
+      "type": "heading",
+      "text": "Preview and incubator features"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Structured Concurrency (JEP 525), sixth preview.",
+        "Primitive Types in Patterns, instanceof and switch (JEP 530), fourth preview.",
+        "Lazy Constants (JEP 526), second preview.",
+        "PEM encodings of cryptographic objects (JEP 524), second preview.",
+        "Vector API (JEP 529), eleventh incubator."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Final features"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Removal of the Applet API (JEP 504).",
+        "Reduced synchronization in the G1 garbage collector (JEP 522).",
+        "Ahead-of-time object caching that works with any garbage collector (JEP 516, from Project Leyden)."
+      ]
+    },
+    {
+      "type": "paragraph",
+      "text": "Coverage also mentions HTTP/3 support, hybrid public key encryption, post-quantum-ready JAR signing and Unicode 17.0 updates. Oracle describes the release as focused on AI and cryptography."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "The arrival of Java 26 (Oracle)",
+          "url": "https://blogs.oracle.com/java/post/the-arrival-of-java-26"
+        },
+        {
+          "label": "Java 26 released (InfoQ)",
+          "url": "https://infoq.com/news/2026/03/java26-released"
+        },
+        {
+          "label": "Significant changes in JDK 26 (Oracle docs)",
+          "url": "https://docs.oracle.com/en/java/javase/26/migrate/significant-changes-jdk-26-release.html"
+        }
+      ]
+    }
+  ]
+}

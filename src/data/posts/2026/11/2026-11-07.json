@@ -1,0 +1,74 @@
+{
+  "slug": "jdk-27-released",
+  "title": "JDK 27 is out: G1 default, compact headers, post-quantum TLS",
+  "excerpt": "JDK 27 shipped on September 15, 2026 as a non-LTS release. It makes G1 the default collector, turns on compact object headers, and adds post-quantum hybrid TLS.",
+  "category": "Engineering",
+  "date": "Nov 7, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "java",
+    "java 27",
+    "jdk",
+    "jep",
+    "post-quantum"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "clover",
+  "icon": "coffee",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Oracle announced general availability of JDK 27 on September 15, 2026. It is a non-LTS release, so most production teams will stay on Java 25 until the next LTS and use 27 to prepare."
+    },
+    {
+      "type": "heading",
+      "text": "Runtime defaults that change behavior"
+    },
+    {
+      "type": "list",
+      "items": [
+        "JEP 523: G1 becomes the default garbage collector on every platform.",
+        "JEP 534: compact object headers are on by default, reducing per-object memory overhead.",
+        "JEP 536: JFR gains in-process data redaction, so sensitive values can be masked in recordings."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Security: post-quantum hybrid TLS"
+    },
+    {
+      "type": "paragraph",
+      "text": "JEP 527 adds post-quantum hybrid key exchange to TLS 1.3. JEP 538, in its third preview, extends PEM encodings for cryptographic objects. If you run TLS endpoints or manage keys, start testing now: hybrid key exchange changes handshake sizes and needs checking against older clients and proxies."
+    },
+    {
+      "type": "heading",
+      "text": "Previews, incubators and what comes next"
+    },
+    {
+      "type": "paragraph",
+      "text": "Lazy Constants (JEP 531) is in its third preview, Structured Concurrency (JEP 533) in its seventh, and the Vector API (JEP 537) in its twelfth incubator round. Value Objects (JEP 401) is targeted for JDK 28, which reviewers expect to bring the first real features of Project Valhalla."
+    },
+    {
+      "type": "callout",
+      "title": "Why the JEP counts differ",
+      "text": "Oracle's release blog says JDK 27 delivers nine enhancements that warrant their own JEPs, while The Register counts four production-ready features. The gap mostly reflects how previews and incubators are counted."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Oracle releases Java 27 (Oracle announcement)",
+          "url": "https://www.oracle.com/news/announcement/oracle-releases-java-27-2026-09-15/"
+        },
+        {
+          "label": "OpenJDK 27 project page",
+          "url": "https://openjdk.org/projects/jdk/27"
+        },
+        {
+          "label": "JDK 27 released (InfoQ)",
+          "url": "https://www.infoq.com/news/2026/09/java27-released/"
+        }
+      ]
+    }
+  ]
+}

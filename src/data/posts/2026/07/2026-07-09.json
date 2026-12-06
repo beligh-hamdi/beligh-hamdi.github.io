@@ -1,0 +1,62 @@
+{
+  "slug": "liquibase-secure-5-2-agent-safe-governance",
+  "title": "Liquibase Secure 5.2: governance for AI-generated database changes",
+  "excerpt": "Liquibase Secure 5.2 added Agent Safe Governance for AI-generated database change, with 5.2.1 following on July 8.",
+  "category": "Engineering",
+  "date": "Jul 9, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "liquibase",
+    "database migration",
+    "devops",
+    "governance",
+    "ai"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Liquibase had a steady 2026. Secure 5.1 arrived on February 18, focused on platform coverage, governance and performance, with a 5.1.1 patch on March 26."
+    },
+    {
+      "type": "heading",
+      "text": "Roadmap announcements"
+    },
+    {
+      "type": "paragraph",
+      "text": "On March 31, Liquibase announced Change Intelligence and Secure Deployment Connectors, expected to begin rolling out in fall 2026. The connectors target tools including ServiceNow, GitHub, Harness and Terraform."
+    },
+    {
+      "type": "heading",
+      "text": "Recent releases"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Community 5.0.3 (May 15): two security fixes, database-specific bug fixes and a thread safety improvement.",
+        "Secure 5.2 (June 9): Agent Safe Governance for AI-generated database change, modeled changelog generation for MongoDB and native executor support for Teradata.",
+        "Secure 5.2.1 (July 8): reliability, performance and platform-coverage improvements."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Why this matters",
+      "text": "As coding agents start writing migrations, you need the same review, approval and audit trail for generated changelogs as for human-written ones."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Liquibase Secure 5.1 release notes",
+          "url": "https://docs.liquibase.com/secure/release-notes-5-1/5-1-secure-release-notes"
+        },
+        {
+          "label": "Liquibase unveils Change Intelligence and connectors (HPCwire)",
+          "url": "https://www.hpcwire.com/bigdatawire/this-just-in/liquibase-unveils-change-intelligence-and-new-connectors-for-governed-database-delivery/"
+        }
+      ]
+    }
+  ]
+}

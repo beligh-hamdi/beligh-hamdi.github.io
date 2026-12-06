@@ -1,0 +1,68 @@
+{
+  "slug": "spring-boot-4-2-rc1-buildpacks-amqp",
+  "title": "Spring Boot 4.2 RC1: new Buildpacks builder, AMQP 1.0 and LDAPS bundles",
+  "excerpt": "Spring Boot 4.2.0-RC1 shipped on October 23, 2026 with 113 enhancements, an Ubuntu 26.04-based default builder, and AMQP 1.0 support from the milestones.",
+  "category": "Engineering",
+  "date": "Oct 23, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "spring boot",
+    "java",
+    "buildpacks",
+    "amqp",
+    "ldap"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "eco",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spring Boot 4.2.0-RC1 was published on October 23, 2026, after milestones on August 20 and September 25. The release includes 113 enhancements, documentation improvements, dependency upgrades and bug fixes."
+    },
+    {
+      "type": "heading",
+      "text": "Container builds"
+    },
+    {
+      "type": "paragraph",
+      "text": "The default Buildpacks builder moves to an Ubuntu 26.04-based image. InfoQ's roundup describes it as a migration to the Ubuntu Resolute builder, replacing the Noble Java Tiny Builder. Uber-JAR handling is also improved."
+    },
+    {
+      "type": "heading",
+      "text": "Features from the milestones"
+    },
+    {
+      "type": "list",
+      "items": [
+        "AMQP 1.0 support with RabbitMQ-specific features.",
+        "SSL bundle support for LDAP, including LDAPS for the embedded LDAP server."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "What to do with a release candidate"
+    },
+    {
+      "type": "paragraph",
+      "text": "Run your test suite and your image build against RC1 on a branch. The builder change is the one most likely to alter your container output, so rebuild your images and compare layers, size and runtime user before you promote them."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Spring Boot 4.2.0-RC1 available now (Spring Blog)",
+          "url": "https://spring.io/blog/2026/10/23/spring-boot-4-2-0-RC1-available-now/"
+        },
+        {
+          "label": "Spring news roundup, October 19 (InfoQ)",
+          "url": "https://infoq.com/news/2026/10/spring-news-roundup-oct19-2026"
+        },
+        {
+          "label": "Spring Boot 4.2.0-M2 available now (Spring Blog)",
+          "url": "https://spring.io/blog/2026/09/25/spring-boot-4-2-0-M2-available-now/"
+        }
+      ]
+    }
+  ]
+}
