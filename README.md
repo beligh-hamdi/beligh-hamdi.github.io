@@ -30,6 +30,6 @@ npm run preview
 
 ## Customizing Content
 
-- Edit profile details, bio, email, projects, and social links in `src/data/profile.ts`.
-- Add or update blog articles in `src/data/posts.ts`.
+- Edit profile details, bio, skills, email, projects, and social links in `src/data/profile.json`.
+- Add or update blog articles and categories in `src/data/posts.json`.
 - Customize M3 Expressive palettes and tokens in `src/index.css`.

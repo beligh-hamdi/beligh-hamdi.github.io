@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { PROFILE, type CraftPillar } from '../data/profile';
 import { BLOG_POSTS } from '../data/posts';
@@ -22,6 +23,7 @@ function getToneClasses(tone: CraftPillar['tone']) {
 
 export function HomePage() {
   const latestPosts = BLOG_POSTS.slice(0, 3);
+  const [avatarFailed, setAvatarFailed] = useState(false);
 
   return (
     <div className="flex flex-col gap-12 sm:gap-16">
@@ -95,30 +97,38 @@ export function HomePage() {
             <div className="relative flex items-center justify-center">
               {/* Outer Organic Ring */}
               <div className="relative h-56 w-56 sm:h-64 sm:w-64 flex items-center justify-center">
-                <CookieShape
-                  className="absolute inset-0 h-full w-full text-[var(--md-sys-color-primary-container)]"
-                />
-                <div
-                  className="relative flex h-40 w-40 sm:h-44 sm:w-44 flex-col items-center justify-center rounded-[36px] bg-gradient-to-br from-[var(--md-sys-color-primary)] to-[var(--md-sys-color-tertiary)] text-[var(--md-sys-color-on-primary)] shadow-lg transition-transform duration-500 hover:scale-105 hover:rotate-3"
-                >
-                  <span className="font-extrabold text-5xl sm:text-6xl tracking-tight leading-none">
-                    {PROFILE.monogram}
-                  </span>
-                  <span className="mt-2 m3-label-medium uppercase tracking-widest opacity-90">
-                    {PROFILE.firstName}
-                  </span>
-                </div>
+                <CookieShape className="absolute inset-0 h-full w-full text-[var(--md-sys-color-primary-container)]" />
+                {PROFILE.avatarUrl && !avatarFailed ? (
+                  <div className="relative h-40 w-40 sm:h-44 sm:w-44 overflow-hidden rounded-[36px] border-4 border-[var(--md-sys-color-surface-container-lowest)] shadow-lg transition-transform duration-500 hover:scale-105 hover:rotate-3">
+                    <img
+                      src={PROFILE.avatarUrl}
+                      alt={PROFILE.fullName}
+                      onError={() => setAvatarFailed(true)}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="relative flex h-40 w-40 sm:h-44 sm:w-44 flex-col items-center justify-center rounded-[36px] bg-gradient-to-br from-[var(--md-sys-color-primary)] to-[var(--md-sys-color-tertiary)] text-[var(--md-sys-color-on-primary)] shadow-lg transition-transform duration-500 hover:scale-105 hover:rotate-3">
+                    <span className="font-extrabold text-5xl sm:text-6xl tracking-tight leading-none">
+                      {PROFILE.monogram}
+                    </span>
+                    <span className="mt-2 m3-label-medium uppercase tracking-widest opacity-90">
+                      {PROFILE.firstName}
+                    </span>
+                  </div>
+                )}
 
                 {/* Floating Accent Chip Top-Right */}
                 <div className="absolute -top-2 -right-3 flex items-center gap-1.5 rounded-[16px] bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)] px-3.5 py-2 shadow-sm">
                   <MaterialSymbol name="auto_awesome" filled size={16} />
-                  <span className="m3-label-medium font-bold">M3 Expressive</span>
+                  <span className="m3-label-medium font-bold">Principal Dev</span>
                 </div>
 
                 {/* Floating Location Chip Bottom-Left */}
                 <div className="absolute -bottom-2 -left-4 flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-on-surface)] border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_60%,transparent)] px-3.5 py-2 shadow-sm">
                   <MaterialSymbol
-                    name="public"
+                    name="location_on"
+                    filled
                     size={16}
                     className="text-[var(--md-sys-color-primary)]"
                   />
@@ -192,6 +202,60 @@ export function HomePage() {
                 </p>
               </div>
             </article>
+          ))}
+        </div>
+      </section>
+
+      {/* ================================================================
+          2b. Core Skills & Technologies (from src/data/profile.json)
+          ================================================================ */}
+      <section aria-labelledby="skills-heading" className="flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-secondary)]">
+              Technical Toolkit
+            </span>
+            <h2 id="skills-heading" className="m3-headline-large mt-1">
+              Skills &amp; technologies
+            </h2>
+          </div>
+          <a
+            href={PROFILE.linkedinUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="m3-btn-text group w-fit"
+          >
+            <span>Full profile on LinkedIn</span>
+            <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          {PROFILE.skills.map((group, index) => (
+            <div
+              key={group.group}
+              style={{ animationDelay: `${index * 55}ms` }}
+              className="m3-card m3-stagger-enter p-6 flex flex-col gap-4"
+            >
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-primary)]">
+                  <MaterialSymbol name={group.icon} filled size={22} />
+                </span>
+                <h3 className="m3-title-large text-[var(--md-sys-color-on-surface)]">
+                  {group.group}
+                </h3>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-full bg-[var(--md-sys-color-surface-container-low)] border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_50%,transparent)] px-3 py-1.5 m3-label-medium text-[var(--md-sys-color-on-surface)]"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </section>

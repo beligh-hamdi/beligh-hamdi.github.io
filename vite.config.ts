@@ -9,7 +9,7 @@ const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /**
  * Generates static HTML entrypoints for SPA routes (/blog, /contact, and every /blog/:slug)
- * so GitHub Pages serves HTTP 200 directly for direct navigation and refreshes.
+ * by reading slugs directly from src/data/posts.json so GitHub Pages serves HTTP 200 directly.
  */
 function githubPagesSpaRoutes(): Plugin {
   return {
@@ -17,10 +17,11 @@ function githubPagesSpaRoutes(): Plugin {
     closeBundle() {
       const distDir = resolve(rootDir, 'dist');
       const indexHtml = resolve(distDir, 'index.html');
-      const postsFile = readFileSync(resolve(rootDir, 'src/data/posts.ts'), 'utf8');
-      const slugs = Array.from(postsFile.matchAll(/slug:\s*'([^']+)'/g), (m) => m[1]);
+      const postsJson = JSON.parse(
+        readFileSync(resolve(rootDir, 'src/data/posts.json'), 'utf8'),
+      ) as { posts: { slug: string }[] };
 
-      const routes = ['blog', 'contact', ...slugs.map((slug) => `blog/${slug}`)];
+      const routes = ['blog', 'contact', ...postsJson.posts.map((p) => `blog/${p.slug}`)];
 
       for (const route of routes) {
         const targetDir = resolve(distDir, route);
