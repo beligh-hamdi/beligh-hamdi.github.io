@@ -1,0 +1,52 @@
+{
+  "slug": "amazon-eks-efa-placement-groups-auto-mode-karpenter",
+  "title": "Amazon EKS adds EFA and placement groups for Auto Mode and Karpenter",
+  "excerpt": "EKS Auto Mode and Karpenter node pools can now set EC2 placement groups and EFA-only network interfaces, for tightly coupled workloads.",
+  "category": "Engineering",
+  "date": "Nov 28, 2026",
+  "readTime": "4 min read",
+  "tags": [
+    "aws",
+    "eks",
+    "kubernetes",
+    "karpenter",
+    "efa",
+    "hpc"
+  ],
+  "coverTone": "primary",
+  "coverShape": "burst",
+  "icon": "hub",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Amazon EKS announced on July 22, 2026 that EKS Auto Mode and Karpenter node pools can now use EC2 placement groups and Elastic Fabric Adapter (EFA) network interfaces. This matters for distributed training and HPC jobs that need low-latency node-to-node traffic."
+    },
+    {
+      "type": "heading",
+      "text": "What you can configure"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Placement groups with cluster, spread or partition strategies.",
+        "EFA-only network interfaces, which use no IP addresses from the VPC while keeping full interconnect bandwidth, or a standard ENI on EFA-capable instances.",
+        "Both dynamic and static capacity node pools are supported.",
+        "With Karpenter, set spec.networkInterfaces in the NodeClass."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Availability",
+      "text": "The feature is available in every Region where EKS is offered."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Amazon EKS supports EFA and placement groups on Auto Mode and Karpenter (AWS)",
+          "url": "https://aws.amazon.com/de/about-aws/whats-new/2026/07/amazon-eks-efa-placement-groups/"
+        }
+      ]
+    }
+  ]
+}

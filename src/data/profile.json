@@ -16,8 +16,6 @@
       "subheadline": "Senior developer in Montreal focusing on back-end and front-end development — Java, Spring Boot, Angular, TypeScript, and AI/MCP workflows. Always hungry to keep learning.",
       "availability": "Open to technical leadership & architecture collaborations",
       "location": "Montreal, Canada",
-      "timezone": "America/Toronto (EST / EDT)",
-      "responseTime": "Typically replies within 24 hours",
       "stats": [
         { "label": "Core Stack", "value": "Java · Spring · Angular", "icon": "layers" },
         { "label": "GitHub", "value": "70+ Public Repos", "icon": "code" },
@@ -250,8 +248,6 @@
       "subheadline": "Développeur senior à Montréal spécialisé en développement back-end et front-end — Java, Spring Boot, Angular, TypeScript et workflows IA/MCP. Toujours curieux d'apprendre.",
       "availability": "Ouvert aux collaborations en leadership technique & architecture",
       "location": "Montréal, Canada",
-      "timezone": "America/Toronto (HNE / HAE)",
-      "responseTime": "Répond généralement sous 24 heures",
       "stats": [
         { "label": "Stack clé", "value": "Java · Spring · Angular", "icon": "layers" },
         { "label": "GitHub", "value": "70+ dépôts publics", "icon": "code" },

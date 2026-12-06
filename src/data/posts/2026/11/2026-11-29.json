@@ -1,0 +1,58 @@
+{
+  "slug": "cloudwatch-omni-spaces-investigations-2026",
+  "title": "CloudWatch in late 2026: Omni spaces and partner-agent investigations",
+  "excerpt": "CloudWatch Omni spaces can now be created across accounts and Regions, and investigations can run through partner agents such as ResolveAI.",
+  "category": "Engineering",
+  "date": "Nov 29, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "aws",
+    "cloudwatch",
+    "observability",
+    "iam",
+    "ai agents"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "cookie",
+  "icon": "monitoring",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The CloudWatch User Guide records a cluster of changes in late November 2026. Most of them concern Omni spaces, the multi-account observability setup, and the IAM policies that support them."
+    },
+    {
+      "type": "heading",
+      "text": "Omni spaces"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Organization administrators can turn on cross-Region IAM Identity Center access, so a space can be created in a Region without an IAM Identity Center instance. Telemetry stays in the space’s Region.",
+        "The management or delegated administrator account can create a space in a member account without signing in to that account.",
+        "The CloudWatchOmniProvisioningPolicy managed policy is attached to the CloudWatchOmniProvisioningRole that CloudWatch creates in each member account."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Investigations and permissions"
+    },
+    {
+      "type": "paragraph",
+      "text": "Investigations can now run through partner agents, starting with ResolveAI, from an alert, a chart or a thread. The read-only and full-access policies were also updated to cover the new actions, including cloudwatch:StartMonitoringAssessment for CloudWatch Recommendations and aidevops:ListAgentSpaces for AWS DevOps Agent spaces."
+    },
+    {
+      "type": "callout",
+      "title": "Review the policies",
+      "text": "If you use the managed CloudWatch policies, review the updated permissions before you attach them to new roles."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Amazon CloudWatch User Guide: Document history",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/DocumentHistory.html"
+        }
+      ]
+    }
+  ]
+}

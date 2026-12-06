@@ -1,0 +1,76 @@
+{
+  "slug": "universal-commerce-protocol-ucp-agentic-commerce",
+  "title": "Universal Commerce Protocol (UCP): an open standard for agentic shopping",
+  "excerpt": "UCP gives AI agents one interface to discover a merchant, build a cart, pay and track an order, over REST, MCP or A2A, with the merchant staying merchant of record.",
+  "category": "AI",
+  "date": "Nov 22, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "ucp",
+    "agentic commerce",
+    "mcp",
+    "a2a",
+    "payments",
+    "google"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "shopping_cart_checkout",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Universal Commerce Protocol (UCP) is an open standard for AI agents that handle commerce: discovery, checkout and orders. Google introduced it in January 2026 as a common interface between consumer surfaces such as AI Mode and Gemini and the backends of businesses. The goal is to avoid an N x N integration problem, where every agent needs custom code for every merchant."
+    },
+    {
+      "type": "heading",
+      "text": "How a merchant is discovered"
+    },
+    {
+      "type": "paragraph",
+      "text": "A business publishes a JSON manifest at /.well-known/ucp. In Google’s example it declares a version (2026-01-11) and a dev.ucp.shopping service with a REST endpoint and an OpenAPI schema. Capabilities are namespaced, for example dev.ucp.shopping.checkout. Discount and fulfillment are extensions that extend checkout."
+    },
+    {
+      "type": "heading",
+      "text": "Building blocks"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Checkout: cart, tax and payment, with or without human intervention.",
+        "Identity linking: based on OAuth 2.0.",
+        "Order: webhook-based lifecycle updates for shipping, delivery and returns.",
+        "Payment token exchange: instruments (what the buyer pays with) are separate from payment handlers (the processors). Google’s examples include Shop Pay and Google Pay."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Transports and flow"
+    },
+    {
+      "type": "paragraph",
+      "text": "A capability can be bound to REST, MCP or A2A, and the documentation names AP2 for agent payments. In Google’s walkthrough an agent creates a session with POST /checkout-sessions, then applies a discount with PUT /checkout-sessions/{id}. Requests carry UCP-Agent, idempotency-key and request-id headers. Amounts are integers, so 3500 means $35.00, and a ready session reports the status ready_for_complete."
+    },
+    {
+      "type": "callout",
+      "title": "Who is involved",
+      "text": "Google lists shopping as live, with lodging and food being added. The merchant stays the merchant of record and needs a Merchant Center account. Stripe documents a payments handler for UCP checkouts and says it sits on the UCP Tech Council."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Under the Hood: Universal Commerce Protocol (Google Developers Blog)",
+          "url": "https://developers.googleblog.com/under-the-hood-universal-commerce-protocol-ucp/"
+        },
+        {
+          "label": "Universal Commerce Protocol (Google for Developers)",
+          "url": "https://developers.google.com/universal-commerce-protocol"
+        },
+        {
+          "label": "Universal Commerce Protocol (Stripe docs)",
+          "url": "https://docs.stripe.com/agentic-commerce/protocols/ucp"
+        }
+      ]
+    }
+  ]
+}

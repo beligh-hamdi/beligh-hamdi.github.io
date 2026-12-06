@@ -295,9 +295,6 @@ export function Layout({ children }: { children: ReactNode }) {
                 <p className="m3-title-small text-[var(--md-sys-color-on-surface)]">
                   {profile.fullName}
                 </p>
-                <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)] text-xs">
-                  {format(t.footer.crafted, { location: profile.location })}
-                </p>
               </div>
             </div>
 

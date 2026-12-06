@@ -1,0 +1,75 @@
+{
+  "slug": "mcp-explained-tools-resources-prompts",
+  "title": "MCP explained: tools, resources and prompts for AI applications",
+  "excerpt": "The Model Context Protocol is an open standard that lets AI applications connect to tools and data through one interface. What a server exposes, how clients talk to it, and what to watch.",
+  "category": "AI",
+  "date": "Nov 23, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "mcp",
+    "model context protocol",
+    "agents",
+    "json-rpc",
+    "tools"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "hub",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Model Context Protocol (MCP) is an open protocol that connects AI applications to external tools and data. Instead of writing a custom integration for every model and every service, a service exposes an MCP server once and any MCP client can use it. The project is maintained through a public specification and blog, and its site is run under LF Projects."
+    },
+    {
+      "type": "heading",
+      "text": "What a server exposes"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Tools: functions the model can call, described with an inputSchema and optionally an outputSchema in JSON Schema.",
+        "Resources: data the application can read, listed with resources/list and fetched with resources/read.",
+        "Prompts: reusable prompt templates, listed with prompts/list."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How clients and servers talk"
+    },
+    {
+      "type": "paragraph",
+      "text": "Messages are JSON-RPC. A client reaches a local server over standard input and output, or a remote server over HTTP. The most recent revision, 2026-07-28, makes the HTTP core stateless: there is no initialize handshake or session id, and every request carries its version and capabilities. Our earlier article on that revision covers the details."
+    },
+    {
+      "type": "heading",
+      "text": "Practical advice"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Keep tool descriptions short and precise, because the model reads them to decide what to call.",
+        "Return structured results that match your outputSchema, so clients can validate them.",
+        "Use OAuth-based authorization for remote servers instead of long-lived keys.",
+        "Check the deprecation list before you build on Roots, Sampling, Logging or the HTTP+SSE transport, which the 2026-07-28 revision deprecates with at least a 12-month window."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Many tools, many tokens",
+      "text": "Loading hundreds of tool definitions into the context window is costly. Approaches such as code-based tool use reduce that cost, and they are worth testing once your server grows."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "The 2026-07-28 Specification (MCP blog)",
+          "url": "https://blog.modelcontextprotocol.io/posts/2026-07-28/"
+        },
+        {
+          "label": "Key changes: 2026-07-28 changelog (modelcontextprotocol.io)",
+          "url": "https://modelcontextprotocol.io/specification/2026-07-28/changelog"
+        }
+      ]
+    }
+  ]
+}

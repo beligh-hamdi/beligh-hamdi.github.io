@@ -50,8 +50,6 @@ export interface LocalizedProfileFields {
   subheadline: string;
   availability: string;
   location: string;
-  timezone: string;
-  responseTime: string;
   stats: ProfileStat[];
   skills: SkillGroup[];
   pillars: CraftPillar[];

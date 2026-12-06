@@ -19,12 +19,6 @@
       "end": false
     }
   ],
-  "contactTopicIds": [
-    "project",
-    "engineering",
-    "speaking",
-    "hello"
-  ],
   "languages": [
     {
       "code": "en",
