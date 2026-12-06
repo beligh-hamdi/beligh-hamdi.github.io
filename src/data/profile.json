@@ -17,25 +17,54 @@
       "availability": "Open to technical leadership & architecture collaborations",
       "location": "Montreal, Canada",
       "stats": [
-        { "label": "Core Stack", "value": "Java · Spring · Angular", "icon": "layers" },
-        { "label": "GitHub", "value": "70+ Public Repos", "icon": "code" },
-        { "label": "Based In", "value": "Montreal, CA", "icon": "location_on" }
+        {
+          "label": "Core Stack",
+          "value": "Java · Spring · Angular",
+          "icon": "layers"
+        },
+        {
+          "label": "GitHub",
+          "value": "70+ Public Repos",
+          "icon": "code"
+        },
+        {
+          "label": "Based In",
+          "value": "Montreal, CA",
+          "icon": "location_on"
+        }
       ],
       "skills": [
         {
           "group": "Backend & Architecture",
           "icon": "dns",
           "items": [
-            "Java",
+            "Java 8 / 17 / 21 / 25",
             "GraalVM",
-            "Spring Boot",
+            "Spring Boot 3 & 4",
+            "Spring Cloud",
+            "Spring Data, JPA & Hibernate",
             "Spring Security",
             "Jakarta EE",
+            "Microservices",
             "Apache Kafka",
             "REST / SOAP",
+            "OpenAPI / Swagger",
             "Maven",
-            "JUnit 5 & Cucumber",
-            "Testcontainers"
+            "Concurrency & Thread Pooling"
+          ]
+        },
+        {
+          "group": "Testing & Quality",
+          "icon": "verified",
+          "items": [
+            "JUnit 5",
+            "Mockito",
+            "Testcontainers",
+            "WireMock",
+            "Cucumber",
+            "ArchUnit",
+            "SonarQube",
+            "Root-Cause Analysis"
           ]
         },
         {
@@ -50,7 +79,9 @@
             "RxJS",
             "Cypress",
             "Playwright",
-            "Vite & Astro"
+            "Vite & Astro",
+            "JavaScript",
+            "HTML5 & CSS3 / Sass"
           ]
         },
         {
@@ -65,7 +96,8 @@
             "Jenkins",
             "GitHub Actions",
             "Git",
-            "GitHub"
+            "GitHub",
+            "Nexus"
           ]
         },
         {
@@ -76,7 +108,12 @@
             "Nexus IQ",
             "OWASP",
             "OAuth 2.0 & OIDC",
-            "Spring Security"
+            "Spring Security",
+            "Prisma Cloud",
+            "Polaris",
+            "DependencyTrack",
+            "Software Composition Analysis (SCA)",
+            "Secure Coding Practices"
           ]
         },
         {
@@ -109,7 +146,10 @@
             "Agile",
             "Scrum",
             "Jira",
-            "Confluence"
+            "Confluence",
+            "Technical Mentorship & Code Reviews",
+            "Solution Design",
+            "Developer Velocity Optimization"
           ]
         },
         {
@@ -123,7 +163,13 @@
             "AI Agent Skills",
             "Claude Code",
             "Ollama",
-            "LLM Fundamentals"
+            "LLM Fundamentals",
+            "GitHub Copilot",
+            "Gemini & Antigravity",
+            "Devin",
+            "GPT",
+            "Prompt Engineering",
+            "AI-Driven Refactoring & Test Generation"
           ]
         }
       ],
@@ -167,7 +213,12 @@
           "title": "AI Agent Skills",
           "tagline": "Published on skills.sh/beligh-hamdi/skills",
           "description": "Curated collection of reusable AI agent skills covering Angular 22, Material Design 3 Expressive conventions, and Maven build workflows.",
-          "tags": ["AI Skills", "Angular", "M3 Expressive", "Maven"],
+          "tags": [
+            "AI Skills",
+            "Angular",
+            "M3 Expressive",
+            "Maven"
+          ],
           "year": "2026",
           "icon": "auto_fix_high",
           "accent": "primary",
@@ -179,7 +230,12 @@
           "title": "ngx-tools",
           "tagline": "Angular 22 utilities & developer toolkit",
           "description": "A TypeScript developer utilities suite built with Angular 22 and deployed to GitHub Pages for everyday frontend and web engineering workflows.",
-          "tags": ["Angular 22", "TypeScript", "GitHub Pages", "DX"],
+          "tags": [
+            "Angular 22",
+            "TypeScript",
+            "GitHub Pages",
+            "DX"
+          ],
           "year": "2026",
           "icon": "construction",
           "accent": "tertiary",
@@ -191,7 +247,12 @@
           "title": "Spring Boot 4 Security & AI MCP",
           "tagline": "Modern Java, Spring Security & Spring AI",
           "description": "Hands-on Java & Spring Boot repositories exploring Spring Boot 4 security configurations, Spring AI MCP samples, and clean backend architecture.",
-          "tags": ["Java", "Spring Boot 4", "Spring Security", "Spring AI"],
+          "tags": [
+            "Java",
+            "Spring Boot 4",
+            "Spring Security",
+            "Spring AI"
+          ],
           "year": "2026",
           "icon": "shield_lock",
           "accent": "secondary",
@@ -249,25 +310,54 @@
       "availability": "Ouvert aux collaborations en leadership technique & architecture",
       "location": "Montréal, Canada",
       "stats": [
-        { "label": "Stack clé", "value": "Java · Spring · Angular", "icon": "layers" },
-        { "label": "GitHub", "value": "70+ dépôts publics", "icon": "code" },
-        { "label": "Basé à", "value": "Montréal, CA", "icon": "location_on" }
+        {
+          "label": "Stack clé",
+          "value": "Java · Spring · Angular",
+          "icon": "layers"
+        },
+        {
+          "label": "GitHub",
+          "value": "70+ dépôts publics",
+          "icon": "code"
+        },
+        {
+          "label": "Basé à",
+          "value": "Montréal, CA",
+          "icon": "location_on"
+        }
       ],
       "skills": [
         {
           "group": "Backend & Architecture",
           "icon": "dns",
           "items": [
-            "Java",
+            "Java 8 / 17 / 21 / 25",
             "GraalVM",
-            "Spring Boot",
+            "Spring Boot 3 & 4",
+            "Spring Cloud",
+            "Spring Data, JPA & Hibernate",
             "Spring Security",
             "Jakarta EE",
+            "Microservices",
             "Apache Kafka",
             "REST / SOAP",
+            "OpenAPI / Swagger",
             "Maven",
-            "JUnit 5 & Cucumber",
-            "Testcontainers"
+            "Concurrence & pools de threads"
+          ]
+        },
+        {
+          "group": "Tests & qualité",
+          "icon": "verified",
+          "items": [
+            "JUnit 5",
+            "Mockito",
+            "Testcontainers",
+            "WireMock",
+            "Cucumber",
+            "ArchUnit",
+            "SonarQube",
+            "Analyse de cause racine"
           ]
         },
         {
@@ -282,7 +372,9 @@
             "RxJS",
             "Cypress",
             "Playwright",
-            "Vite & Astro"
+            "Vite & Astro",
+            "JavaScript",
+            "HTML5 & CSS3 / Sass"
           ]
         },
         {
@@ -297,7 +389,8 @@
             "Jenkins",
             "GitHub Actions",
             "Git",
-            "GitHub"
+            "GitHub",
+            "Nexus"
           ]
         },
         {
@@ -308,7 +401,12 @@
             "Nexus IQ",
             "OWASP",
             "OAuth 2.0 & OIDC",
-            "Spring Security"
+            "Spring Security",
+            "Prisma Cloud",
+            "Polaris",
+            "DependencyTrack",
+            "Software Composition Analysis (SCA)",
+            "Pratiques de codage sécurisé"
           ]
         },
         {
@@ -341,7 +439,10 @@
             "Agile",
             "Scrum",
             "Jira",
-            "Confluence"
+            "Confluence",
+            "Mentorat technique & revues de code",
+            "Conception de solutions",
+            "Optimisation de la vélocité des développeurs"
           ]
         },
         {
@@ -355,7 +456,13 @@
             "AI Agent Skills",
             "Claude Code",
             "Ollama",
-            "Fondamentaux LLM"
+            "Fondamentaux LLM",
+            "GitHub Copilot",
+            "Gemini & Antigravity",
+            "Devin",
+            "GPT",
+            "Prompt Engineering",
+            "Refactoring & génération de tests assistés par IA"
           ]
         }
       ],
@@ -399,7 +506,12 @@
           "title": "AI Agent Skills",
           "tagline": "Publié sur skills.sh/beligh-hamdi/skills",
           "description": "Collection de compétences réutilisables pour agents IA couvrant Angular 22, Material Design 3 Expressive et l'automatisation Maven.",
-          "tags": ["AI Skills", "Angular", "M3 Expressive", "Maven"],
+          "tags": [
+            "AI Skills",
+            "Angular",
+            "M3 Expressive",
+            "Maven"
+          ],
           "year": "2026",
           "icon": "auto_fix_high",
           "accent": "primary",
@@ -411,7 +523,12 @@
           "title": "ngx-tools",
           "tagline": "Utilitaires Angular 22 & boîte à outils web",
           "description": "Suite d'utilitaires développeur en TypeScript construite avec Angular 22 et déployée sur GitHub Pages pour les tâches front-end quotidiennes.",
-          "tags": ["Angular 22", "TypeScript", "GitHub Pages", "DX"],
+          "tags": [
+            "Angular 22",
+            "TypeScript",
+            "GitHub Pages",
+            "DX"
+          ],
           "year": "2026",
           "icon": "construction",
           "accent": "tertiary",
@@ -423,7 +540,12 @@
           "title": "Spring Boot 4 Security & AI MCP",
           "tagline": "Java moderne, Spring Security & Spring AI",
           "description": "Dépôts pratiques Java & Spring Boot explorant la sécurité Spring Boot 4, des exemples Spring AI MCP et une architecture back-end propre.",
-          "tags": ["Java", "Spring Boot 4", "Spring Security", "Spring AI"],
+          "tags": [
+            "Java",
+            "Spring Boot 4",
+            "Spring Security",
+            "Spring AI"
+          ],
           "year": "2026",
           "icon": "shield_lock",
           "accent": "secondary",

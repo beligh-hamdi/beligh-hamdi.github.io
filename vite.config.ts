@@ -93,6 +93,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,txt,xml}'],
+        // Do not precache the assistant runtime: most visitors never use it.
+        globIgnores: ['assets/litert-*.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/(robots\.txt|llms\.txt|sitemap\.xml)/],
         runtimeCaching: [
@@ -128,4 +130,12 @@ export default defineConfig({
     githubPagesSpaRoutes(),
   ],
   base: '/',
+  build: {
+    rollupOptions: {
+      output: {
+        // The on-device model runtime loads only after the visitor opts in (see docs/assistant.md).
+        manualChunks: (id) => (id.includes('@litert-lm') ? 'litert' : undefined),
+      },
+    },
+  },
 });

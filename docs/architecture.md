@@ -46,3 +46,8 @@ During `npm run build`, the `githubPagesSpaRoutes` plugin in `vite.config.ts` re
 - `dist/blog/<slug>/index.html`
 
 This ensures direct visits and refreshes on GitHub Pages return **HTTP 200** immediately without a 404 redirect flash.
+
+## Tools and on-device AI
+
+- `/tools` lists small browser tools from `src/data/tools.json`; `/tools/semantic-search` is the first ([docs](semantic-search.md)).
+- `src/agent/` and `src/embedding/` hold the assistant and the semantic search logic. Both load `@litert-lm/core` lazily, only after the visitor opts in.

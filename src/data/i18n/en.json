@@ -4,14 +4,14 @@
     "blog": "Blog",
     "contact": "Contact",
     "profile": "Profile",
-    "sayHello": "Say Hello",
     "skipToContent": "Skip to content",
     "expandRail": "Expand navigation rail",
     "collapseRail": "Collapse navigation rail",
     "primaryNavLabel": "Primary navigation",
     "mobileNavLabel": "Mobile navigation",
     "footerNavLabel": "Footer navigation",
-    "sidebarLabel": "Site sidebar"
+    "sidebarLabel": "Site sidebar",
+    "tools": "Tools"
   },
   "meta": {
     "homeTitle": "{name} — Principal & Lead Full-Stack Developer",
@@ -132,5 +132,285 @@
     "remoteAvailability": "Available for remote & hybrid teams",
     "elsewhere": "Elsewhere on the web"
   },
-  "footer": {}
+  "assistant": {
+    "fabLabel": "Ask the assistant",
+    "title": "Site assistant",
+    "subtitle": "Answers about the blog, the home page, the contact page and the resume. It runs on your device.",
+    "close": "Close assistant",
+    "enableTitle": "Run the assistant on your device",
+    "enableBody": "A Gemma 4 model ({size}) downloads once and then runs inside your browser. Nothing you type leaves your device.",
+    "enableBodyCached": "The model is already stored in this browser. Starting it takes a few seconds.",
+    "sizeUnknown": "several GB",
+    "enableAction": "Download and start",
+    "startAction": "Start the assistant",
+    "downloading": "Downloading the model… {percent}%",
+    "downloadingUnknown": "Downloading the model…",
+    "loading": "Starting the model…",
+    "cancel": "Cancel",
+    "inputLabel": "Your question",
+    "inputPlaceholder": "Ask about the blog, projects, resume or contact…",
+    "send": "Send",
+    "stop": "Stop",
+    "thinking": "Thinking…",
+    "you": "You",
+    "assistantName": "Assistant",
+    "sources": "Sources",
+    "conversation": "Conversation",
+    "suggestionsLabel": "Try asking",
+    "suggestions": {
+      "home": [
+        "What does Beligh specialize in?",
+        "Which projects has Beligh built?",
+        "What skills does Beligh have?",
+        "What is Beligh's work experience?"
+      ],
+      "blog": [
+        "Which articles cover Spring Boot?",
+        "Is there an article about MCP?",
+        "What did you write about AWS?"
+      ],
+      "post": [
+        "Summarize this article.",
+        "What are the key points?",
+        "Which related articles are there?"
+      ],
+      "contact": [
+        "How can I contact Beligh?",
+        "Where is Beligh based?",
+        "Which social links are there?"
+      ],
+      "other": [
+        "What is on this site?",
+        "How can I contact Beligh?",
+        "What is on the resume?"
+      ]
+    },
+    "clearChat": "Clear chat",
+    "removeModel": "Delete downloaded model",
+    "retry": "Try again",
+    "disclaimer": "Answers come from this site's content and can be wrong. Check the linked sources.",
+    "errors": {
+      "downloadFailed": "The model could not be downloaded. Check your connection and try again.",
+      "loadFailed": "The model could not be started on this device.",
+      "generateFailed": "The answer could not be generated. Try again.",
+      "storageFull": "There is not enough free browser storage for the model."
+    },
+    "chooseTitle": "Choose a model",
+    "chooseBody": "Pick one to start. If you do not choose, the recommended model starts automatically in {seconds} seconds.",
+    "chooseCountdown": "Starting automatically in {seconds}s",
+    "recommended": "Recommended",
+    "useModel": "Use {name}",
+    "models": {
+      "e2b": {
+        "name": "Gemma 4 E2B",
+        "description": "Smaller and faster to download."
+      },
+      "e4b": {
+        "name": "Gemma 4 E4B",
+        "description": "Better answers, larger download."
+      }
+    },
+    "stats": {
+      "toggle": "Performance",
+      "title": "Performance",
+      "summary": "{speed} tok/s · {count} tokens · first token in {seconds} s",
+      "decode": "Generation speed",
+      "prefill": "Prompt speed",
+      "firstToken": "First token",
+      "tokPerSec": "{value} tok/s",
+      "seconds": "{value} s",
+      "none": "Ask a question to measure speed.",
+      "gpu": "GPU",
+      "cpu": "CPU",
+      "cpuValue": "{count} logical cores",
+      "memory": "Memory",
+      "heap": "Page JavaScript heap",
+      "pageMemory": "Page memory (measured)",
+      "deviceMemory": "Device memory (approx.)",
+      "modelFile": "Model file",
+      "unknown": "Not reported by this browser",
+      "note": "Browsers do not expose live CPU or GPU load. These values are what the model measured or the browser reports."
+    },
+    "openFullPage": "Open in full page",
+    "pageBadge": "On-device assistant",
+    "pageSubtitle": "Ask about the blog, the home page, the contact page and the resume with Gemma 4 on your device. The conversation is shared with the floating assistant.",
+    "unsupported": "The assistant needs a browser with WebGPU, such as a recent Chrome or Edge on a computer."
+  },
+  "footer": {},
+  "semantic": {
+    "badge": "On-device search",
+    "title": "Semantic search",
+    "subtitle": "Search this site by meaning, not just by words. EmbeddingGemma 2 turns every article into a vector in your browser, so a question finds the right passage even when it shares no words with it.",
+    "privacy": "The model runs on your device. Your queries and images are never uploaded.",
+    "unsupported": "Semantic search needs a browser with WebGPU and local storage, such as a recent Chrome or Edge on a computer.",
+    "chooseTitle": "Choose an EmbeddingGemma 2 model",
+    "chooseBody": "It downloads once and stays in this browser. Nothing starts until you pick one.",
+    "recommended": "Recommended",
+    "downloaded": "Downloaded",
+    "sizeMb": "{size} MB",
+    "useModel": "Use {name}",
+    "models": {
+      "text-270m": {
+        "name": "Text 270M",
+        "description": "Searches text. The smallest download.",
+        "modalities": "Text"
+      },
+      "text-vision-440m": {
+        "name": "Text + image 440M",
+        "description": "Also understands images, so you can search pictures with words.",
+        "modalities": "Text, images"
+      },
+      "full-740m": {
+        "name": "Full 740M",
+        "description": "The complete multimodal model, with the audio encoder included.",
+        "modalities": "Text, images, audio, video"
+      }
+    },
+    "downloading": "Downloading the model… {percent}%",
+    "downloadingUnknown": "Downloading the model…",
+    "loading": "Starting the model…",
+    "indexing": "Embedding the site's passages… {done} of {total}",
+    "indexingHint": "Vectors are saved in this browser, so the next visit is instant.",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "removeModel": "Delete the model and saved vectors",
+    "searchLabel": "Search the site",
+    "searchPlaceholder": "Try: how do agents call tools?",
+    "searchAction": "Search",
+    "searching": "Searching…",
+    "modeLabel": "Search mode",
+    "modes": {
+      "hybrid": "Hybrid",
+      "semantic": "Meaning",
+      "keyword": "Words"
+    },
+    "suggestionsLabel": "Try asking",
+    "suggestions": [
+      "how do AI agents use external tools",
+      "letting software buy things for me",
+      "which API style is fastest between services"
+    ],
+    "results": "Results",
+    "resultsSummary": "{count} passages in {seconds} s",
+    "noResults": "No passage matches this query. Try other words or the Meaning mode.",
+    "match": "Match {percent}%",
+    "wordMatch": "Word match",
+    "kinds": {
+      "post": "Article",
+      "home": "Home",
+      "contact": "Contact",
+      "resume": "Resume"
+    },
+    "ready": "{passages} passages indexed with {model} in {seconds} s.",
+    "imagesTitle": "Search with images",
+    "imagesBody": "Add pictures from your device. They are embedded here, never uploaded. Then a text search also ranks your pictures, and each picture can find related articles.",
+    "imagesNeedVision": "Image search needs a model with vision. Delete this model and choose Text + image 440M or Full 740M.",
+    "addImages": "Add images",
+    "imagesAdded": "{count} images embedded",
+    "clearImages": "Remove images",
+    "imageMatches": "Pictures that match",
+    "imageAlt": "Picture {name}",
+    "relatedArticles": "Find related articles",
+    "relatedTo": "Closest to {name}",
+    "howTitle": "How it works",
+    "howSteps": [
+      "Each passage of the site is turned into 256 numbers by EmbeddingGemma 2, a vector that captures what it means.",
+      "Your query is embedded the same way. The closest vectors are the passages with the nearest meaning.",
+      "Hybrid mode also checks the exact words with MiniSearch and merges both rankings."
+    ],
+    "backToTools": "All tools"
+  },
+  "tools": {
+    "badge": "Tools",
+    "title": "Tools",
+    "subtitle": "Small utilities that run in your browser. Everything stays on your device.",
+    "open": "Open {name}",
+    "more": "More tools will be added here over time.",
+    "items": {
+      "semanticSearch": {
+        "title": "Semantic search",
+        "description": "Search the blog and profile by meaning with EmbeddingGemma 2, on your device. Optional image search."
+      },
+      "medgemma": {
+        "title": "MedGemma 2",
+        "description": "Health education Q&A and medical image explanations from Google's clinical specialist model, on your device. Not medical advice."
+      },
+      "assistant": {
+        "title": "Site assistant",
+        "description": "Ask questions about the blog, projects and contact page with Gemma 4 running on your device, in a full page."
+      }
+    },
+    "countOne": "{count} tool",
+    "countMany": "{count} tools",
+    "highlights": {
+      "private": "Runs on your device",
+      "offline": "Works without a server",
+      "free": "Free to use"
+    },
+    "openLabel": "Open",
+    "moreTitle": "More on the way",
+    "tags": {
+      "ai": "AI",
+      "medical": "Medical",
+      "search": "Search"
+    },
+    "filterLabel": "Filter tools by type",
+    "allTags": "All"
+  },
+  "medgemma": {
+    "badge": "Health education",
+    "title": "MedGemma 2",
+    "subtitle": "The clinical and healthcare specialist from the Gemma family. Ask health questions or show it a medical image. It runs on your device.",
+    "privacy": "Your questions and pictures stay in this browser. Nothing is uploaded.",
+    "warningTitle": "Not medical advice",
+    "warning": "This is an educational demo. It can be wrong, it does not diagnose, and it cannot replace a doctor. In an emergency, call your local emergency number.",
+    "unsupported": "MedGemma needs a browser with WebGPU, such as a recent Chrome or Edge on a computer with enough memory.",
+    "setupTitle": "Load the model",
+    "setupBody": "MedGemma is gated on Hugging Face: you must sign in and accept its terms, so this page cannot download it for you. Do it once, then pick the file here. The file is read from your disk and never uploaded.",
+    "step1": "Open the model page, sign in and accept the terms.",
+    "step2": "Download the file {file} (a few GB).",
+    "step3": "Choose that file below.",
+    "openRepo": "Open the model page",
+    "acknowledge": "I understand this is not medical advice and I will not use it for diagnosis or treatment.",
+    "chooseFile": "Choose the model file",
+    "loading": "Starting the model… this can take a minute.",
+    "errors": {
+      "wrongFile": "That is not a .litertlm model file.",
+      "loadFailed": "The model could not be started on this device. It needs a lot of memory and WebGPU.",
+      "generateFailed": "The answer could not be generated. Try again."
+    },
+    "retry": "Try again",
+    "conversation": "Conversation",
+    "you": "You",
+    "assistantName": "MedGemma",
+    "thinking": "Thinking…",
+    "inputLabel": "Your health question",
+    "inputPlaceholder": "Ask a health question…",
+    "send": "Send",
+    "stop": "Stop",
+    "attach": "Add a medical image",
+    "attachedCount": "{count} images attached",
+    "removeImages": "Remove images",
+    "imageAlt": "Attached picture {number}",
+    "suggestionsLabel": "Try asking",
+    "suggestions": [
+      "What does a high LDL cholesterol result mean?",
+      "Explain how an ACE inhibitor lowers blood pressure.",
+      "What are common signs of dehydration?"
+    ],
+    "speed": "{speed} tok/s · {count} tokens · first token in {seconds} s",
+    "clearChat": "Clear chat",
+    "unload": "Unload the model",
+    "loaded": "Loaded: {file}",
+    "howTitle": "About this tool",
+    "how": [
+      "MedGemma 2 is a Gemma 4 model tuned by Google for health text and medical images. This page runs the E4B version with LiteRT-LM and WebGPU.",
+      "The model comes from Google's Health AI Developer Foundations. Its license terms apply to you; read them on the model page.",
+      "It was built for research and education. Answers must be checked by a qualified professional."
+    ],
+    "backToTools": "All tools"
+  },
+  "resume": {
+    "title": "Resume"
+  }
 }

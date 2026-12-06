@@ -796,6 +796,37 @@ html.js [data-prerendered] {
     font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
   }
 
+  /* Tools hub: tone-container cards whose corners and shapes morph on hover (spatial = spring, effects = no bounce) */
+  .m3-tool-card {
+    border-radius: var(--m3-shape-2xl) var(--m3-shape-xl) var(--m3-shape-2xl) var(--m3-shape-xl);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 45%, transparent);
+    transition:
+      transform var(--m3-duration-spatial-default) var(--m3-spring-spatial-default),
+      border-radius var(--m3-duration-spatial-default) var(--m3-spring-spatial-default),
+      box-shadow var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      border-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  .m3-tool-card:hover {
+    transform: translateY(-6px) rotate(-0.6deg);
+    border-radius: var(--m3-shape-xl) var(--m3-shape-2xl) var(--m3-shape-xl) var(--m3-shape-2xl);
+    box-shadow: 0 22px 40px -18px color-mix(in srgb, var(--md-sys-color-primary) 38%, transparent);
+  }
+  .m3-tool-card:active {
+    transform: translateY(-2px) scale(0.985);
+  }
+  .m3-tool-shape {
+    transition: transform var(--m3-duration-spatial-slow) var(--m3-spring-spatial-slow);
+  }
+  .group:hover .m3-tool-shape {
+    transform: scale(1.22) rotate(24deg);
+  }
+  .m3-spin-slow {
+    animation: m3-slow-spin 28s linear infinite;
+  }
+  .m3-pop-in {
+    animation: m3-reveal-in var(--m3-duration-spatial-slow) var(--m3-spring-spatial-slow) both;
+  }
+
   /* Directional Arrow Glide */
   .m3-arrow-glide {
     transition: transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast);
@@ -993,7 +1024,8 @@ html.js [data-prerendered] {
 @media (prefers-reduced-motion: reduce) {
   /* Scroll-linked and looping animations ignore duration, so switch them off */
   .m3-reveal,
-  .m3-float {
+  .m3-float,
+  .m3-spin-slow {
     animation: none !important;
   }
   *,

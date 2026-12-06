@@ -5,11 +5,16 @@ import { store } from './store/store';
 import { useAppSelector } from './store/hooks';
 import { Layout } from './components/Layout';
 import { SnackbarHost } from './components/SnackbarHost';
+import { Assistant } from './components/Assistant';
 import { WebMcpTools } from './components/WebMcpTools';
 import { HomePage } from './pages/HomePage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
 import { ContactPage } from './pages/ContactPage';
+import { ToolsPage } from './pages/ToolsPage';
+import { SemanticSearchPage } from './pages/SemanticSearchPage';
+import { MedGemmaPage } from './pages/MedGemmaPage';
+import { AssistantPage } from './pages/AssistantPage';
 
 function DocumentPreferencesSync() {
   const { themeMode, palette, language } = useAppSelector((state) => state.preferences);
@@ -40,10 +45,15 @@ export function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
+            <Route path="/tools" element={<ToolsPage />} />
+            <Route path="/tools/assistant" element={<AssistantPage />} />
+            <Route path="/tools/semantic-search" element={<SemanticSearchPage />} />
+            <Route path="/tools/medgemma" element={<MedGemmaPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </Layout>
+        <Assistant />
         <SnackbarHost />
       </BrowserRouter>
     </Provider>

@@ -11,7 +11,7 @@ interface SearchDoc {
 }
 
 /** Plain text of an article body (code blocks are skipped). */
-function blocksToText(blocks: ArticleBlock[]): string {
+export function blocksToText(blocks: ArticleBlock[]): string {
   return blocks
     .map((block) => {
       switch (block.type) {
@@ -32,7 +32,7 @@ function blocksToText(blocks: ArticleBlock[]): string {
 }
 
 /** Lower-case and strip accents so "securite" matches "sécurité". */
-const normalizeTerm = (term: string) =>
+export const normalizeTerm = (term: string) =>
   term
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')

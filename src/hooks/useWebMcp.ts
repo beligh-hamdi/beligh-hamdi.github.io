@@ -1,9 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { store } from '../store/store';
-import { setLanguage, setThemeMode, type ThemeMode } from '../store/slices/preferencesSlice';
+import { navigateToAction, setPreferencesAction } from '../agent/actions';
 import { BLOG_CATEGORIES, BLOG_POSTS, getPostBySlug, type BlogPost } from '../data/posts';
-import type { LanguageCode } from '../data/i18n';
 import { getProfile } from '../data/profile';
 import { WEBMCP_TOOLS, type WebMcpToolName } from '../data/webmcp';
 
@@ -141,34 +140,9 @@ function createHandlers(navigate: (to: string) => void): Record<WebMcpToolName, 
       };
     },
 
-    navigate_to: (input) => {
-      const slug = asString(input.slug);
-      let path: string;
-      if (slug) {
-        if (!getPostBySlug(slug)) throw new Error('No blog article matches that slug.');
-        path = `/blog/${slug}`;
-      } else {
-        const page = asString(input.page) || 'home';
-        const routes: Record<string, string> = { home: '/', blog: '/blog', contact: '/contact' };
-        if (!(page in routes)) throw new Error('page must be one of: home, blog, contact.');
-        path = routes[page];
-      }
-      navigate(path);
-      return { navigatedTo: `${siteOrigin()}${path}` };
-    },
+    navigate_to: (input) => navigateToAction(input, navigate),
 
-    set_preferences: (input) => {
-      const rawTheme = asString(input.theme);
-      const rawLang = asString(input.language);
-      if (rawTheme && rawTheme !== 'light' && rawTheme !== 'dark') throw new Error('theme must be "light" or "dark".');
-      if (rawLang && rawLang !== 'en' && rawLang !== 'fr') throw new Error('language must be "en" or "fr".');
-      const theme = rawTheme as ThemeMode | '';
-      const lang = rawLang as LanguageCode | '';
-      if (theme) store.dispatch(setThemeMode(theme));
-      if (lang) store.dispatch(setLanguage(lang));
-      const { themeMode, language: current } = store.getState().preferences;
-      return { theme: themeMode, language: current };
-    },
+    set_preferences: (input) => setPreferencesAction(input),
   };
 }
 

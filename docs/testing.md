@@ -26,3 +26,7 @@ First run on a machine: `npx playwright install chromium`.
 - Import `describe`, `it` and `expect` from `vitest` (no globals).
 - Prefer role-based locators (`getByRole`) in e2e, the same way assistive tech finds elements.
 - Tests that depend on post data pick slugs or titles that already exist. If you rename an article, update the tests that mention it.
+
+## On-device models
+
+The assistant (`__ASSISTANT_ENGINE__`) and semantic search (`__EMBEDDING_ENGINE__`) both expose a `window` test seam. Tests inject a scripted or bag-of-words fake, so no model is downloaded in unit or e2e runs. See [assistant](assistant.md) and [semantic search](semantic-search.md).

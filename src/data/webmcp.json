@@ -88,7 +88,7 @@
     {
       "name": "navigate_to",
       "title": "Navigate",
-      "description": "Navigates the visitor to a page of the site: home, blog, contact, or a specific blog article when a slug is given.",
+      "description": "Navigates the visitor to a page of the site: home, blog, tools, assistant (the full-page site assistant), semantic-search (the on-device semantic search tool), medgemma (the on-device health-education model), contact, or a specific blog article when a slug is given.",
       "inputSchema": {
         "type": "object",
         "properties": {
@@ -97,6 +97,10 @@
             "enum": [
               "home",
               "blog",
+              "tools",
+              "assistant",
+              "semantic-search",
+              "medgemma",
               "contact"
             ]
           },

@@ -14,6 +14,7 @@
     "test:all": "npm run test && npm run test:e2e"
   },
   "dependencies": {
+    "@litert-lm/core": "^0.20.1",
     "@reduxjs/toolkit": "^2.16.0",
     "minisearch": "^7.2.0",
     "react": "^19.1.0",

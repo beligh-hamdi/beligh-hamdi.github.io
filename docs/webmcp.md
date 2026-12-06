@@ -24,6 +24,8 @@ WebMCP is an evolving W3C Community Group draft, so registration is feature-dete
 
 Adding a tool: add its entry to `webmcp.json`, extend `WebMcpToolName` in `webmcp.ts`, and add the handler in `useWebMcp.ts`.
 
+`navigate_to` and `set_preferences` share their handlers (`src/agent/actions.ts`) with the on-device assistant ([docs/assistant.md](assistant.md)).
+
 ## Testing
 
 Chrome ships WebMCP behind its early-access flags; check the current Chrome docs for how to enable it. Without a browser, stub `document.modelContext` before the app loads and call each registered `execute`.

@@ -52,9 +52,11 @@ export function Layout({ children }: { children: ReactNode }) {
       ? t.nav.home
       : location.pathname.startsWith('/blog')
         ? t.nav.blog
-        : location.pathname.startsWith('/contact')
-          ? t.nav.contact
-          : t.nav.profile;
+        : location.pathname.startsWith('/tools')
+          ? t.nav.tools
+          : location.pathname.startsWith('/contact')
+            ? t.nav.contact
+            : t.nav.profile;
 
   return (
     <div className="min-h-screen flex bg-[var(--md-sys-color-surface)] text-[var(--md-sys-color-on-surface)]">
@@ -187,19 +189,6 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
 
-        <div className={`flex flex-col gap-3 ${railExpanded ? 'w-full' : 'items-center'}`}>
-          <Link
-            to="/contact"
-            className={`m3-btn-filled ${
-              railExpanded ? 'w-full justify-center' : '!w-14 !h-14 !px-0 !rounded-[20px]'
-            }`}
-            title={railExpanded ? undefined : t.nav.sayHello}
-            aria-label={railExpanded ? undefined : t.nav.sayHello}
-          >
-            <MaterialSymbol name="chat_bubble" filled size={20} />
-            {railExpanded && <span>{t.nav.sayHello}</span>}
-          </Link>
-        </div>
       </aside>
 
       {/* Main Content Shell */}
@@ -334,7 +323,9 @@ export function Layout({ children }: { children: ReactNode }) {
               end={item.end}
               onClick={(e) => handleNavClick(e, item.to)}
               className={({ isActive }) =>
-                `flex items-center gap-2 min-h-[48px] px-5 rounded-full transition-all duration-300 ${
+                `flex items-center justify-center gap-2 min-h-[48px] min-w-[48px] rounded-full transition-all duration-300 ${
+                  isActive ? 'px-5' : 'px-3.5 sm:px-5'
+                } ${
                   isActive
                     ? 'is-active bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] font-bold'
                     : 'text-[var(--md-sys-color-on-surface-variant)] hover:text-[var(--md-sys-color-on-surface)] font-medium'
@@ -349,7 +340,8 @@ export function Layout({ children }: { children: ReactNode }) {
                     size={21}
                     className={bouncingPath === item.to ? 'm3-icon-bounce' : ''}
                   />
-                  <span className="m3-label-large">{t.nav[item.id]}</span>
+                  {/* Small screens: only the current page shows its label; the others keep it for screen readers. */}
+                  <span className={`m3-label-large ${isActive ? '' : 'sr-only sm:not-sr-only'}`}>{t.nav[item.id]}</span>
                 </>
               )}
             </NavLink>

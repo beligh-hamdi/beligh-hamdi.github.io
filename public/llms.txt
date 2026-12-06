@@ -8,7 +8,16 @@ This site is a bilingual (English / French) Progressive Web App built with React
 
 - [Home](https://beligh-hamdi.github.io/): Overview, core focus pillars, technical toolkit, featured GitHub projects, and latest blog articles.
 - [Blog](https://beligh-hamdi.github.io/blog/): Technical news and engineering notes (January to December 2026) covering AI, MCP, RAG, Java (JDK 25, 27, 28, Leyden, Valhalla), Spring Boot and Spring AI, Angular, React, Material 3, AWS, Terraform, GitHub Actions, Claude Code and Ollama.
+- [Tools](https://beligh-hamdi.github.io/tools/): Small browser tools that run on your device.
+- [Site assistant](https://beligh-hamdi.github.io/tools/assistant/): The on-device Gemma 4 assistant (LiteRT-LM, WebGPU) on a full page. It answers from the blog, home and contact content; nothing leaves the device.
+- [Semantic search](https://beligh-hamdi.github.io/tools/semantic-search/): On-device search over the blog and profile by meaning. EmbeddingGemma 2 (LiteRT-LM, WebGPU) embeds every passage in the browser; hybrid ranking with MiniSearch; optional image search. Nothing is uploaded.
+- [MedGemma 2](https://beligh-hamdi.github.io/tools/medgemma/): Health-education Q&A and medical image explanations with Google's MedGemma 2 on the visitor's device (LiteRT-LM, WebGPU). The model file is loaded from disk because the repository is gated. Educational only, not medical advice.
 - [Contact](https://beligh-hamdi.github.io/contact/): Direct email (`beligh.hamdi@gmail.com`), LinkedIn, GitHub, Medium, and X/Twitter.
+
+## Resume
+
+- [Resume (Markdown, plain text)](https://beligh-hamdi.github.io/data/Beligh-HAMDI-Senior-Java-Spring-Back-End-Engineer-Resume.md): Senior Java / Spring Back-End Engineer resume: skills, experience at Intact, TEKsystems, Alithya, ITIZEN and Influans, education and languages.
+- [Resume (PDF)](https://beligh-hamdi.github.io/data/Beligh-HAMDI-Senior-Java-Spring-Back-End-Engineer-Resume.pdf): The same resume as a PDF.
 
 ## Published Articles
 

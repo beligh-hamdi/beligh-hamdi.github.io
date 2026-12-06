@@ -1,7 +1,7 @@
 import navigationData from './navigation.json';
 import type { LanguageCode } from './i18n';
 
-export type NavItemId = 'home' | 'blog' | 'contact';
+export type NavItemId = 'home' | 'blog' | 'tools' | 'contact';
 
 export interface NavItem {
   id: NavItemId;

@@ -17,3 +17,7 @@ Global client state is managed with **Redux Toolkit** (`@reduxjs/toolkit` + `rea
 3. **Write-on-Change Persistence**: User preferences (`beligh-theme`, `beligh-palette`, `beligh-lang`, `beligh-rail-expanded`, `beligh-blog-bookmarks`, `beligh-blog-read`) are only written to `localStorage` when an action updates them—defaults (`light`, `indigo`, `en`) never pollute storage on first visit.
 4. **Minimal Global State**: Transient UI inputs stay local in React component state rather than bloating Redux.
 5. **Action `prepare` Callbacks**: `showSnackbar` uses a `prepare` callback to generate unique timestamps cleanly outside reducers.
+
+## agent and embedding slices
+
+`agent` (assistant chat, model status) and `embedding` (model status, download and index progress) are plain UI state. Module state that must not be serialized (engines, vectors) lives in `src/agent/controller.ts` and `src/embedding/controller.ts`.

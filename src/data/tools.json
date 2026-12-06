@@ -1,0 +1,68 @@
+{
+  "highlights": [
+    {
+      "id": "private",
+      "icon": "lock"
+    },
+    {
+      "id": "offline",
+      "icon": "memory"
+    },
+    {
+      "id": "free",
+      "icon": "bolt"
+    }
+  ],
+  "tags": [
+    {
+      "id": "ai",
+      "icon": "auto_awesome"
+    },
+    {
+      "id": "medical",
+      "icon": "health_and_safety"
+    },
+    {
+      "id": "search",
+      "icon": "search"
+    }
+  ],
+  "tools": [
+    {
+      "id": "assistant",
+      "to": "/tools/assistant",
+      "icon": "smart_toy",
+      "tone": "secondary",
+      "shape": "burst",
+      "medallionShape": "squircle",
+      "tags": [
+        "ai",
+        "search"
+      ]
+    },
+    {
+      "id": "semanticSearch",
+      "to": "/tools/semantic-search",
+      "icon": "travel_explore",
+      "tone": "primary",
+      "shape": "cookie",
+      "medallionShape": "clover",
+      "tags": [
+        "ai",
+        "search"
+      ]
+    },
+    {
+      "id": "medgemma",
+      "to": "/tools/medgemma",
+      "icon": "medical_services",
+      "tone": "tertiary",
+      "shape": "clover",
+      "medallionShape": "arch",
+      "tags": [
+        "ai",
+        "medical"
+      ]
+    }
+  ]
+}
