@@ -1,0 +1,69 @@
+{
+  "slug": "rest-soap-graphql-grpc-choosing-an-api-style",
+  "title": "REST, SOAP, GraphQL and gRPC: choosing an API style",
+  "excerpt": "Each API style solves a different problem. A short guide to what SOAP, REST, GraphQL and gRPC are good at and how to pick one.",
+  "category": "Engineering",
+  "date": "Oct 30, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "api",
+    "rest",
+    "soap",
+    "graphql",
+    "grpc",
+    "architecture"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "api",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "There is no best API style, only a best fit for a given client, team and network. These are the four that come up most, with the trade-offs that usually decide the choice."
+    },
+    {
+      "type": "heading",
+      "text": "The four styles"
+    },
+    {
+      "type": "list",
+      "items": [
+        "SOAP: a W3C standard from 1999. Messages are XML envelopes with an optional header, a required body and an optional fault, described by WSDL. It can run over HTTP, FTP or SMTP. It remains common in banking, insurance and other enterprise systems.",
+        "REST: an architectural style from Roy Fielding’s 2000 thesis. Resources have URIs, standard HTTP methods act on them, and the server is stateless. JSON is the usual format, and OpenAPI is the usual description.",
+        "GraphQL: a specification that began at Facebook. The client sends a query, normally an HTTP POST, and selects exactly the fields it wants. Subscriptions add push updates.",
+        "gRPC: developed at Google. It uses Protocol Buffers, a binary format defined in .proto files, over HTTP/2, with generated clients and bidirectional streaming."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "How to choose"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Public or partner API: REST with an OpenAPI description. It works with every client and benefits from HTTP and CDN caching.",
+        "Many different clients with different data needs, such as web and mobile: GraphQL. Note that POST requests defeat URL-based caching unless you use persisted queries.",
+        "Internal service-to-service calls with strict contracts, streaming or tight latency budgets: gRPC.",
+        "Existing enterprise integrations that already speak WSDL: keep SOAP rather than rewrite them without a reason."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Mix styles",
+      "text": "Many systems use REST at the edge and gRPC between services. Measure with your own payloads before you decide, because published benchmark tables depend heavily on the test setup."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "An architect’s guide to APIs: SOAP, REST, GraphQL, and gRPC (Red Hat)",
+          "url": "https://www.redhat.com/en/blog/apis-soap-rest-graphql-grpc"
+        },
+        {
+          "label": "REST vs GraphQL vs tRPC vs gRPC in 2026 (DEV Community)",
+          "url": "https://dev.to/pockit_tools/rest-vs-graphql-vs-trpc-vs-grpc-in-2026-the-definitive-guide-to-choosing-your-api-layer-1j8m"
+        }
+      ]
+    }
+  ]
+}

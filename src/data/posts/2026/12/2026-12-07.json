@@ -1,0 +1,60 @@
+{
+  "slug": "amazon-bedrock-late-2026-safety-retention-open-models",
+  "title": "Amazon Bedrock late 2026: safety processing, retention controls and new models",
+  "excerpt": "Bedrock added watermarking for OpenAI models, EFS and EDC for Anthropic models, a preview of Private Safety Processing, and an open-weight model called Amazon Ergo-1.0.",
+  "category": "AI",
+  "date": "Dec 7, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "aws",
+    "bedrock",
+    "llm",
+    "data retention",
+    "watermarking",
+    "open weights"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "burst",
+  "icon": "auto_awesome",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The Amazon Bedrock User Guide history shows a run of changes in late November and early December 2026. Most of them are about how model output and retained data are handled, not about raw model features."
+    },
+    {
+      "type": "heading",
+      "text": "Changes that touch data handling"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Enterprise Frontier Safeguards and Enterprise Data Controls (EFS and EDC) for Anthropic models, in public preview from November 23, 2026. Retained content can go to your own S3 bucket or to Amazon-managed storage.",
+        "Private Safety Processing (PSP) for OpenAI models, in public preview from December 1, 2026. Retained inputs and outputs stay in your own S3 bucket, encrypted with your own AWS KMS key.",
+        "Zero data retention (ZDR) and a default mode are documented in the data retention section. Per the docs, when store is set to true, APIs such as the Responses API keep requests and responses.",
+        "Text watermarking: OpenAI GPT models add a watermark when a Responses API request sets the x-openai-watermark header to true (November 29, 2026). Claude models on Bedrock were added to watermarking on November 25, 2026."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "New model"
+    },
+    {
+      "type": "paragraph",
+      "text": "Amazon Ergo-1.0 is an open-weight reasoning model for software engineering and agentic workflows, added on December 1, 2026."
+    },
+    {
+      "type": "callout",
+      "title": "Check your retention settings",
+      "text": "If your workload stores prompts or responses, review the retention and PSP options before you enable preview programs. Access to some OpenAI models is limited to eligible customers."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Amazon Bedrock User Guide: Document history",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/doc-history.html"
+        }
+      ]
+    }
+  ]
+}

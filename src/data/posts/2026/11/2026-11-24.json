@@ -1,0 +1,60 @@
+{
+  "slug": "spring-ai-2-1-session-memory-tool-confirmation",
+  "title": "Spring AI 2.1: session memory, tool confirmation and native message parts",
+  "excerpt": "Spring AI 2.1.0-RC1 adds JDBC-backed session memory, a confirmation step for tool calls, and vector search by query vector. It also deprecates ChatMemory for 3.0.",
+  "category": "AI",
+  "date": "Nov 24, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "spring ai",
+    "java",
+    "llm",
+    "tool calling",
+    "rag",
+    "pgvector"
+  ],
+  "coverTone": "tertiary",
+  "coverShape": "cookie",
+  "icon": "smart_toy",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Spring AI 2.1.0-RC1 shipped alongside Spring AI 2.0.2 on October 23, 2026. It builds on the 2.1.0-M1 milestone. Like Spring Boot 4.2, this is a release candidate."
+    },
+    {
+      "type": "heading",
+      "text": "What is new"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Session memory, ported from the community Spring AI Session project. It uses SessionService, SessionAdvisors, TurnCountTrigger, WindowCompactionStrategy and JdbcSessionRepository. The JDBC repository supports PostgreSQL, MySQL, MariaDB and H2, and the starter is spring-ai-starter-model-session-jdbc.",
+        "Tool call confirmation: @Tool(requiresConfirmation = true) pauses the tool loop until a ToolCallDecision is made. The policy is configured under spring.ai.tools.confirmation.*.",
+        "Native message parts for OpenAI Chat Completions, Anthropic, Google GenAI, Bedrock Converse, Ollama, Mistral and DeepSeek, plus the property spring.ai.openai.chat.replay-reasoning-content.",
+        "VectorStoreRetriever gains similaritySearch(float[], SearchRequest), implemented by pgvector, Qdrant, Redis, Elasticsearch and OpenSearch."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Deprecations"
+    },
+    {
+      "type": "paragraph",
+      "text": "ChatMemory, MessageWindowChatMemory, ChatMemoryRepository and MessageChatMemoryAdvisor are deprecated and scheduled for removal in 3.0.0. New code should use the session API."
+    },
+    {
+      "type": "callout",
+      "title": "Dependency bumps",
+      "text": "The RC moves to MCP Java SDK 2.1.0, OpenAI Java SDK 4.80.0, Anthropic Java SDK 2.72.0, Tika 4.0.0 and Kotlin 2.4.21."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Spring AI 2.1.0-RC1 and 2.0.2 available now (spring.io)",
+          "url": "https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/"
+        }
+      ]
+    }
+  ]
+}

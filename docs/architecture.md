@@ -24,7 +24,7 @@
     ├── data/                      # All website data in JSON + thin typed loaders
     │   ├── i18n/en.json           # English UI strings
     │   ├── i18n/fr.json           # French UI strings
-    │   ├── navigation.json        # Routes, contact topic IDs, supported languages
+    │   ├── navigation.json        # Routes, supported languages
     │   ├── palettes.json          # Dynamic M3 color palettes
     │   ├── posts/                 # index.json (categories, language, page size) + YYYY/MM/YYYY-MM-DD.json per article
     │   └── profile.json           # Profile bio, skills, pillars, projects, socials (EN/FR)

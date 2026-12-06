@@ -1,0 +1,54 @@
+{
+  "slug": "amazon-ec2-2026-changes-to-plan-for",
+  "title": "Amazon EC2 in 2026: the changes to plan for",
+  "excerpt": "S3-backed AMI creation is sunsetting, IMDSv1 usage now has its own CloudWatch metric, and Capacity Blocks can be extended. Here is what to check.",
+  "category": "Engineering",
+  "date": "Nov 26, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "aws",
+    "ec2",
+    "imds",
+    "ami",
+    "graviton",
+    "cloudwatch"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "dns",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The EC2 User Guide document history lists several changes from mid-2026 that affect existing fleets. These are the ones most likely to need action."
+    },
+    {
+      "type": "heading",
+      "text": "Changes to check"
+    },
+    {
+      "type": "list",
+      "items": [
+        "S3-backed AMIs (November 2, 2026): an account that does not already own an S3-backed AMI in a Region can no longer create one there. Move to EBS-backed images.",
+        "ImdsV1Enabled metric (October 22, 2026): a CloudWatch metric that shows whether an instance still allows IMDSv1. Use it to track the IMDSv2 migration.",
+        "Application status checks (August 5, 2026): monitor HTTP and HTTPS responses, integrate with EC2 Auto Scaling, and drive a CloudWatch alarm on quota usage.",
+        "Capacity Blocks (June 2, 2026): can be extended up to a maximum of 57 days before expiry.",
+        "T9g burstable instances (November 20, 2026): Graviton5-based, with unlimited mode documented.",
+        "AWS Nitro Sandboxes (November 9, 2026): lightweight VMs that isolate workloads on one instance, exposing block devices as virtio-blk."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Start with IMDS",
+      "text": "If ImdsV1Enabled still reports instances, enforce IMDSv2 with a launch template or a per-instance setting after you confirm your SDKs and agents support it."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Amazon EC2 User Guide: Document history",
+          "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/DocumentHistory.html"
+        }
+      ]
+    }
+  ]
+}

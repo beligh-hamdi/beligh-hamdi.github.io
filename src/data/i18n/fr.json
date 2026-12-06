@@ -120,49 +120,14 @@
   "contact": {
     "badge": "Contacter {firstName}",
     "title": "Construisons quelque chose de remarquable ensemble.",
-    "subtitle": "Collaboration produit, revue d'architecture ou simple échange autour de Java, Angular, React ou de l'IA — écrivez-moi ci-dessous.",
+    "subtitle": "Collaboration produit, revue d'architecture ou simple échange autour de Java, Angular, React ou de l'IA — écrivez-moi directement par e-mail ou sur les plateformes ci-dessous.",
     "directEmail": "Courriel direct",
     "copyEmail": "Copier le courriel",
-    "emailApp": "Ouvrir l'app mail",
+    "emailApp": "App mail par défaut",
+    "gmail": "Gmail",
     "emailCopied": "{email} copié dans le presse-papiers",
     "remoteAvailability": "Disponible pour équipes à distance et hybrides",
-    "elsewhere": "Ailleurs sur le web",
-    "formTitle": "Envoyer un message",
-    "formSubtitle": "Choisissez un sujet et parlez-moi de votre projet.",
-    "requiredHint": "Les champs marqués d'un * sont obligatoires.",
-    "required": "obligatoire",
-    "errorSummaryOne": "Veuillez corriger le champ signalé ci-dessous.",
-    "errorSummaryMany": "Veuillez corriger les {count} champs signalés ci-dessous.",
-    "topicLabel": "Sujet",
-    "topicAriaLabel": "Sujet du message",
-    "topics": {
-      "project": "Projet / Mission",
-      "engineering": "Échange technique",
-      "speaking": "Écriture / Conférence",
-      "hello": "Dire bonjour"
-    },
-    "nameLabel": "Votre nom",
-    "namePlaceholder": "Alex Rivera",
-    "nameError": "Veuillez saisir votre nom.",
-    "emailLabel": "Adresse courriel",
-    "emailPlaceholder": "alex@entreprise.com",
-    "emailError": "Veuillez saisir une adresse courriel valide.",
-    "subjectLabel": "Objet",
-    "optional": "(optionnel)",
-    "subjectPlaceholder": "Collaboration architecture ou question technique",
-    "messageLabel": "Message",
-    "messagePlaceholder": "Parlez-moi de votre projet, de vos délais ou de votre question...",
-    "messageError": "Veuillez ajouter un peu plus de détails (au moins 10 caractères).",
-    "noSpam": "Aucun spam. Uniquement une réponse humaine directe.",
-    "sendMessage": "Envoyer le message",
-    "preparing": "Préparation...",
-    "preparedSnackbar": "Message prêt pour {firstName} !",
-    "thanksTitle": "Merci, {name} !",
-    "thanksBody": "Votre message ({topic}) est prêt. Comme ce site est statique sur GitHub Pages, vous pouvez ouvrir votre client mail pré-rempli ou rédiger un autre message.",
-    "openMailClient": "Ouvrir dans le client mail",
-    "writeAnother": "Écrire un autre message"
+    "elsewhere": "Ailleurs sur le web"
   },
-  "footer": {
-    "crafted": "{location} · Conçu avec React, Redux Toolkit & M3 Expressive."
-  }
+  "footer": {}
 }

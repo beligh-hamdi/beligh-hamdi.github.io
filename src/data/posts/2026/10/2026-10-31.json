@@ -1,0 +1,72 @@
+{
+  "slug": "rag-in-production-hybrid-search-reranking",
+  "title": "RAG explained: indexing, retrieval and generation, done right",
+  "excerpt": "How RAG works end to end, and the production details that separate a demo from a system: hybrid search, reranking and measuring recall.",
+  "category": "AI",
+  "date": "Oct 31, 2026",
+  "readTime": "6 min read",
+  "tags": [
+    "rag",
+    "hybrid search",
+    "reranking",
+    "embeddings",
+    "evaluation",
+    "pgvector"
+  ],
+  "coverTone": "secondary",
+  "coverShape": "burst",
+  "icon": "manage_search",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "Retrieval-augmented generation (RAG) gives an LLM relevant passages from your own data at question time. It has three stages: indexing (split documents into chunks and embed them), retrieval (find the chunks closest to the question) and generation (answer from those chunks, with citations). The first version most teams build takes the top few vector matches. Practitioners describe four common failures of that setup: chunks that split tables or code, embeddings that drift when the model changes, keyword blindness for identifiers such as error codes or invoice numbers, and a small top_k that cuts the best passage."
+    },
+    {
+      "type": "heading",
+      "text": "A pipeline that holds up"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Rewrite the query, then run dense vector search and BM25 keyword search in parallel.",
+        "Merge the two lists with reciprocal rank fusion (RRF). Each document scores 1 / (k + rank), usually with k = 60, and no score normalization is needed. Relative score fusion, which normalizes scores to 0 to 1 and weights them, is the alternative.",
+        "Rerank the top 50 to 100 candidates with a cross-encoder, which scores the query and each chunk together, then pass the best 5 to 10 chunks to the model.",
+        "Ask the model for cited answers, and optionally put a semantic cache in front of generation."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Details that matter"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Use the same embedding model for the index and for queries. Mixing models causes no error but returns irrelevant results.",
+        "Apply metadata filters before hybrid search, so both paths respect them.",
+        "Do not split tables, code or JSON mid-structure. One article suggests 800-character chunks with 120 characters of overlap as a starting point.",
+        "Keep GPU-heavy embedding and reranking models in application middleware or an inference endpoint, not inside the database. Fusion itself can live in a database query, for example PostgreSQL with pgvector and full-text search."
+      ]
+    },
+    {
+      "type": "heading",
+      "text": "Measure retrieval"
+    },
+    {
+      "type": "paragraph",
+      "text": "Build a golden set of real queries and track Recall@k, MRR and nDCG@k. One practitioner guide suggests a target of Recall@5 of at least 0.85. Treat that as a starting point and tune it to your data, because the guides cited here are practitioner posts, not benchmarks."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Hybrid search and reranking: a deeper look at RAG (Canonical)",
+          "url": "https://canonical.com/blog/hybrid-search-and-reranking-a-deeper-look-at-rag"
+        },
+        {
+          "label": "RAG in Production in 2026: Beyond Naive Chunk-and-Embed (DEV Community)",
+          "url": "https://dev.to/nexmind_ai/rag-in-production-in-2026-beyond-naive-chunk-and-embed-3803"
+        }
+      ]
+    }
+  ]
+}

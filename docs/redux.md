@@ -15,5 +15,5 @@ Global client state is managed with **Redux Toolkit** (`@reduxjs/toolkit` + `rea
 1. **Typed Hooks Only**: Always import `useAppDispatch` and `useAppSelector` from `src/store/hooks.ts` (built with `.withTypes<AppDispatch>()` and `.withTypes<RootState>()`).
 2. **Pure Reducers + Listener Middleware**: Reducers never write to `localStorage` or mutate the DOM. Side effects live in `src/store/middleware/persistenceMiddleware.ts` via `createListenerMiddleware()`.
 3. **Write-on-Change Persistence**: User preferences (`beligh-theme`, `beligh-palette`, `beligh-lang`, `beligh-rail-expanded`, `beligh-blog-bookmarks`, `beligh-blog-read`) are only written to `localStorage` when an action updates them—defaults (`light`, `indigo`, `en`) never pollute storage on first visit.
-4. **Minimal Global State**: Transient form inputs (e.g., Contact form fields) stay local in React component state rather than bloating Redux.
+4. **Minimal Global State**: Transient UI inputs stay local in React component state rather than bloating Redux.
 5. **Action `prepare` Callbacks**: `showSnackbar` uses a `prepare` callback to generate unique timestamps cleanly outside reducers.

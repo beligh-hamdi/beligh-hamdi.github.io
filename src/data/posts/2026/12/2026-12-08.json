@@ -1,0 +1,54 @@
+{
+  "slug": "amazon-s3-default-intelligent-tiering-tables-50-tb-objects",
+  "title": "Amazon S3 in 2026: default Intelligent-Tiering, Iceberg migration and 50 TB objects",
+  "excerpt": "S3 can now default new objects to Intelligent-Tiering, migrate Glue Hive tables to S3 Tables without compute, filter replication by prefix or tag, and store objects up to 50 TB.",
+  "category": "Engineering",
+  "date": "Dec 8, 2026",
+  "readTime": "5 min read",
+  "tags": [
+    "aws",
+    "s3",
+    "storage",
+    "iceberg",
+    "replication",
+    "intelligent-tiering"
+  ],
+  "coverTone": "primary",
+  "coverShape": "arch",
+  "icon": "database",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "The S3 User Guide document history lists several changes that matter for cost and data layout. These are the ones to review before your next storage audit."
+    },
+    {
+      "type": "heading",
+      "text": "What changed"
+    },
+    {
+      "type": "list",
+      "items": [
+        "Default storage class (November 29, 2026): S3 Intelligent-Tiering can be the default storage class for a general purpose bucket. It applies when the x-amz-storage-class header is absent.",
+        "S3 Tables migration (November 4, 2026): existing Glue Data Catalog Hive Parquet tables can be migrated to Apache Iceberg tables in S3 Tables without provisioning compute.",
+        "S3 Tables quota (September 30, 2026): the default table bucket quota per Region per account rose from 10 to 100.",
+        "S3 Replication (November 18, 2026): objects can be excluded by prefix or object tag, and objects encrypted with multi-Region KMS keys can be replicated with the destination Region key.",
+        "Large objects (December 2, 2025): the maximum object size went from 5 TB to 50 TB. Upload with Multipart Upload and download with concurrent GetObject requests.",
+        "SOAP API (November 12, 2026): support is discontinued. Use the REST API or the SDKs."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Check your bucket defaults",
+      "text": "If new buckets rely on the Standard class, decide whether Intelligent-Tiering as the default fits your access pattern before you enable it."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "Amazon S3 User Guide: Document history",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/WhatsNew.html"
+        }
+      ]
+    }
+  ]
+}

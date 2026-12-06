@@ -1,0 +1,50 @@
+{
+  "slug": "aws-codebuild-amazon-linux-2023-build-hosts",
+  "title": "AWS CodeBuild adds Amazon Linux 2023 build hosts",
+  "excerpt": "On-demand CodeBuild build hosts can now run Amazon Linux 2023 with a newer kernel and glibc. Set the host kernel per project and test it before you switch production.",
+  "category": "Engineering",
+  "date": "Nov 25, 2026",
+  "readTime": "3 min read",
+  "tags": [
+    "aws",
+    "codebuild",
+    "ci",
+    "amazon linux",
+    "cicd"
+  ],
+  "coverTone": "primary",
+  "coverShape": "cookie",
+  "icon": "build",
+  "blocks": [
+    {
+      "type": "paragraph",
+      "text": "AWS announced on July 3, 2026 that CodeBuild on-demand build hosts can run Amazon Linux 2023. A new host kernel setting lets you choose between Amazon Linux 2 (Linux kernel 4) and Amazon Linux 2023 (Linux kernel 6)."
+    },
+    {
+      "type": "heading",
+      "text": "Migrating safely"
+    },
+    {
+      "type": "list",
+      "items": [
+        "AL2023 brings an updated kernel and glibc, along with package additions, upgrades and removals.",
+        "Test on a new or non-production project first. Production projects keep their current kernel until you change them.",
+        "The setting is available in every CodeBuild Region except GovCloud (US) and China, where AL2023 is the only option."
+      ]
+    },
+    {
+      "type": "callout",
+      "title": "Check your builds",
+      "text": "Native dependencies built against glibc or system packages are the usual source of breakage after a kernel or package change. Run the full build and test suite on AL2023 before the switch."
+    },
+    {
+      "type": "sources",
+      "items": [
+        {
+          "label": "AWS CodeBuild now supports Amazon Linux 2023 for on-demand build hosts",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/07/aws-codebuild-amazon-linux-2023/"
+        }
+      ]
+    }
+  ]
+}

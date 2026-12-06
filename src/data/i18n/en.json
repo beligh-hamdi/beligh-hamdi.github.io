@@ -120,49 +120,14 @@
   "contact": {
     "badge": "Contact {firstName}",
     "title": "Let's build something thoughtful together.",
-    "subtitle": "Whether you're exploring a product collaboration, architecture review, or just want to connect about Java, Angular, React, or AI tooling—drop a note below.",
+    "subtitle": "Whether you're exploring a product collaboration, architecture review, or just want to connect about Java, Angular, React, or AI tooling—reach out directly by email or on the platforms below.",
     "directEmail": "Direct Email",
     "copyEmail": "Copy Email",
-    "emailApp": "Email App",
+    "emailApp": "Default Mail App",
+    "gmail": "Gmail",
     "emailCopied": "Copied {email} to clipboard",
     "remoteAvailability": "Available for remote & hybrid teams",
-    "elsewhere": "Elsewhere on the web",
-    "formTitle": "Send a message",
-    "formSubtitle": "Pick a topic and tell me what you're working on.",
-    "requiredHint": "Fields marked with * are required.",
-    "required": "required",
-    "errorSummaryOne": "Please fix the highlighted field below.",
-    "errorSummaryMany": "Please fix the {count} highlighted fields below.",
-    "topicLabel": "Topic",
-    "topicAriaLabel": "Message topic",
-    "topics": {
-      "project": "Project Inquiry",
-      "engineering": "Engineering Chat",
-      "speaking": "Writing / Speaking",
-      "hello": "Say Hello"
-    },
-    "nameLabel": "Your Name",
-    "namePlaceholder": "Alex Rivera",
-    "nameError": "Please enter your name.",
-    "emailLabel": "Email Address",
-    "emailPlaceholder": "alex@company.com",
-    "emailError": "Please enter a valid email address.",
-    "subjectLabel": "Subject",
-    "optional": "(optional)",
-    "subjectPlaceholder": "Architecture collaboration or engineering question",
-    "messageLabel": "Message",
-    "messagePlaceholder": "Tell me a little about your project, timeline, or question...",
-    "messageError": "Please share a bit more detail (at least 10 characters).",
-    "noSpam": "No spam, ever. Just a direct human reply.",
-    "sendMessage": "Send Message",
-    "preparing": "Preparing...",
-    "preparedSnackbar": "Message prepared for {firstName}!",
-    "thanksTitle": "Thanks, {name}!",
-    "thanksBody": "Your {topic} note is ready. Since this is a static GitHub Pages site, you can launch your mail client with your message pre-filled, or send another note anytime.",
-    "openMailClient": "Open in Mail Client",
-    "writeAnother": "Write Another Message"
+    "elsewhere": "Elsewhere on the web"
   },
-  "footer": {
-    "crafted": "{location} · Crafted with React, Redux Toolkit & M3 Expressive."
-  }
+  "footer": {}
 }
