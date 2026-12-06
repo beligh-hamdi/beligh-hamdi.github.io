@@ -1,11 +1,11 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAppSelector } from '../store/hooks';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { MaterialSymbol } from '../components/MaterialSymbol';
-import { AssistantChat, isChatVisible } from '../components/AssistantChat';
-import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../components/ExpressiveShapes';
+import { useAppSelector } from '../core/store/hooks';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { AssistantChat, isChatVisible } from '../features/agent/AssistantChat';
+import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 
 /** The site assistant on its own page. It shares its model and conversation with the floating drawer. */
 export function AssistantPage() {
@@ -36,7 +36,10 @@ export function AssistantPage() {
             <MaterialSymbol name="smart_toy" filled size={16} className="m3-icon-bounce" />
             <span>{a.pageBadge}</span>
           </span>
-          <h1 className="m3-display-large text-[var(--md-sys-color-on-surface)]">{a.title}</h1>
+          <h1 className="m3-display-large flex items-center gap-3 text-[var(--md-sys-color-on-surface)]">
+            <MaterialSymbol name="forum" filled size={44} className="shrink-0 text-[var(--md-sys-color-primary)]" />
+            <span>{a.title}</span>
+          </h1>
           <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)]">{a.pageSubtitle}</p>
         </div>
       </section>

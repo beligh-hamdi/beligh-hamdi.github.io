@@ -6,10 +6,10 @@ WebMCP is an evolving W3C Community Group draft, so registration is feature-dete
 
 ## Files
 
-- `src/data/webmcp.json` — tool names, descriptions, JSON Schemas and annotations (data lives in JSON per AGENTS.md).
-- `src/data/webmcp.ts` — typed loader.
-- `src/hooks/useWebMcp.ts` — feature detection (`document.modelContext`, falling back to `navigator.modelContext`), handlers, registration with an `AbortController` signal (unregisters on unmount).
-- `src/components/WebMcpTools.tsx` — renders nothing; mounted in `App.tsx` inside the router so `navigate_to` works.
+- `src/data/core/webmcp.json` — tool names, descriptions, JSON Schemas and annotations (data lives in JSON per AGENTS.md).
+- `src/data/core/webmcp.ts` — typed loader.
+- `src/shared/hooks/useWebMcp.ts` — feature detection (`document.modelContext`, falling back to `navigator.modelContext`), handlers, registration with an `AbortController` signal (unregisters on unmount).
+- `src/core/shell/WebMcpTools.tsx` — renders nothing; mounted in `App.tsx` inside the router so `navigate_to` works.
 
 ## Tools
 
@@ -24,7 +24,7 @@ WebMCP is an evolving W3C Community Group draft, so registration is feature-dete
 
 Adding a tool: add its entry to `webmcp.json`, extend `WebMcpToolName` in `webmcp.ts`, and add the handler in `useWebMcp.ts`.
 
-`navigate_to` and `set_preferences` share their handlers (`src/agent/actions.ts`) with the on-device assistant ([docs/assistant.md](assistant.md)).
+`navigate_to` and `set_preferences` share their handlers (`src/features/agent/actions.ts`) with the on-device assistant ([docs/assistant.md](assistant.md)).
 
 ## Testing
 

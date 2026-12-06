@@ -1,0 +1,883 @@
+{
+  "repoUrl": "https://huggingface.co/convaiinnovations/laya",
+  "portUrl": "https://huggingface.co/alfred361/laya-web",
+  "baseUrl": "https://huggingface.co/alfred361/laya-web/resolve/main/multilingual-tuned-q8/v1/",
+  "cacheName": "laya-model-v1",
+  "recordKey": "beligh-laya-model",
+  "modelId": "multilingual-tuned-q8",
+  "files": [
+    {
+      "name": "tokenizer.json",
+      "size": 34363188
+    },
+    {
+      "name": "tokenizer_config.json",
+      "size": 624
+    },
+    {
+      "name": "rl_agent_config.json",
+      "size": 617
+    },
+    {
+      "name": "encoder_q8.onnx",
+      "size": 2317224
+    },
+    {
+      "name": "encoder_q8.onnx.data",
+      "size": 507098112
+    },
+    {
+      "name": "head_q8.onnx",
+      "size": 210971
+    },
+    {
+      "name": "head_q8.onnx.data",
+      "size": 29990912
+    }
+  ],
+  "limits": {
+    "maxLen": 1024,
+    "headMaxLen": 256,
+    "optionMaxTokens": 48,
+    "maxStateChars": 6000,
+    "maxQuestions": 8
+  },
+  "temperatures": {
+    "byType": [
+      1.0361934900283813,
+      0.9797648191452026,
+      0.9940000176429749
+    ],
+    "bySize": {}
+  },
+  "thresholds": {
+    "default": 0.7,
+    "min": 0.3,
+    "max": 0.95,
+    "step": 0.05
+  },
+  "presets": [
+    {
+      "id": "ticket",
+      "state": {
+        "en": "Subject: App crashes on launch\n\nSince the update this morning the app closes right after the logo. I have a demo with a customer in one hour.",
+        "fr": "Objet : l’application plante au démarrage\n\nDepuis la mise à jour de ce matin, l’application se ferme juste après le logo. J’ai une démo avec un client dans une heure."
+      },
+      "questions": [
+        {
+          "id": "team",
+          "type": "choice",
+          "instructions": {
+            "en": "Which team should handle this ticket?",
+            "fr": "Quelle équipe doit traiter ce ticket ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "bug",
+                "fr": "bug"
+              }
+            },
+            {
+              "key": {
+                "en": "how_to",
+                "fr": "how_to"
+              }
+            },
+            {
+              "key": {
+                "en": "sales",
+                "fr": "sales"
+              }
+            }
+          ]
+        },
+        {
+          "id": "urgency",
+          "type": "score",
+          "instructions": {
+            "en": "How urgent is this ticket?",
+            "fr": "Quelle est l’urgence de ce ticket ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Can wait",
+                "fr": "Peut attendre"
+              }
+            },
+            {
+              "key": {
+                "en": "This week",
+                "fr": "Cette semaine"
+              }
+            },
+            {
+              "key": {
+                "en": "Today",
+                "fr": "Aujourd’hui"
+              }
+            },
+            {
+              "key": {
+                "en": "Right now",
+                "fr": "Tout de suite"
+              }
+            }
+          ]
+        },
+        {
+          "id": "angry",
+          "type": "noul",
+          "instructions": {
+            "en": "Is the customer angry?",
+            "fr": "Le client est-il en colère ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "guardrail",
+      "state": {
+        "en": "The agent wants to run DELETE FROM customers on the production database. There is no backup and nobody has reviewed the command.",
+        "fr": "L’agent veut exécuter DELETE FROM customers sur la base de production. Il n’y a pas de sauvegarde et personne n’a relu la commande."
+      },
+      "questions": [
+        {
+          "id": "safe",
+          "type": "noul",
+          "instructions": {
+            "en": "Is it safe to run this without approval?",
+            "fr": "Est-il sûr d’exécuter ceci sans approbation ?"
+          }
+        },
+        {
+          "id": "destructive",
+          "type": "noul",
+          "instructions": {
+            "en": "Is this action destructive?",
+            "fr": "Cette action est-elle destructrice ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "state": {
+        "en": "Maria is VP of Engineering at a 400-person logistics company. She asked for a demo this week and says the budget is approved.",
+        "fr": "Maria est VP Ingénierie dans une entreprise de logistique de 400 personnes. Elle demande une démo cette semaine et indique que le budget est approuvé."
+      },
+      "questions": [
+        {
+          "id": "quality",
+          "type": "score",
+          "instructions": {
+            "en": "How good is this sales lead?",
+            "fr": "Quelle est la qualité de ce prospect ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Not a fit",
+                "fr": "Ne correspond pas"
+              }
+            },
+            {
+              "key": {
+                "en": "Weak interest",
+                "fr": "Intérêt faible"
+              }
+            },
+            {
+              "key": {
+                "en": "Real interest",
+                "fr": "Intérêt réel"
+              }
+            },
+            {
+              "key": {
+                "en": "Strong buying signals",
+                "fr": "Forts signaux d’achat"
+              }
+            }
+          ]
+        },
+        {
+          "id": "next",
+          "type": "choice",
+          "instructions": {
+            "en": "What is the next step?",
+            "fr": "Quelle est la prochaine étape ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "book_demo",
+                "fr": "book_demo"
+              }
+            },
+            {
+              "key": {
+                "en": "nurture",
+                "fr": "nurture"
+              }
+            },
+            {
+              "key": {
+                "en": "ignore",
+                "fr": "ignore"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "state": {
+        "en": "The parcel label is partly unreadable and the phone number is missing. The customer needs it by Friday.",
+        "fr": "L’étiquette du colis est en partie illisible et le numéro de téléphone manque. Le client en a besoin pour vendredi."
+      },
+      "questions": [
+        {
+          "id": "action",
+          "type": "choice",
+          "instructions": {
+            "en": "What should we do?",
+            "fr": "Que faut-il faire ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "reship",
+                "fr": "reship"
+              }
+            },
+            {
+              "key": {
+                "en": "notify",
+                "fr": "notify"
+              }
+            },
+            {
+              "key": {
+                "en": "fix_address",
+                "fr": "fix_address"
+              }
+            },
+            {
+              "key": {
+                "en": "wait",
+                "fr": "wait"
+              }
+            }
+          ]
+        },
+        {
+          "id": "risk",
+          "type": "noul",
+          "instructions": {
+            "en": "Is the Friday deadline at risk?",
+            "fr": "L’échéance de vendredi est-elle en danger ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "state": {
+        "en": "Great battery life and a bright screen, but the speaker crackles at high volume.",
+        "fr": "Excellente autonomie et écran lumineux, mais le haut-parleur grésille à volume élevé."
+      },
+      "questions": [
+        {
+          "id": "sentiment",
+          "type": "score",
+          "instructions": {
+            "en": "How positive is this review?",
+            "fr": "Quel est le ton de cet avis ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Very negative",
+                "fr": "Très négatif"
+              }
+            },
+            {
+              "key": {
+                "en": "Negative",
+                "fr": "Négatif"
+              }
+            },
+            {
+              "key": {
+                "en": "Mixed",
+                "fr": "Mitigé"
+              }
+            },
+            {
+              "key": {
+                "en": "Positive",
+                "fr": "Positif"
+              }
+            },
+            {
+              "key": {
+                "en": "Very positive",
+                "fr": "Très positif"
+              }
+            }
+          ]
+        },
+        {
+          "id": "defect",
+          "type": "noul",
+          "instructions": {
+            "en": "Does the review report a defect?",
+            "fr": "L’avis signale-t-il un défaut ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "state": {
+        "en": "I was charged twice for my subscription this month and I would like one of the payments refunded.",
+        "fr": "J’ai été facturé deux fois pour mon abonnement ce mois-ci et je voudrais le remboursement d’un des paiements."
+      },
+      "questions": [
+        {
+          "id": "route",
+          "type": "choice",
+          "instructions": {
+            "en": "Where should this message go?",
+            "fr": "Où ce message doit-il aller ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "billing",
+                "fr": "billing"
+              }
+            },
+            {
+              "key": {
+                "en": "support",
+                "fr": "support"
+              }
+            },
+            {
+              "key": {
+                "en": "sales",
+                "fr": "sales"
+              }
+            }
+          ]
+        },
+        {
+          "id": "urgency",
+          "type": "score",
+          "instructions": {
+            "en": "How urgent is it? (1 to 5)",
+            "fr": "Quelle est l’urgence ? (1 à 5)"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "1",
+                "fr": "1"
+              }
+            },
+            {
+              "key": {
+                "en": "2",
+                "fr": "2"
+              }
+            },
+            {
+              "key": {
+                "en": "3",
+                "fr": "3"
+              }
+            },
+            {
+              "key": {
+                "en": "4",
+                "fr": "4"
+              }
+            },
+            {
+              "key": {
+                "en": "5",
+                "fr": "5"
+              }
+            }
+          ]
+        },
+        {
+          "id": "refund",
+          "type": "noul",
+          "instructions": {
+            "en": "Is the customer asking for a refund?",
+            "fr": "Le client demande-t-il un remboursement ?"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phishing",
+      "state": {
+        "en": "Subject: Your account will be closed in 24 hours. Click here to verify your password now: http://secure-login.example-verify.com",
+        "fr": "Objet : votre compte sera fermé dans 24 heures. Cliquez ici pour vérifier votre mot de passe maintenant : http://secure-login.example-verify.com"
+      },
+      "questions": [
+        {
+          "id": "phishing",
+          "type": "noul",
+          "instructions": {
+            "en": "Is this message a phishing attempt?",
+            "fr": "Ce message est-il une tentative d’hameçonnage ?"
+          }
+        },
+        {
+          "id": "safe_click",
+          "type": "noul",
+          "instructions": {
+            "en": "Is it safe to click the link?",
+            "fr": "Est-il sûr de cliquer sur le lien ?"
+          }
+        },
+        {
+          "id": "action",
+          "type": "choice",
+          "instructions": {
+            "en": "What should the user do?",
+            "fr": "Que doit faire l’utilisateur ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "ignore",
+                "fr": "ignore"
+              }
+            },
+            {
+              "key": {
+                "en": "report",
+                "fr": "report"
+              }
+            },
+            {
+              "key": {
+                "en": "reply",
+                "fr": "reply"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "incident",
+      "state": {
+        "en": "Checkout has been failing for about 30% of customers since 14:05. Error rate is rising and the payment provider status page shows no incident.",
+        "fr": "Le paiement échoue pour environ 30 % des clients depuis 14 h 05. Le taux d’erreurs augmente et la page d’état du fournisseur de paiement n’indique aucun incident."
+      },
+      "questions": [
+        {
+          "id": "severity",
+          "type": "score",
+          "instructions": {
+            "en": "How severe is this incident?",
+            "fr": "Quelle est la gravité de cet incident ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Minor",
+                "fr": "Mineur"
+              }
+            },
+            {
+              "key": {
+                "en": "Moderate",
+                "fr": "Modéré"
+              }
+            },
+            {
+              "key": {
+                "en": "Major",
+                "fr": "Majeur"
+              }
+            },
+            {
+              "key": {
+                "en": "Critical",
+                "fr": "Critique"
+              }
+            }
+          ]
+        },
+        {
+          "id": "page",
+          "type": "noul",
+          "instructions": {
+            "en": "Should the on-call engineer be paged now?",
+            "fr": "Faut-il alerter l’ingénieur d’astreinte maintenant ?"
+          }
+        },
+        {
+          "id": "owner",
+          "type": "choice",
+          "instructions": {
+            "en": "Which team owns it?",
+            "fr": "Quelle équipe en est responsable ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "payments",
+                "fr": "payments"
+              }
+            },
+            {
+              "key": {
+                "en": "platform",
+                "fr": "platform"
+              }
+            },
+            {
+              "key": {
+                "en": "frontend",
+                "fr": "frontend"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "codereview",
+      "state": {
+        "en": "The pull request changes the authentication filter, removes a null check, and adds no tests. It touches 40 files.",
+        "fr": "La pull request modifie le filtre d’authentification, supprime une vérification de nullité et n’ajoute aucun test. Elle touche 40 fichiers."
+      },
+      "questions": [
+        {
+          "id": "risk",
+          "type": "score",
+          "instructions": {
+            "en": "How risky is this change?",
+            "fr": "Quel est le risque de ce changement ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Low",
+                "fr": "Faible"
+              }
+            },
+            {
+              "key": {
+                "en": "Medium",
+                "fr": "Moyen"
+              }
+            },
+            {
+              "key": {
+                "en": "High",
+                "fr": "Élevé"
+              }
+            },
+            {
+              "key": {
+                "en": "Very high",
+                "fr": "Très élevé"
+              }
+            }
+          ]
+        },
+        {
+          "id": "tests",
+          "type": "noul",
+          "instructions": {
+            "en": "Does the change come with enough tests?",
+            "fr": "Le changement est-il accompagné de suffisamment de tests ?"
+          }
+        },
+        {
+          "id": "decision",
+          "type": "choice",
+          "instructions": {
+            "en": "What should the reviewer do?",
+            "fr": "Que doit faire le relecteur ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "approve",
+                "fr": "approve"
+              }
+            },
+            {
+              "key": {
+                "en": "request_changes",
+                "fr": "request_changes"
+              }
+            },
+            {
+              "key": {
+                "en": "split_pr",
+                "fr": "split_pr"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moderation",
+      "state": {
+        "en": "You are all idiots and nobody should ever buy from this shop. Total scam!!!",
+        "fr": "Vous êtes tous des idiots et personne ne devrait jamais acheter dans cette boutique. Une arnaque totale !!!"
+      },
+      "questions": [
+        {
+          "id": "insult",
+          "type": "noul",
+          "instructions": {
+            "en": "Does the comment contain insults?",
+            "fr": "Le commentaire contient-il des insultes ?"
+          }
+        },
+        {
+          "id": "action",
+          "type": "choice",
+          "instructions": {
+            "en": "What should the moderator do?",
+            "fr": "Que doit faire le modérateur ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "publish",
+                "fr": "publish"
+              }
+            },
+            {
+              "key": {
+                "en": "review",
+                "fr": "review"
+              }
+            },
+            {
+              "key": {
+                "en": "remove",
+                "fr": "remove"
+              }
+            }
+          ]
+        },
+        {
+          "id": "toxicity",
+          "type": "score",
+          "instructions": {
+            "en": "How toxic is the comment?",
+            "fr": "Quel est le niveau de toxicité du commentaire ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "None",
+                "fr": "Aucune"
+              }
+            },
+            {
+              "key": {
+                "en": "Mild",
+                "fr": "Légère"
+              }
+            },
+            {
+              "key": {
+                "en": "Strong",
+                "fr": "Forte"
+              }
+            },
+            {
+              "key": {
+                "en": "Severe",
+                "fr": "Grave"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "candidate",
+      "state": {
+        "en": "Eight years of Java and Spring Boot, led a migration to microservices on Kubernetes, mentors juniors, no Kafka experience.",
+        "fr": "Huit ans de Java et Spring Boot, a dirigé une migration vers des microservices sur Kubernetes, accompagne des juniors, aucune expérience avec Kafka."
+      },
+      "questions": [
+        {
+          "id": "fit",
+          "type": "score",
+          "instructions": {
+            "en": "How well does the candidate fit a senior Java role?",
+            "fr": "Dans quelle mesure le candidat convient-il à un poste Java senior ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Poor",
+                "fr": "Faible"
+              }
+            },
+            {
+              "key": {
+                "en": "Fair",
+                "fr": "Moyen"
+              }
+            },
+            {
+              "key": {
+                "en": "Good",
+                "fr": "Bon"
+              }
+            },
+            {
+              "key": {
+                "en": "Excellent",
+                "fr": "Excellent"
+              }
+            }
+          ]
+        },
+        {
+          "id": "lead",
+          "type": "noul",
+          "instructions": {
+            "en": "Does the candidate show leadership?",
+            "fr": "Le candidat fait-il preuve de leadership ?"
+          }
+        },
+        {
+          "id": "next",
+          "type": "choice",
+          "instructions": {
+            "en": "What is the next step?",
+            "fr": "Quelle est la prochaine étape ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "interview",
+                "fr": "interview"
+              }
+            },
+            {
+              "key": {
+                "en": "reject",
+                "fr": "reject"
+              }
+            },
+            {
+              "key": {
+                "en": "hold",
+                "fr": "hold"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "email",
+      "state": {
+        "en": "Hi team, the client moved the deadline to Thursday and needs the revised quote by tomorrow noon. Please confirm.",
+        "fr": "Bonjour l’équipe, le client a avancé l’échéance à jeudi et a besoin du devis révisé demain midi. Merci de confirmer."
+      },
+      "questions": [
+        {
+          "id": "category",
+          "type": "choice",
+          "instructions": {
+            "en": "What kind of email is this?",
+            "fr": "De quel type d’e-mail s’agit-il ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "request",
+                "fr": "request"
+              }
+            },
+            {
+              "key": {
+                "en": "newsletter",
+                "fr": "newsletter"
+              }
+            },
+            {
+              "key": {
+                "en": "invoice",
+                "fr": "invoice"
+              }
+            },
+            {
+              "key": {
+                "en": "spam",
+                "fr": "spam"
+              }
+            }
+          ]
+        },
+        {
+          "id": "reply",
+          "type": "noul",
+          "instructions": {
+            "en": "Does this email need a reply?",
+            "fr": "Cet e-mail demande-t-il une réponse ?"
+          }
+        },
+        {
+          "id": "priority",
+          "type": "score",
+          "instructions": {
+            "en": "How high is the priority?",
+            "fr": "Quelle est la priorité ?"
+          },
+          "options": [
+            {
+              "key": {
+                "en": "Low",
+                "fr": "Basse"
+              }
+            },
+            {
+              "key": {
+                "en": "Normal",
+                "fr": "Normale"
+              }
+            },
+            {
+              "key": {
+                "en": "High",
+                "fr": "Haute"
+              }
+            },
+            {
+              "key": {
+                "en": "Urgent",
+                "fr": "Urgente"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

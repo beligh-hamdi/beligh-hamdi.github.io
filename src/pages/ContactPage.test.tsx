@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { Provider } from 'react-redux';
 import { MemoryRouter } from 'react-router-dom';
-import { store } from '../store/store';
-import { getProfile } from '../data/profile';
+import { store } from '../core/store/store';
+import { getProfile } from '../data/core/profile';
 import { getMessages } from '../data/i18n';
 import { ContactPage } from './ContactPage';
 

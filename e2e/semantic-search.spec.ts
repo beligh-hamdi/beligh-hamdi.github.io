@@ -42,13 +42,13 @@ test.describe('semantic search', () => {
 
   test('tools carry type tags and the filter narrows the list', async ({ page }) => {
     await page.goto('/tools');
-    await expect(page.getByRole('link', { name: 'Open MedGemma 2' }).getByText('Medical', { exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open Health education assistant' }).getByText('Medical', { exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Open Semantic search' }).getByText('Search', { exact: true })).toBeVisible();
 
     const filter = page.getByRole('group', { name: 'Filter tools by type' });
     await filter.getByRole('button', { name: 'Medical' }).click();
     await expect(filter.getByRole('button', { name: 'Medical' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('link', { name: 'Open MedGemma 2' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open Health education assistant' })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Open Semantic search' })).toHaveCount(0);
 
     await filter.getByRole('button', { name: 'All' }).click();

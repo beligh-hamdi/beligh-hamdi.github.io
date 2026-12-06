@@ -5,14 +5,14 @@ A floating **Site assistant** answers questions about the blog, the home page an
 ## How it works
 
 1. **Opt-in.** The button appears only where WebGPU and Cache Storage exist. Nothing downloads until the visitor clicks "Download and start".
-2. **Download once.** `src/agent/modelStore.ts` resolves `hf://litert-community/gemma-4-E2B-it-litert-lm` to a commit-pinned URL, streams it into Cache Storage (`assistant-model-v1`) with progress, and records it in localStorage (`beligh-assistant-model`). Cancelling stores nothing. A failed download restarts from zero (no resume).
-3. **Load.** `src/agent/engine.ts` lazily imports `@litert-lm/core` (a separate `litert` chunk, excluded from the PWA precache) and creates the engine from the cached file. The runtime WASM files load from the library's default CDN (jsDelivr).
-4. **Ask.** `src/agent/controller.ts` retrieves the best site passages for the question, builds the prompt and streams the answer into Redux (`agentSlice`). A fresh conversation is created per question, with the last two exchanges as history, so context stays small and Stop is safe.
-5. **Tools.** The library's `AutoToolChat` runs `navigate_to` and `set_preferences` (the same handlers as WebMCP, in `src/agent/actions.ts`) when the visitor asks to open a page, switch language or change the theme.
+2. **Download once.** `src/features/agent/modelStore.ts` resolves `hf://litert-community/gemma-4-E2B-it-litert-lm` to a commit-pinned URL, streams it into Cache Storage (`assistant-model-v1`) with progress, and records it in localStorage (`beligh-assistant-model`). Cancelling stores nothing. A failed download restarts from zero (no resume).
+3. **Load.** `src/features/agent/engine.ts` lazily imports `@litert-lm/core` (a separate `litert` chunk, excluded from the PWA precache) and creates the engine from the cached file. The runtime WASM files load from the library's default CDN (jsDelivr).
+4. **Ask.** `src/features/agent/controller.ts` retrieves the best site passages for the question, builds the prompt and streams the answer into Redux (`agentSlice`). A fresh conversation is created per question, with the last two exchanges as history, so context stays small and Stop is safe.
+5. **Tools.** The library's `AutoToolChat` runs `navigate_to` and `set_preferences` (the same handlers as WebMCP, in `src/features/agent/actions.ts`) when the visitor asks to open a page, switch language or change the theme.
 
 ## Knowledge
 
-`src/data/siteIndex.ts` builds a MiniSearch index per language from:
+`src/data/search/siteIndex.ts` builds a MiniSearch index per language from:
 
 - published blog articles (split into passages; posts dated in the future are excluded),
 - the home page (profile, stats, pillars, skills, projects) from `profile.json`,
@@ -24,7 +24,7 @@ Queries use OR matching with stop words (`assistant.json`), at most 3 passages p
 
 | File | Content |
 | --- | --- |
-| `src/data/assistant.json` | model URI and token budget, retrieval limits, enabled tools, system prompts and stop words (EN/FR) |
+| `src/data/tools/assistant.json` | model URI and token budget, retrieval limits, enabled tools, system prompts and stop words (EN/FR) |
 | `src/data/i18n/{en,fr}.json` → `assistant` | every visible string, suggested questions per page |
 
 ## Tests
@@ -40,8 +40,14 @@ Queries use OR matching with stop words (`assistant.json`), at most 3 passages p
 - The model file is several GB; the browser may refuse the storage (the panel shows a message).
 - A small model can still answer wrongly. Answers are grounded in retrieved passages and linked to their sources, and the panel says so.
 
+## LinkedIn profile in the index
+
+`public/data/linkedin-profile-beligh-en.md` and `-fr.md` are Markdown copies of the LinkedIn profile, read by `src/data/search/linkedin.ts` (same section parser as the resume, `kind: 'linkedin'`). Only the copy that matches the visitor's language is indexed. Results are titled "LinkedIn: …" and link to the profile (`src/data/search/linkedin.json`), opened in a new tab. Contact details (phone, address) are not copied into the Markdown.
+
+**To update:** edit the two `.md` files by hand when the profile changes (keep `##` / `###` headings; text before the first heading is not indexed). The English copy is a translation of the French export. Only the Markdown copies are kept in the repo; the LinkedIn PDF exports (which show a phone number) are not stored.
+
 ## Resume in the index
 
-The resume is indexed from its Markdown copy (`public/data/*Resume.md`, the PDF has no text layer) by `src/data/resume.ts`: one chunk per `##` / `###` section, `kind: 'resume'`, linking to the PDF (`src/data/resume.json`). Text before the first heading (the phone number) is never indexed. The assistant and semantic search both see these chunks; results link to the PDF in a new tab. **When the PDF changes, update the Markdown copy too.**
+The resume is indexed from its Markdown copy (`public/data/*Resume.md`, the PDF has no text layer) by `src/data/core/resume.ts`: one chunk per `##` / `###` section, `kind: 'resume'`, linking to the PDF (`src/data/core/resume.json`). Text before the first heading (the phone number) is never indexed. The assistant and semantic search both see these chunks; results link to the PDF in a new tab. **When the PDF changes, update the Markdown copy too.**
 
-The assistant may use up to `retrieval.resumePerUrl` (4) resume passages per answer, against `perUrl` (3) for a normal page, because the resume is one long document. Its system prompt (`src/data/assistant.json`) lists the resume among the topics, and the sources row links the PDF in a new tab. The PDF itself is not read by the browser: the Markdown copy is the text the model sees.
+The assistant may use up to `retrieval.resumePerUrl` (4) resume passages per answer, against `perUrl` (3) for a normal page, because the resume is one long document. Its system prompt (`src/data/tools/assistant.json`) lists the resume among the topics, and the sources row links the PDF in a new tab. The PDF itself is not read by the browser: the Markdown copy is the text the model sees.

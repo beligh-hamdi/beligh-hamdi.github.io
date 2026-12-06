@@ -823,6 +823,100 @@ html.js [data-prerendered] {
   .m3-spin-slow {
     animation: m3-slow-spin 28s linear infinite;
   }
+
+  /* Judge tool: probability bars slide in with a spring (spatial); their colors fade (effects, no bounce) */
+  .m3-bar {
+    position: relative;
+    height: 12px;
+    overflow: hidden;
+    border-radius: var(--m3-shape-full);
+    background-color: var(--md-sys-color-surface-container-highest);
+  }
+  .m3-bar-fill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--m3-shape-full);
+    background-color: var(--md-sys-color-secondary);
+    transform: translateX(calc((var(--p, 0) - 1) * 100%));
+    animation: m3-bar-in var(--m3-duration-spatial-slow) var(--m3-spring-spatial-slow) both;
+    animation-delay: var(--delay, 0ms);
+    transition:
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      transform var(--m3-duration-spatial-default) var(--m3-spring-spatial-default);
+  }
+  .m3-bar-fill.is-top {
+    background-color: var(--md-sys-color-primary);
+  }
+  @keyframes m3-bar-in {
+    from {
+      transform: translateX(-100%);
+    }
+  }
+
+  /* Confidence gauge: a ring filled to --p (0 to 1) */
+  .m3-gauge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--gauge-color, var(--md-sys-color-primary)) calc(var(--p, 0) * 1turn), var(--md-sys-color-surface-container-highest) 0);
+    position: relative;
+  }
+  .m3-gauge::before {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    background-color: var(--gauge-bg, var(--md-sys-color-surface-container-lowest));
+  }
+  .m3-gauge > span {
+    position: relative;
+  }
+
+  /* Verdict gate badge: a pill that relaxes into a squircle on hover */
+  .m3-gate {
+    border-radius: var(--m3-shape-full);
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-gate:hover {
+    border-radius: 14px 24px 14px 24px;
+    transform: scale(1.04);
+  }
+
+  /* Score scale: dots on a rail with a marker at the expected level */
+  .m3-scale-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: var(--md-sys-color-surface-container-highest);
+    transition: background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  .m3-scale-dot.is-on {
+    background-color: var(--md-sys-color-secondary);
+  }
+  .m3-scale-marker {
+    position: absolute;
+    top: 50%;
+    left: calc(var(--p, 0) * 100%);
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 9px 50% 9px 50%;
+    background-color: var(--md-sys-color-primary);
+    box-shadow: 0 4px 10px -2px color-mix(in srgb, var(--md-sys-color-primary) 55%, transparent);
+    animation: m3-pop-marker var(--m3-duration-spatial-slow) var(--m3-spring-spatial-slow) both;
+  }
+  @keyframes m3-pop-marker {
+    from {
+      transform: scale(0) rotate(-90deg);
+    }
+  }
   .m3-pop-in {
     animation: m3-reveal-in var(--m3-duration-spatial-slow) var(--m3-spring-spatial-slow) both;
   }

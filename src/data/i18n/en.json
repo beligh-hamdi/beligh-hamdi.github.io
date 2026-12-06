@@ -11,7 +11,8 @@
     "mobileNavLabel": "Mobile navigation",
     "footerNavLabel": "Footer navigation",
     "sidebarLabel": "Site sidebar",
-    "tools": "Tools"
+    "tools": "Tools",
+    "about": "About"
   },
   "meta": {
     "homeTitle": "{name} — Principal & Lead Full-Stack Developer",
@@ -162,12 +163,16 @@
         "What does Beligh specialize in?",
         "Which projects has Beligh built?",
         "What skills does Beligh have?",
-        "What is Beligh's work experience?"
+        "What is Beligh's work experience?",
+        "Where has Beligh worked?",
+        "Which languages does Beligh speak?"
       ],
       "blog": [
         "Which articles cover Spring Boot?",
         "Is there an article about MCP?",
-        "What did you write about AWS?"
+        "What did you write about AWS?",
+        "Which articles cover security?",
+        "What is the latest article?"
       ],
       "post": [
         "Summarize this article.",
@@ -177,12 +182,20 @@
       "contact": [
         "How can I contact Beligh?",
         "Where is Beligh based?",
-        "Which social links are there?"
+        "Which social links are there?",
+        "Is Beligh open to new roles?"
       ],
       "other": [
         "What is on this site?",
         "How can I contact Beligh?",
-        "What is on the resume?"
+        "What is on the resume?",
+        "Which blog articles are there?",
+        "What does Beligh specialize in?",
+        "Which projects has Beligh built?",
+        "What skills does Beligh have?",
+        "Where has Beligh worked?",
+        "Which tools are on the Tools page?",
+        "Is there an article about MCP?"
       ]
     },
     "clearChat": "Clear chat",
@@ -299,7 +312,8 @@
       "post": "Article",
       "home": "Home",
       "contact": "Contact",
-      "resume": "Resume"
+      "resume": "Resume",
+      "linkedin": "LinkedIn"
     },
     "ready": "{passages} passages indexed with {model} in {seconds} s.",
     "imagesTitle": "Search with images",
@@ -332,12 +346,16 @@
         "description": "Search the blog and profile by meaning with EmbeddingGemma 2, on your device. Optional image search."
       },
       "medgemma": {
-        "title": "MedGemma 2",
-        "description": "Health education Q&A and medical image explanations from Google's clinical specialist model, on your device. Not medical advice."
+        "title": "Health education assistant",
+        "description": "Health education Q&A and medical image explanations with MedGemma 2, Google’s clinical specialist model, on your device. Not medical advice."
       },
       "assistant": {
         "title": "Site assistant",
         "description": "Ask questions about the blog, projects and contact page with Gemma 4 running on your device, in a full page."
+      },
+      "judge": {
+        "title": "Judge and decisions (Laya)",
+        "description": "Give a text and a few questions to Laya, a small decision model. Each answer comes with a confidence and a human-review gate, on your device."
       }
     },
     "countOne": "{count} tool",
@@ -352,15 +370,16 @@
     "tags": {
       "ai": "AI",
       "medical": "Medical",
-      "search": "Search"
+      "search": "Search",
+      "decisions": "Decisions"
     },
     "filterLabel": "Filter tools by type",
     "allTags": "All"
   },
   "medgemma": {
     "badge": "Health education",
-    "title": "MedGemma 2",
-    "subtitle": "The clinical and healthcare specialist from the Gemma family. Ask health questions or show it a medical image. It runs on your device.",
+    "title": "Health education assistant",
+    "subtitle": "Ask health questions or show it a medical image. It is powered by MedGemma 2, Google’s clinical and healthcare model, and runs on your device.",
     "privacy": "Your questions and pictures stay in this browser. Nothing is uploaded.",
     "warningTitle": "Not medical advice",
     "warning": "This is an educational demo. It can be wrong, it does not diagnose, and it cannot replace a doctor. In an emergency, call your local emergency number.",
@@ -396,7 +415,19 @@
     "suggestions": [
       "What does a high LDL cholesterol result mean?",
       "Explain how an ACE inhibitor lowers blood pressure.",
-      "What are common signs of dehydration?"
+      "What are common signs of dehydration?",
+      "What can cause a headache that comes back often?",
+      "What are the common causes of a toothache?",
+      "What are warning signs of a heart problem?",
+      "What helps me sleep better at night?",
+      "How can I lose weight in a healthy way?",
+      "What are the symptoms of COVID-19, and how long do they last?",
+      "How do I tell a cold from the flu?",
+      "What does a normal blood pressure reading look like?",
+      "What are early signs of type 2 diabetes?",
+      "How can I ease lower back pain at home?",
+      "How much water should an adult drink per day?",
+      "What are practical ways to manage stress and anxiety?"
     ],
     "speed": "{speed} tok/s · {count} tokens · first token in {seconds} s",
     "clearChat": "Clear chat",
@@ -408,9 +439,133 @@
       "The model comes from Google's Health AI Developer Foundations. Its license terms apply to you; read them on the model page.",
       "It was built for research and education. Answers must be checked by a qualified professional."
     ],
-    "backToTools": "All tools"
+    "backToTools": "All tools",
+    "topics": [
+      "Cholesterol",
+      "Medicines",
+      "Hydration",
+      "Headache",
+      "Teeth",
+      "Heart",
+      "Sleep",
+      "Weight",
+      "COVID-19",
+      "Cold and flu",
+      "Blood pressure",
+      "Diabetes",
+      "Back pain",
+      "Daily water",
+      "Stress"
+    ]
   },
   "resume": {
     "title": "Resume"
+  },
+  "linkedin": {
+    "title": "LinkedIn"
+  },
+  "judge": {
+    "backToTools": "Back to tools",
+    "badge": "Judge and decisions",
+    "title": "Laya: decisions inside your browser",
+    "subtitle": "Give Laya a text and a few questions. It answers each one in a single pass, with a confidence, and never writes text. It runs on your device.",
+    "privacy": "Your text stays in this browser. Nothing is uploaded.",
+    "unsupported": "This browser cannot run the model: it needs WebAssembly and storage for the model files.",
+    "setupTitle": "Load the model",
+    "setupBody": "Laya is a small decision model (Apache-2.0, multilingual, int8). It is downloaded once from Hugging Face, kept in this browser, and runs on your CPU with WebAssembly. There is no server and no API key.",
+    "sizeMb": "About {size} MB",
+    "downloaded": "Already downloaded",
+    "download": "Download and start",
+    "load": "Start",
+    "remove": "Delete the download",
+    "modelPage": "Model page",
+    "downloading": "Downloading the model… {percent}%",
+    "downloadingUnknown": "Downloading the model…",
+    "cancel": "Cancel",
+    "loading": "Loading the model…",
+    "retry": "Try again",
+    "presetLabel": "Example",
+    "stateLabel": "Text to judge",
+    "questionsTitle": "Questions",
+    "presets": {
+      "ticket": "Support ticket",
+      "guardrail": "Agent guardrail",
+      "lead": "Sales lead",
+      "delivery": "Delivery exception",
+      "review": "Product review",
+      "billing": "Billing message",
+      "phishing": "Phishing check",
+      "incident": "Incident severity",
+      "codereview": "Code review risk",
+      "moderation": "Comment moderation",
+      "candidate": "Candidate screening",
+      "email": "Email triage"
+    },
+    "types": {
+      "choice": "Pick one",
+      "score": "Score",
+      "noul": "Yes or no"
+    },
+    "removeQuestion": "Remove the question: {question}",
+    "addLabel": "Add a yes or no question",
+    "addPlaceholder": "Add a yes or no question…",
+    "add": "Add",
+    "thresholdLabel": "Act automatically above {percent}% confidence",
+    "thresholdHint": "Answers below this confidence are sent to a person.",
+    "run": "Judge",
+    "running": "Judging…",
+    "unload": "Free the memory",
+    "judgeError": "The model could not answer. Try again.",
+    "resultsTitle": "Decisions",
+    "timing": "{count} answers in {seconds} s, on your device.",
+    "yes": "Yes",
+    "no": "No",
+    "probabilities": "Probability of each option",
+    "confidence": "Confidence {percent}%",
+    "act": "Act automatically",
+    "review": "Send to a person",
+    "caveat": "Laya is a fast decision aid, not a source of truth. It can be wrong and is often over-confident, so keep a person in the loop for anything that matters.",
+    "primitivesTitle": "Three kinds of decision",
+    "primitivesIntro": "Every task is broken down into one of three decision formats.",
+    "primitives": {
+      "choice": {
+        "name": "Choice",
+        "body": "Pick one option from a fixed list, such as routing a ticket to Billing, Support or Sales. You get a probability for each labeled option, plus the top pick."
+      },
+      "score": {
+        "name": "Score",
+        "body": "Give a rating on an ordered scale, such as urgency from 1 to 5. You get a probability for each step of the scale, plus a continuous score."
+      },
+      "noul": {
+        "name": "Yes or no",
+        "body": "Answer a binary question (yes or no, true or false). You get the probability that the statement is true, as an exact confidence level."
+      }
+    }
+  },
+  "about": {
+    "badge": "About me",
+    "title": "Ten years of building reliable software.",
+    "subtitle": "My resume as cards and a timeline: what I do best, where I have worked and what I studied.",
+    "resumeMarkdown": "Read the resume (Markdown)",
+    "summaryTitle": "In a few words",
+    "competenciesEyebrow": "Core competencies",
+    "competenciesTitle": "What I bring to a team",
+    "timelineEyebrow": "Career",
+    "timelineTitle": "Experience timeline",
+    "timelineSubtitle": "From web developer in Tunis to tech lead in Montreal.",
+    "present": "Present",
+    "currentRole": "Current role",
+    "stackLabel": "Tech stack",
+    "earlierEyebrow": "Earlier roles",
+    "earlierTitle": "Where it started",
+    "educationTitle": "Education",
+    "languagesTitle": "Languages",
+    "ctaEyebrow": "Next step",
+    "ctaTitle": "Want to work together?",
+    "ctaButton": "Get in touch",
+    "yearOne": "{count} yr",
+    "yearMany": "{count} yrs",
+    "monthOne": "{count} mo",
+    "monthMany": "{count} mos"
   }
 }

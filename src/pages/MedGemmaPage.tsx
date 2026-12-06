@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../store/hooks';
-import { MEDGEMMA_MODEL } from '../data/medgemma';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { MaterialSymbol } from '../components/MaterialSymbol';
-import { ArchShape, CloverShape, CookieShape } from '../components/ExpressiveShapes';
-import { RichText } from '../components/RichText';
+import { useAppSelector } from '../core/store/hooks';
+import { MEDGEMMA_MODEL, MEDGEMMA_TOPICS } from '../data/tools/medgemma';
+import { TONES } from '../shared/components/tones';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { ArchShape, CloverShape, CookieShape } from '../shared/components/ExpressiveShapes';
+import { RichText } from '../shared/components/RichText';
 import {
   askMedGemma,
   clearMedGemmaChat,
@@ -15,7 +16,7 @@ import {
   recoverMedGemma,
   stopMedGemma,
   unloadMedGemma,
-} from '../medgemma/controller';
+} from '../features/medgemma/controller';
 
 interface Attachment {
   blob: Blob;
@@ -218,13 +219,34 @@ export function MedGemmaPage() {
         <section className="m3-card flex flex-col gap-4 p-4 sm:p-6">
           <div ref={logRef} role="log" aria-live="polite" aria-busy={status === 'generating'} aria-label={m.conversation} className="flex max-h-[60vh] min-h-[160px] flex-col gap-3 overflow-y-auto">
             {messages.length === 0 && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="m3-label-large text-[var(--md-sys-color-on-surface-variant)]">{m.suggestionsLabel}</span>
-                {m.suggestions.map((suggestion) => (
-                  <button key={suggestion} type="button" onClick={() => ask(suggestion)} className="m3-chip">
-                    {suggestion}
-                  </button>
-                ))}
+              <div className="flex flex-col gap-3">
+                <h2 className="m3-title-large flex items-center gap-2">
+                  <MaterialSymbol name="tips_and_updates" filled size={22} className="m3-icon-bounce text-[var(--md-sys-color-tertiary)]" />
+                  <span>{m.suggestionsLabel}</span>
+                </h2>
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {m.suggestions.map((suggestion, index) => {
+                    const topic = MEDGEMMA_TOPICS[index % MEDGEMMA_TOPICS.length];
+                    const tone = TONES[topic.tone];
+                    return (
+                      <li key={suggestion} style={{ animationDelay: `${index * 45}ms` }} className="m3-pop-in">
+                        <button
+                          type="button"
+                          onClick={() => ask(suggestion)}
+                          className={`group m3-tool-card flex h-full min-h-[88px] w-full items-start gap-3 p-4 text-left ${tone.card}`}
+                        >
+                          <span className={`m3-medallion m3-medallion-${topic.shape} !h-12 !w-12 shadow-md ${tone.medallion}`}>
+                            <MaterialSymbol name={topic.icon} filled size={24} />
+                          </span>
+                          <span className="flex flex-col gap-0.5">
+                            <span className="m3-label-medium font-bold uppercase tracking-wide opacity-80">{m.topics[index]}</span>
+                            <span className="m3-body-medium font-semibold">{suggestion}</span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ul>
               </div>
             )}
             {messages.map((message) => (

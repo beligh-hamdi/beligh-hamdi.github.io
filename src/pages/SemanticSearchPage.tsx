@@ -1,11 +1,13 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { useAppSelector } from '../store/hooks';
-import { EMBEDDING_MODELS } from '../data/embedding';
-import { useI18n } from '../hooks/useI18n';
-import { isFileUrl } from '../lib/links';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { MaterialSymbol } from '../components/MaterialSymbol';
+import { useAppSelector } from '../core/store/hooks';
+import { EMBEDDING_MODELS } from '../data/search/embedding';
+import { useI18n } from '../shared/hooks/useI18n';
+import { isFileUrl } from '../shared/lib/links';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { TONES } from '../shared/components/tones';
+import { CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 import {
   embedImages,
   ensureLanguage,
@@ -17,9 +19,9 @@ import {
   searchEmbedding,
   startEmbedding,
   stopEmbedding,
-} from '../embedding/controller';
-import { cosine } from '../embedding/rank';
-import type { Hit, SearchMode } from '../embedding/search';
+} from '../features/embedding/controller';
+import { cosine } from '../features/embedding/rank';
+import type { Hit, SearchMode } from '../features/embedding/search';
 
 interface UserImage {
   id: string;
@@ -37,6 +39,13 @@ interface ResultsView {
 }
 
 const MODES: SearchMode[] = ['hybrid', 'semantic', 'keyword'];
+
+/** Each model choice gets its own color, icon and medallion shape (presentation only). */
+const MODEL_LOOKS = [
+  { tone: 'primary', shape: 'squircle', icon: 'text_fields' },
+  { tone: 'secondary', shape: 'clover', icon: 'image_search' },
+  { tone: 'tertiary', shape: 'arch', icon: 'memory' },
+] as const;
 
 const SNIPPET_CHARS = 240;
 const snippet = (text: string) => (text.length > SNIPPET_CHARS ? `${text.slice(0, SNIPPET_CHARS).trimEnd()}…` : text);
@@ -168,20 +177,24 @@ export function SemanticSearchPage() {
 
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 m3-stagger-enter">
-        <div className="relative z-10 flex flex-col gap-4 max-w-3xl">
+      <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 lg:p-14 m3-stagger-enter">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[color-mix(in_srgb,var(--md-sys-color-primary-container)_60%,transparent)] via-transparent to-[color-mix(in_srgb,var(--md-sys-color-tertiary-container)_60%,transparent)]" />
+        <CookieShape className="m3-float pointer-events-none absolute -right-16 -top-20 h-72 w-72 text-[var(--md-sys-color-primary-container)] opacity-80" />
+        <SoftBurstShape className="m3-float pointer-events-none absolute -bottom-20 -left-12 h-56 w-56 text-[var(--md-sys-color-secondary-container)] opacity-60 [animation-delay:-4s]" />
+        <CloverShape className="m3-spin-slow pointer-events-none absolute right-[18%] bottom-6 hidden h-20 w-20 text-[var(--md-sys-color-tertiary-container)] opacity-90 sm:block" />
+        <div className="relative z-10 flex flex-col gap-5 max-w-3xl">
           <Link to="/tools" className="m3-btn-text w-fit !px-0">
             <MaterialSymbol name="arrow_back" size={18} />
             <span>{s.backToTools}</span>
           </Link>
-          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)] px-3.5 py-1 m3-label-medium font-bold">
-            <MaterialSymbol name="travel_explore" filled size={16} />
+          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--md-sys-color-primary)] px-3.5 py-1 m3-label-medium font-bold text-[var(--md-sys-color-on-primary)]">
+            <MaterialSymbol name="travel_explore" filled size={16} className="m3-icon-bounce" />
             <span>{s.badge}</span>
           </span>
-          <h1 className="m3-display-medium text-[var(--md-sys-color-on-surface)]">{s.title}</h1>
+          <h1 className="m3-display-large text-[var(--md-sys-color-on-surface)]">{s.title}</h1>
           <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)]">{s.subtitle}</p>
-          <p className="m3-body-medium flex items-start gap-2 text-[var(--md-sys-color-on-surface-variant)]">
-            <MaterialSymbol name="lock" filled size={18} />
+          <p className="m3-pop-in inline-flex w-fit items-start gap-2 rounded-full border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_70%,transparent)] bg-[color-mix(in_srgb,var(--md-sys-color-surface-container-lowest)_80%,transparent)] px-4 py-2 m3-label-large text-[var(--md-sys-color-on-surface)] backdrop-blur">
+            <MaterialSymbol name="lock" filled size={18} className="mt-0.5 text-[var(--md-sys-color-primary)]" />
             <span>{s.privacy}</span>
           </p>
         </div>
@@ -201,10 +214,15 @@ export function SemanticSearchPage() {
               <p className="m3-body-medium mt-1 text-[var(--md-sys-color-on-surface-variant)]">{s.chooseBody}</p>
             </div>
             <ul className="grid gap-4 md:grid-cols-3">
-              {EMBEDDING_MODELS.map((model) => {
+              {EMBEDDING_MODELS.map((model, index) => {
                 const copy = s.models[model.id as keyof typeof s.models];
+                const look = MODEL_LOOKS[index % MODEL_LOOKS.length];
+                const tone = TONES[look.tone];
                 return (
-                  <li key={model.id} className="m3-card flex flex-col gap-3 p-5">
+                  <li key={model.id} style={{ animationDelay: `${index * 90}ms` }} className={`group m3-tool-card m3-stagger-enter flex flex-col gap-3 p-5 ${tone.card}`}>
+                    <div className={`m3-medallion m3-medallion-${look.shape} !h-12 !w-12 shadow-md ${tone.medallion}`}>
+                      <MaterialSymbol name={look.icon} filled size={24} />
+                    </div>
                     <div className="flex flex-wrap items-center gap-2">
                       <h3 className="m3-title-large">{copy.name}</h3>
                       {model.default && (
@@ -235,7 +253,8 @@ export function SemanticSearchPage() {
 
         {status === 'downloading' && (
           <div className="m3-card flex flex-col gap-3 p-5">
-            <p role="status" className="m3-body-large">
+            <p role="status" className="flex items-center gap-3 m3-body-large">
+              <span className="m3-expressive-loader text-[var(--md-sys-color-primary)]" aria-hidden="true" />
               {percent === null ? s.downloadingUnknown : format(s.downloading, { percent })}
             </p>
             <div
@@ -244,9 +263,9 @@ export function SemanticSearchPage() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={percent ?? undefined}
-              className="h-2 w-full overflow-hidden rounded-full bg-[var(--md-sys-color-surface-container-highest)]"
+              className="m3-bar"
             >
-              <div className="h-full rounded-full bg-[var(--md-sys-color-primary)]" style={{ width: `${percent ?? 8}%` }} />
+              <div className="m3-bar-fill is-top" style={{ '--p': (percent ?? 8) / 100 } as CSSProperties} />
             </div>
             <button type="button" onClick={stopEmbedding} className="m3-btn-text self-start">
               {s.cancel}
@@ -255,7 +274,8 @@ export function SemanticSearchPage() {
         )}
 
         {status === 'loading' && (
-          <p role="status" className="m3-card p-5 m3-body-large">
+          <p role="status" className="m3-card flex items-center gap-3 p-5 m3-body-large">
+            <span className="m3-expressive-loader text-[var(--md-sys-color-tertiary)]" aria-hidden="true" />
             {s.loading}
           </p>
         )}
@@ -271,9 +291,9 @@ export function SemanticSearchPage() {
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={indexPercent}
-              className="h-2 w-full overflow-hidden rounded-full bg-[var(--md-sys-color-surface-container-highest)]"
+              className="m3-bar"
             >
-              <div className="h-full rounded-full bg-[var(--md-sys-color-primary)]" style={{ width: `${indexPercent}%` }} />
+              <div className="m3-bar-fill is-top" style={{ '--p': indexPercent / 100 } as CSSProperties} />
             </div>
             <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)]">{s.indexingHint}</p>
             <button type="button" onClick={stopEmbedding} className="m3-btn-text self-start">

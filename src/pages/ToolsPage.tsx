@@ -1,33 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { TOOLS, TOOL_HIGHLIGHTS, TOOL_TAGS, toolsWithTag, type ToolEntry, type ToolTagId } from '../data/tools';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { MaterialSymbol } from '../components/MaterialSymbol';
-import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../components/ExpressiveShapes';
+import { TOOLS, TOOL_HIGHLIGHTS, TOOL_TAGS, toolsWithTag, type ToolTagId } from '../data/tools/tools';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { TONES } from '../shared/components/tones';
+import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 
 const SHAPES = { cookie: CookieShape, clover: CloverShape, burst: SoftBurstShape, arch: ArchShape };
 
-/** Card colors per tone: container surface, solid medallion, and the ink drawn on the container. */
-const TONES: Record<ToolEntry['tone'], { card: string; medallion: string; ink: string }> = {
-  primary: {
-    card: 'bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]',
-    medallion: 'bg-[var(--md-sys-color-primary)] text-[var(--md-sys-color-on-primary)]',
-    ink: 'text-[var(--md-sys-color-primary)]',
-  },
-  secondary: {
-    card: 'bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]',
-    medallion: 'bg-[var(--md-sys-color-secondary)] text-[var(--md-sys-color-on-secondary)]',
-    ink: 'text-[var(--md-sys-color-secondary)]',
-  },
-  tertiary: {
-    card: 'bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)]',
-    medallion: 'bg-[var(--md-sys-color-tertiary)] text-[var(--md-sys-color-on-tertiary)]',
-    ink: 'text-[var(--md-sys-color-tertiary)]',
-  },
-};
-
-/** Hub for the site's small browser tools (see src/data/tools.json). */
+/** Hub for the site's small browser tools (see src/data/tools/tools.json). */
 export function ToolsPage() {
   const { t, format } = useI18n();
   useDocumentTitle(t.nav.tools);

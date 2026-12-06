@@ -20,22 +20,22 @@
 │   ├── robots.txt                 # Crawler directives
 │   └── sitemap.xml                # Search engine sitemap
 └── src/
-    ├── components/                # Layout, ThemeControls, PwaManager, InstallAppButton, FullscreenToggle, SnackbarHost, Shapes
+    ├── core/                      # App shell: store/ (Redux) and shell/ (Layout, ThemeControls, PwaManager, InstallAppButton, SnackbarHost, WebMcpTools)
+    ├── features/                  # On-device tools: agent (assistant + chat UI), embedding, laya, medgemma
+    ├── shared/                    # Reusable pieces: components/ (MaterialSymbol, shapes, tones), hooks/ (useI18n, ...), lib/
     ├── data/                      # All website data in JSON + thin typed loaders
     │   ├── i18n/en.json           # English UI strings
     │   ├── i18n/fr.json           # French UI strings
-    │   ├── navigation.json        # Routes, supported languages
-    │   ├── palettes.json          # Dynamic M3 color palettes
-    │   ├── posts/                 # index.json (categories, language, page size) + YYYY/MM/YYYY-MM-DD.json per article
-    │   └── profile.json           # Profile bio, skills, pillars, projects, socials (EN/FR)
-    ├── hooks/useI18n.ts           # Reads Redux language and resolves JSON data
-    ├── pages/                     # HomePage, BlogPage, BlogPostPage, ContactPage
-    └── store/                     # Redux store, slices, listener middleware, typed hooks
+    │   ├── core/                  # profile, resume, navigation, palettes, webmcp (JSON + typed loader + test)
+    │   ├── search/                # search, siteIndex, embedding, linkedin
+    │   ├── tools/                 # tools hub, assistant, medgemma (health assistant), laya (judge)
+    │   └── posts/                 # posts.ts loader, index.json (categories, language, page size) + YYYY/MM/YYYY-MM-DD.json per article
+    └── pages/                     # HomePage, BlogPage, BlogPostPage, ContactPage, tool pages
 ```
 
 ## JSON-Only Data Rule
 
-All content, configuration lists, palettes, navigation metadata, and UI strings are stored exclusively in JSON under `src/data/`. TypeScript modules in `src/data/*.ts` only declare interfaces and export typed accessors.
+All content, configuration lists, palettes, navigation metadata, and UI strings are stored exclusively in JSON under `src/data/`. TypeScript modules in `src/data/**/*.ts` only declare interfaces and export typed accessors.
 
 ## Static SPA Route Generation
 
@@ -49,5 +49,6 @@ This ensures direct visits and refreshes on GitHub Pages return **HTTP 200** imm
 
 ## Tools and on-device AI
 
-- `/tools` lists small browser tools from `src/data/tools.json`; `/tools/semantic-search` is the first ([docs](semantic-search.md)).
-- `src/agent/` and `src/embedding/` hold the assistant and the semantic search logic. Both load `@litert-lm/core` lazily, only after the visitor opts in.
+- `src/data/` is grouped by feature: `core/` (profile, resume, navigation, palettes, WebMCP), `search/` (MiniSearch, site index, embeddings, LinkedIn), `tools/` (tools hub, assistant, health assistant, judge), `posts/` (loader plus the article files) and `i18n/`. Each feature keeps its `.json`, typed `.ts` loader and `.test.ts` together.
+- `/tools` lists small browser tools from `src/data/tools/tools.json`; `/tools/semantic-search` is the first ([docs](semantic-search.md)).
+- `src/features/` groups the on-device tool logic, one folder per tool with its engine, controller and tests: `agent` (assistant), `embedding` (semantic search), `medgemma` (health assistant) and `laya` (judge). `agent` and `embedding` hold the assistant and the semantic search logic. Both load `@litert-lm/core` lazily, only after the visitor opts in.

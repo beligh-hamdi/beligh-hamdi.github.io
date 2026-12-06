@@ -1,16 +1,21 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { CraftPillar } from '../data/profile';
-import { BLOG_POSTS } from '../data/posts';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import type { CraftPillar } from '../data/core/profile';
+import { BLOG_POSTS } from '../data/posts/posts';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import {
   CloverShape,
   CookieShape,
   CoverArtShape,
   SoftBurstShape,
-} from '../components/ExpressiveShapes';
-import { MaterialSymbol } from '../components/MaterialSymbol';
+} from '../shared/components/ExpressiveShapes';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { TONES } from '../shared/components/tones';
+
+/** Rotating looks for cards whose data carries no tone or shape (design only). */
+const CYCLE_TONES = ['primary', 'tertiary', 'secondary'] as const;
+const CYCLE_SHAPES = ['squircle', 'clover', 'arch', 'pill'] as const;
 
 function getToneClasses(tone: CraftPillar['tone']) {
   switch (tone) {
@@ -34,7 +39,8 @@ export function HomePage() {
       {/* 1. Expressive Hero Surface */}
       <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 lg:p-14 m3-stagger-enter">
         <SoftBurstShape className="m3-float pointer-events-none absolute -top-24 -right-24 h-72 w-72 text-[var(--md-sys-color-primary-container)] opacity-60" />
-        <CloverShape className="pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 text-[var(--md-sys-color-tertiary-container)] opacity-45" />
+        <CloverShape className="m3-float pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 text-[var(--md-sys-color-tertiary-container)] opacity-45 [animation-delay:-5s]" />
+        <CookieShape className="m3-spin-slow pointer-events-none absolute left-[46%] top-6 hidden h-20 w-20 text-[var(--md-sys-color-secondary-container)] opacity-80 lg:block" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-6">
@@ -132,21 +138,22 @@ export function HomePage() {
             </div>
 
             <div className="grid grid-cols-3 gap-2.5 w-full max-w-md pt-2">
-              {profile.stats.map((stat) => (
+              {profile.stats.map((stat, index) => (
                 <div
                   key={stat.label}
-                  className="m3-card-tonal flex flex-col items-center text-center px-3 py-3.5"
+                  style={{ animationDelay: `${index * 80}ms` }}
+                  className={`m3-pop-in m3-tool-card flex flex-col items-center text-center px-3 py-3.5 ${TONES[CYCLE_TONES[index % 3]].card} ${index === 1 ? 'rounded-[28px]' : 'rounded-[20px]'}`}
                 >
                   <MaterialSymbol
                     name={stat.icon}
                     filled
-                    size={20}
-                    className="text-[var(--md-sys-color-primary)] mb-1"
+                    size={22}
+                    className="m3-icon-bounce mb-1"
                   />
-                  <span className="m3-title-small text-[var(--md-sys-color-on-surface)]">
+                  <span className="m3-title-small font-semibold">
                     {stat.value}
                   </span>
-                  <span className="m3-label-medium text-[var(--md-sys-color-on-surface-variant)] mt-0.5">
+                  <span className="m3-label-medium opacity-80 mt-0.5">
                     {stat.label}
                   </span>
                 </div>
@@ -160,7 +167,8 @@ export function HomePage() {
       <section aria-labelledby="pillars-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-primary)]">
+            <span className="m3-label-medium inline-flex items-center gap-1.5 uppercase tracking-widest text-[var(--md-sys-color-primary)]">
+              <MaterialSymbol name="diamond" filled size={16} className="m3-icon-bounce" />
               {t.home.pillarsEyebrow}
             </span>
             <h2 id="pillars-heading" className="m3-headline-large mt-1">
@@ -177,18 +185,18 @@ export function HomePage() {
             <article
               key={pillar.id}
               style={{ animationDelay: `${index * 55}ms` }}
-              className="group m3-card m3-card-interactive m3-stagger-enter p-6 flex flex-col gap-4"
+              className={`group m3-tool-card m3-stagger-enter p-6 flex flex-col gap-4 rounded-[var(--m3-shape-xl)] ${getToneClasses(pillar.tone)}`}
             >
               <div
-                className={`m3-medallion m3-medallion-${pillar.medallionShape} ${getToneClasses(pillar.tone)}`}
+                className={`m3-medallion m3-medallion-${pillar.medallionShape} !h-14 !w-14 shadow-sm ${TONES[pillar.tone].medallion}`}
               >
-                <MaterialSymbol name={pillar.icon} filled size={26} />
+                <MaterialSymbol name={pillar.icon} filled size={28} className="m3-icon-bounce" />
               </div>
               <div className="flex flex-col gap-2">
-                <h3 className="m3-title-large text-[var(--md-sys-color-on-surface)]">
+                <h3 className="m3-title-large font-semibold">
                   {pillar.title}
                 </h3>
-                <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)]">
+                <p className="m3-body-medium opacity-85">
                   {pillar.description}
                 </p>
               </div>
@@ -201,7 +209,8 @@ export function HomePage() {
       <section aria-labelledby="skills-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-secondary)]">
+            <span className="m3-label-medium inline-flex items-center gap-1.5 uppercase tracking-widest text-[var(--md-sys-color-secondary)]">
+              <MaterialSymbol name="psychology" filled size={16} className="m3-icon-bounce" />
               {t.home.skillsEyebrow}
             </span>
             <h2 id="skills-heading" className="m3-headline-large mt-1">
@@ -227,8 +236,8 @@ export function HomePage() {
               className="m3-card m3-stagger-enter p-6 flex flex-col gap-4"
             >
               <div className="flex items-center gap-3">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-[var(--md-sys-color-surface-container)] text-[var(--md-sys-color-primary)]">
-                  <MaterialSymbol name={group.icon} filled size={22} />
+                <span className={`m3-medallion m3-medallion-${CYCLE_SHAPES[index % 4]} !h-12 !w-12 shrink-0 shadow-sm ${TONES[CYCLE_TONES[index % 3]].medallion}`}>
+                  <MaterialSymbol name={group.icon} filled size={24} />
                 </span>
                 <h3 className="m3-title-large text-[var(--md-sys-color-on-surface)]">
                   {group.group}
@@ -238,7 +247,7 @@ export function HomePage() {
                 {group.items.map((skill) => (
                   <span
                     key={skill}
-                    className="rounded-full bg-[var(--md-sys-color-surface-container-low)] border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_50%,transparent)] px-3 py-1.5 m3-label-medium text-[var(--md-sys-color-on-surface)]"
+                    className={`rounded-full px-3 py-1.5 m3-label-medium transition-transform duration-300 hover:-translate-y-0.5 ${TONES[CYCLE_TONES[index % 3]].card}`}
                   >
                     {skill}
                   </span>
@@ -253,7 +262,8 @@ export function HomePage() {
       <section aria-labelledby="projects-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-tertiary)]">
+            <span className="m3-label-medium inline-flex items-center gap-1.5 uppercase tracking-widest text-[var(--md-sys-color-tertiary)]">
+              <MaterialSymbol name="rocket_launch" filled size={16} className="m3-icon-bounce" />
               {t.home.projectsEyebrow}
             </span>
             <h2 id="projects-heading" className="m3-headline-large mt-1">
@@ -281,7 +291,7 @@ export function HomePage() {
               <div className="flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-3">
                   <div
-                    className={`inline-flex h-12 w-12 items-center justify-center rounded-[16px] ${getToneClasses(project.accent)} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
+                    className={`m3-medallion m3-medallion-${CYCLE_SHAPES[(index + 1) % 4]} !h-12 !w-12 shadow-sm ${TONES[project.accent].medallion} transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6`}
                   >
                     <MaterialSymbol name={project.icon} filled size={24} />
                   </div>
@@ -409,10 +419,12 @@ export function HomePage() {
 
       {/* 6. Expressive Contact Callout Banner */}
       <section className="m3-reveal relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[var(--md-sys-color-primary-container)] via-[var(--md-sys-color-secondary-container)] to-[var(--md-sys-color-tertiary-container)] p-8 sm:p-12">
-        <CloverShape className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 text-[var(--md-sys-color-on-primary-container)] opacity-10" />
+        <CloverShape className="m3-float pointer-events-none absolute -right-12 -top-12 h-56 w-56 text-[var(--md-sys-color-on-primary-container)] opacity-10" />
+        <CookieShape className="m3-spin-slow pointer-events-none absolute -bottom-10 right-[22%] hidden h-28 w-28 text-[var(--md-sys-color-on-primary-container)] opacity-10 sm:block" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-on-primary-container)] opacity-85">
+            <span className="m3-label-medium inline-flex items-center gap-1.5 uppercase tracking-widest text-[var(--md-sys-color-on-primary-container)] opacity-85">
+              <MaterialSymbol name="waving_hand" filled size={16} className="m3-icon-bounce" />
               {t.home.ctaEyebrow}
             </span>
             <h2 className="m3-display-small text-[var(--md-sys-color-on-primary-container)] mt-2">
@@ -423,7 +435,8 @@ export function HomePage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
-            <Link to="/contact" className="m3-btn-filled group">
+            <Link to="/contact" className="m3-btn-filled group !min-h-[56px] !px-8">
+              <MaterialSymbol name="mail" filled size={20} />
               <span>{t.home.ctaButton}</span>
               <MaterialSymbol name="arrow_forward" size={19} className="m3-arrow-glide" />
             </Link>

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { searchPostSlugs } from '../data/search';
-import { BLOG_CATEGORIES, BLOG_PAGE_SIZE, BLOG_POSTS, type BlogPost } from '../data/posts';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
+import { searchPostSlugs } from '../data/search/search';
+import { BLOG_CATEGORIES, BLOG_PAGE_SIZE, BLOG_POSTS, type BlogPost } from '../data/posts/posts';
+import { useAppDispatch, useAppSelector } from '../core/store/hooks';
 import {
   loadMorePosts,
   resetBlogFilters,
@@ -10,12 +10,12 @@ import {
   setSelectedCategory,
   toggleBookmark,
   toggleBookmarkedOnly,
-} from '../store/slices/blogSlice';
-import { showSnackbar } from '../store/slices/uiSlice';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { CoverArtShape, SoftBurstShape } from '../components/ExpressiveShapes';
-import { MaterialSymbol } from '../components/MaterialSymbol';
+} from '../core/store/slices/blogSlice';
+import { showSnackbar } from '../core/store/slices/uiSlice';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { CoverArtShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
 
 function getCoverToneClasses(tone: BlogPost['coverTone']) {
   switch (tone) {

@@ -1,10 +1,10 @@
 # MedGemma 2 (health education tool)
 
-`/tools/medgemma` runs [MedGemma 2](https://huggingface.co/google/medgemma-2-E4B-it) E4B (Google's clinical and healthcare model, Gemma 4 based, text and medical images) on the visitor's device through LiteRT-LM and WebGPU.
+`/tools/health-education-assistant` (formerly `/tools/medgemma`, which redirects) runs [MedGemma 2](https://huggingface.co/google/medgemma-2-E4B-it) E4B (Google's clinical and healthcare model, Gemma 4 based, text and medical images) on the visitor's device through LiteRT-LM and WebGPU.
 
 ## Safety
 
-- It is an **educational demo, not medical advice**. A permanent warning banner sits above the tool, and the system prompt (`src/data/medgemma.json`, EN and FR) forbids diagnoses, medicine or dose changes and "ruled out" statements, and sends possible emergencies to the local emergency number.
+- It is an **educational demo, not medical advice**. A permanent warning banner sits above the tool, and the system prompt (`src/data/tools/medgemma.json`, EN and FR) forbids diagnoses, medicine or dose changes and "ruled out" statements, and sends possible emergencies to the local emergency number.
 - The visitor must tick an acknowledgement before the model file can be chosen.
 - The model is under Google's Health AI Developer Foundations terms; the page links to the model page where they are shown.
 
@@ -16,11 +16,11 @@
 
 | File | Role |
 | --- | --- |
-| `src/medgemma/engine.ts` | LiteRT-LM wrapper (vision backend on GPU, up to 4 images) and the `window.__MEDGEMMA_ENGINE__` test seam |
-| `src/medgemma/controller.ts` | load, ask, stop, unload; one fresh conversation per question with the last 3 turns as text history |
-| `src/store/slices/medgemmaSlice.ts` | status, messages, error |
+| `src/features/medgemma/engine.ts` | LiteRT-LM wrapper (vision backend on GPU, up to 4 images) and the `window.__MEDGEMMA_ENGINE__` test seam |
+| `src/features/medgemma/controller.ts` | load, ask, stop, unload; one fresh conversation per question with the last 3 turns as text history |
+| `src/core/store/slices/medgemmaSlice.ts` | status, messages, error |
 | `src/pages/MedGemmaPage.tsx` | UI |
-| `src/data/medgemma.json` | model file name, repo URL, limits, prompts |
+| `src/data/tools/medgemma.json` | model file name, repo URL, limits, prompts |
 
 ## Tests
 

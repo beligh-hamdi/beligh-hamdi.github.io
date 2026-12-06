@@ -11,13 +11,17 @@ This site is a bilingual (English / French) Progressive Web App built with React
 - [Tools](https://beligh-hamdi.github.io/tools/): Small browser tools that run on your device.
 - [Site assistant](https://beligh-hamdi.github.io/tools/assistant/): The on-device Gemma 4 assistant (LiteRT-LM, WebGPU) on a full page. It answers from the blog, home and contact content; nothing leaves the device.
 - [Semantic search](https://beligh-hamdi.github.io/tools/semantic-search/): On-device search over the blog and profile by meaning. EmbeddingGemma 2 (LiteRT-LM, WebGPU) embeds every passage in the browser; hybrid ranking with MiniSearch; optional image search. Nothing is uploaded.
-- [MedGemma 2](https://beligh-hamdi.github.io/tools/medgemma/): Health-education Q&A and medical image explanations with Google's MedGemma 2 on the visitor's device (LiteRT-LM, WebGPU). The model file is loaded from disk because the repository is gated. Educational only, not medical advice.
+- [Health education assistant (MedGemma 2)](https://beligh-hamdi.github.io/tools/health-education-assistant/): Health-education Q&A and medical image explanations with Google's MedGemma 2 on the visitor's device (LiteRT-LM, WebGPU). The model file is loaded from disk because the repository is gated. Educational only, not medical advice.
+- [Judge and decisions (Laya)](https://beligh-hamdi.github.io/tools/judge/): Laya, a small multilingual decision model (Apache-2.0, ONNX int8) running in the browser with WebAssembly. Give it a text and typed questions (pick one, score, yes/no); each answer comes with a confidence and a send-to-a-person gate. Nothing is uploaded.
+- [About me](https://beligh-hamdi.github.io/about/): Resume as cards and a timeline: core competencies, experience at Intact, TEKsystems, R3D, ITIZEN and Influans, earlier roles, education and languages.
 - [Contact](https://beligh-hamdi.github.io/contact/): Direct email (`beligh.hamdi@gmail.com`), LinkedIn, GitHub, Medium, and X/Twitter.
 
 ## Resume
 
 - [Resume (Markdown, plain text)](https://beligh-hamdi.github.io/data/Beligh-HAMDI-Senior-Java-Spring-Back-End-Engineer-Resume.md): Senior Java / Spring Back-End Engineer resume: skills, experience at Intact, TEKsystems, Alithya, ITIZEN and Influans, education and languages.
 - [Resume (PDF)](https://beligh-hamdi.github.io/data/Beligh-HAMDI-Senior-Java-Spring-Back-End-Engineer-Resume.pdf): The same resume as a PDF.
+- [LinkedIn profile (Markdown, English)](https://beligh-hamdi.github.io/data/linkedin-profile-beligh-en.md): Headline, summary, skills, certifications, experience and education from the LinkedIn profile.
+- [LinkedIn profile (Markdown, French)](https://beligh-hamdi.github.io/data/linkedin-profile-beligh-fr.md): Même profil LinkedIn en français.
 
 ## Published Articles
 

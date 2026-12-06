@@ -22,23 +22,29 @@ const installMockEngine = (page: Page) =>
 test.describe('medgemma', () => {
   test('is listed on the Tools page and links to the tool', async ({ page }) => {
     await page.goto('/tools');
-    await page.getByRole('link', { name: 'Open MedGemma 2' }).click();
-    await expect(page).toHaveURL(/\/tools\/medgemma$/);
-    await expect(page.getByRole('heading', { level: 1, name: 'MedGemma 2' })).toBeVisible();
+    await page.getByRole('link', { name: 'Open Health education assistant' }).click();
+    await expect(page).toHaveURL(/\/tools\/health-education-assistant$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Health education assistant' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Not medical advice' })).toBeVisible();
+  });
+
+  test('the old /tools/medgemma address redirects to the health education assistant', async ({ page }) => {
+    await page.goto('/tools/medgemma');
+    await expect(page).toHaveURL(/\/tools\/health-education-assistant$/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Health education assistant' })).toBeVisible();
   });
 
   test('says so when the browser has no WebGPU', async ({ page }) => {
     await page.addInitScript(() => {
       Object.defineProperty(Navigator.prototype, 'gpu', { value: undefined, configurable: true });
     });
-    await page.goto('/tools/medgemma');
+    await page.goto('/tools/health-education-assistant');
     await expect(page.getByText('MedGemma needs a browser with WebGPU')).toBeVisible();
   });
 
   test('requires the acknowledgement before the model file can be chosen', async ({ page }) => {
     await installMockEngine(page);
-    await page.goto('/tools/medgemma');
+    await page.goto('/tools/health-education-assistant');
     await expect(page.locator('input[type="file"][accept=".litertlm"]')).toBeDisabled();
     await page.getByRole('checkbox').check();
     await expect(page.locator('input[type="file"][accept=".litertlm"]')).toBeEnabled();
@@ -50,7 +56,7 @@ test.describe('medgemma', () => {
 
   test('loads a model file, answers a question and sends attached pictures', async ({ page }) => {
     await installMockEngine(page);
-    await page.goto('/tools/medgemma');
+    await page.goto('/tools/health-education-assistant');
     await page.getByRole('checkbox').check();
     await page.locator('input[type="file"][accept=".litertlm"]').setInputFiles({
       name: 'medgemma-2-e4b-it.litertlm',
@@ -86,7 +92,7 @@ test.describe('medgemma', () => {
     await page.addInitScript(() => {
       Object.defineProperty(Navigator.prototype, 'gpu', { value: {}, configurable: true });
     });
-    await page.goto('/tools/medgemma');
+    await page.goto('/tools/health-education-assistant');
     await page.getByRole('checkbox').check();
     await page.locator('input[type="file"][accept=".litertlm"]').setInputFiles({ name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('x') });
     await expect(page.getByRole('alert')).toContainText('not a .litertlm model file');
@@ -95,7 +101,7 @@ test.describe('medgemma', () => {
   test('is available in French', async ({ page }) => {
     await installMockEngine(page);
     await page.addInitScript(() => localStorage.setItem('beligh-lang', 'fr'));
-    await page.goto('/tools/medgemma');
+    await page.goto('/tools/health-education-assistant');
     await expect(page.getByRole('heading', { name: 'Pas un avis médical' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Charger le modèle' })).toBeVisible();
   });
