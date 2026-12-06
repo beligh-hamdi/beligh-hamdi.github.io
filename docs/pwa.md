@@ -21,6 +21,10 @@ PWA capabilities are configured with `vite-plugin-pwa` (Workbox) in `vite.config
 - `src/shared/components/FullscreenToggle.tsx` adds a header full-screen switch (Fullscreen API), kept in sync with `fullscreenchange`; hidden where `document.fullscreenEnabled` is false.
 - Shows an M3 Snackbar when the app is installed (`appinstalled`) or when connectivity toggles (`offline` / `online`).
 
+## Updates after a deploy
+
+`src/core/pwa/registerServiceWorker.ts` registers the worker (`injectRegister: false`, `registerType: 'autoUpdate'`). A new build gets a new precache manifest, so the browser installs the new worker, which takes over at once (`skipWaiting`, `clientsClaim`) and deletes the old build's caches (`cleanupOutdatedCaches`); the page then reloads once so it runs the new code. An open tab or installed app checks for a new version on load, when it becomes visible again, when the connection returns and every 15 minutes. Reloading interrupts a running chat or model download, which is the price of always running the latest version.
+
 ## Caching Strategy
 
 - **Precache**: App shell assets (`js`, `css`, `html`, `svg`, `png`, `json`, `txt`, `xml`) via Workbox `autoUpdate`.

@@ -312,6 +312,7 @@
       "post": "Article",
       "home": "Home",
       "contact": "Contact",
+      "about": "About",
       "resume": "Resume",
       "linkedin": "LinkedIn"
     },
@@ -544,7 +545,7 @@
   },
   "about": {
     "badge": "About me",
-    "title": "Ten years of building reliable software.",
+    "title": "More than ten years of building reliable software.",
     "subtitle": "My resume as cards and a timeline: what I do best, where I have worked and what I studied.",
     "resumeMarkdown": "Read the resume (Markdown)",
     "summaryTitle": "In a few words",

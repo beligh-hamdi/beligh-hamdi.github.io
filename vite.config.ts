@@ -27,7 +27,9 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
+      // The app registers the worker itself (src/main.tsx) so it can check for new versions and reload.
       registerType: 'autoUpdate',
+      injectRegister: false,
       includeAssets: [
         'favicon.svg',
         'favicon.ico',
@@ -95,6 +97,10 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,txt,xml}'],
         // Do not precache the assistant runtime: most visitors never use it.
         globIgnores: ['assets/litert-*.js', 'assets/ort-*.js'],
+        // A new worker takes over at once and drops the caches of the old build.
+        skipWaiting: true,
+        clientsClaim: true,
+        cleanupOutdatedCaches: true,
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/(robots\.txt|llms\.txt|sitemap\.xml)/],
         runtimeCaching: [

@@ -62,6 +62,8 @@ export interface SpokenLanguage extends Look {
 
 export interface About {
   summary: string;
+  /** Extra words the search index adds to every passage of the page. */
+  keywords: string;
   highlights: Highlight[];
   competencies: Competency[];
   jobs: Job[];
@@ -76,7 +78,7 @@ interface Raw extends Look {
 }
 
 const data = aboutData as unknown as {
-  localized: Localized<{ summary: string; highlights: Highlight[] }>;
+  localized: Localized<{ summary: string; keywords: string; highlights: Highlight[] }>;
   competencies: (Raw & { localized: Localized<{ title: string }>; skills: string[] })[];
   jobs: (Raw & { start: string; end: string | null; stack: string[]; localized: Localized<{ role: string; company: string; location: string; bullets: string[] }> })[];
   earlier: (Raw & { start: string; end: string; localized: Localized<{ role: string; company: string; location: string; summary: string }> })[];
@@ -89,6 +91,7 @@ export function getAbout(language: LanguageCode): About {
   const look = ({ icon, tone, shape }: Look): Look => ({ icon, tone, shape });
   return {
     summary: data.localized[language].summary,
+    keywords: data.localized[language].keywords,
     highlights: data.localized[language].highlights,
     competencies: data.competencies.map((c) => ({ ...look(c), id: c.id, title: c.localized[language].title, skills: c.skills })),
     jobs: data.jobs.map((j) => ({ ...look(j), id: j.id, start: j.start, end: j.end, stack: j.stack, ...j.localized[language] })),

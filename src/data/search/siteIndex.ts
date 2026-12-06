@@ -6,11 +6,12 @@ import { getMessages, type LanguageCode } from '../i18n';
 import { ASSISTANT_RETRIEVAL, getStopWords } from '../tools/assistant';
 import { RESUME, RESUME_SECTIONS } from '../core/resume';
 import { LINKEDIN, getLinkedInSections } from './linkedin';
+import { getAbout } from '../core/about';
 
 /** A passage of site content (an article, the home page or the contact page) the assistant can quote. */
 export interface SiteChunk {
   id: string;
-  kind: 'post' | 'home' | 'contact' | 'resume' | 'linkedin';
+  kind: 'post' | 'home' | 'contact' | 'about' | 'resume' | 'linkedin';
   title: string;
   /** Site path such as /contact or /blog/<slug>, or the file path of the resume PDF. */
   url: string;
@@ -119,6 +120,35 @@ function linkedinChunks(language: LanguageCode): SiteChunk[] {
   );
 }
 
+/** The About page (resume as cards and a timeline): summary, competencies, every job, earlier roles, education and languages. */
+function aboutChunks(language: LanguageCode): SiteChunk[] {
+  const t = getMessages(language);
+  const about = getAbout(language);
+  const month = (value: string) => new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric' }).format(new Date(Number(value.slice(0, 4)), Number(value.slice(5, 7)) - 1, 15));
+  const chunk = (id: string, text: string, title = t.nav.about): SiteChunk => ({
+    id: `about#${id}`, kind: 'about', title, url: '/about', text, extra: about.keywords,
+  });
+  // Long passages (a job with its bullets and stack) are cut like articles, so none exceeds the chunk size.
+  const split = (chunks: SiteChunk[]): SiteChunk[] =>
+    chunks.flatMap((c) => splitText(c.text, ASSISTANT_RETRIEVAL.maxChunkChars).map((text, i) => ({ ...c, id: `${c.id}-${i}`, text })));
+  return split([
+    { ...chunk('intro', `${t.about.title} ${about.summary} ${about.highlights.map((h) => `${h.value} ${h.label}`).join('. ')}.`), pinned: true },
+    ...about.competencies.map((c) => chunk(`competency-${c.id}`, `${c.title}: ${c.skills.join(', ')}`)),
+    ...about.jobs.map((job) =>
+      chunk(
+        `job-${job.id}`,
+        `${job.role}, ${job.company}, ${job.location} (${month(job.start)} - ${job.end ? month(job.end) : t.about.present}). ${job.bullets.join(' ')} ${t.about.stackLabel}: ${job.stack.join(', ')}`,
+        `${t.nav.about}: ${job.company}`,
+      ),
+    ),
+    ...about.earlier.map((role) =>
+      chunk(`earlier-${role.id}`, `${role.role}, ${role.company}, ${role.location} (${month(role.start)} - ${month(role.end)}). ${role.summary}`, `${t.nav.about}: ${role.company}`),
+    ),
+    ...about.education.map((item) => chunk(`education-${item.id}`, `${item.title}, ${item.school}, ${item.location} (${month(item.end)})`, `${t.nav.about}: ${t.about.educationTitle}`)),
+    chunk('languages', `${t.about.languagesTitle}: ${about.languages.map((l) => `${l.name} (${l.levelLabel})`).join(', ')}`, `${t.nav.about}: ${t.about.languagesTitle}`),
+  ]);
+}
+
 interface LanguageIndex {
   search: MiniSearch<SiteChunk>;
   chunks: SiteChunk[];
@@ -134,7 +164,7 @@ function getIndex(language: LanguageCode): LanguageIndex {
     const normalized = normalizeTerm(term);
     return stop.has(normalized) || stop.has(term.toLowerCase()) ? null : normalized;
   };
-  const chunks = [...pageChunks(language), ...postChunks(), ...resumeChunks(language), ...linkedinChunks(language)];
+  const chunks = [...pageChunks(language), ...aboutChunks(language), ...postChunks(), ...resumeChunks(language), ...linkedinChunks(language)];
   const search = new MiniSearch<SiteChunk>({
     idField: 'id',
     fields: ['title', 'text', 'extra'],

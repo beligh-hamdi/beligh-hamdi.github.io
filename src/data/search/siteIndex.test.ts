@@ -62,10 +62,18 @@ describe('searchSite', () => {
 });
 
 describe('linkedin chunks', () => {
+  it('indexes the about page in both languages, with its keywords', () => {
+    const en = rankSiteChunks('Intact tech lead timeline', 'en').find((chunk) => chunk.kind === 'about');
+    expect(en?.url).toBe('/about');
+    const fr = rankSiteChunks('parcours chronologie diplôme ESPRIT', 'fr').find((chunk) => chunk.kind === 'about');
+    expect(fr?.url).toBe('/about');
+    expect(rankSiteChunks('ITIZEN SFR SNCF', 'en').some((chunk) => chunk.kind === 'about' && /ITIZEN/.test(chunk.text))).toBe(true);
+  });
+
   it('has a badge label for every kind in both languages', async () => {
     const { getMessages } = await import('../i18n');
     for (const language of ['en', 'fr'] as const) {
-      for (const kind of ['post', 'home', 'contact', 'resume', 'linkedin']) {
+      for (const kind of ['post', 'home', 'contact', 'about', 'resume', 'linkedin']) {
         expect((getMessages(language).semantic.kinds as Record<string, string>)[kind]).toBeTruthy();
       }
     }
@@ -106,7 +114,15 @@ describe('resume chunks', () => {
   });
 
   it('are found by French resume words', () => {
-    expect(searchSite('Quelle est son expérience professionnelle ?', 'fr').some((chunk) => chunk.kind === 'resume')).toBe(true);
+    // The About page carries the same career content as the resume, so either may answer.
+    expect(searchSite('Quelle est son expérience professionnelle ?', 'fr').some((chunk) => chunk.kind === 'resume' || chunk.kind === 'about')).toBe(true);
+    expect(rankSiteChunks('Quelle est son expérience professionnelle ?', 'fr').some((chunk) => chunk.kind === 'resume')).toBe(true);
+  });
+
+  it('still cite the resume in a limited answer when the About page matches too', () => {
+    for (const [query, language] of [['What did Beligh do at Intact with Java, Kafka and OpenShift?', 'en'], ['Quelle est son expérience professionnelle ?', 'fr']] as const) {
+      expect(searchSite(query, language).some((chunk) => chunk.kind === 'resume')).toBe(true);
+    }
   });
 
   it('are titled in French in the French index', () => {

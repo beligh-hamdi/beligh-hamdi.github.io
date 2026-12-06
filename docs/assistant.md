@@ -12,7 +12,7 @@ A floating **Site assistant** answers questions about the blog, the home page an
 
 ## Knowledge
 
-`src/data/search/siteIndex.ts` builds a MiniSearch index per language from:
+`src/data/search/siteIndex.ts` builds a MiniSearch index per language from (the About page, `src/data/core/about.json`, is indexed with its own keywords; one passage per job, competency, education entry and the language list):
 
 - published blog articles (split into passages; posts dated in the future are excluded),
 - the home page (profile, stats, pillars, skills, projects) from `profile.json`,

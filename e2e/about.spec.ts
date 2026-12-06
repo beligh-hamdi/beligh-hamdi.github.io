@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.describe('about page', () => {
   test('shows the resume as cards and a timeline', async ({ page }) => {
     await page.goto('/about');
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('reliable software');
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('More than ten years');
     await expect(page.getByRole('heading', { name: 'Experience timeline' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Senior Lead Developer / Tech Lead' })).toBeVisible();
     await expect(page.getByText('Current role')).toBeVisible();

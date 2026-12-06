@@ -312,6 +312,7 @@
       "post": "Article",
       "home": "Accueil",
       "contact": "Contact",
+      "about": "À propos",
       "resume": "CV",
       "linkedin": "LinkedIn"
     },
@@ -544,7 +545,7 @@
   },
   "about": {
     "badge": "À propos",
-    "title": "Dix ans à construire des logiciels fiables.",
+    "title": "Plus de dix ans à construire des logiciels fiables.",
     "subtitle": "Mon CV en cartes et en frise chronologique : ce que je fais de mieux, où j'ai travaillé et ce que j'ai étudié.",
     "resumeMarkdown": "Lire le CV (Markdown)",
     "summaryTitle": "En quelques mots",

@@ -18,7 +18,8 @@
           "value": "2",
           "label": "Languages"
         }
-      ]
+      ],
+      "keywords": "about me resume cv curriculum vitae career timeline experience work history employers skills competencies education degree languages Java Spring Boot back-end engineer tech lead Montreal bilingual"
     },
     "fr": {
       "summary": "Ingénieur back-end Java / Spring senior avec plus de 10 ans d'expérience dans la livraison d'architectures d'entreprise évolutives, d'API REST et de microservices. Je pilote la modernisation Java et Spring, j'automatise le CI/CD, j'optimise la JVM et je déploie des services conteneurisés sur OpenShift, avec un souci de code propre, de tests automatisés solides et de sécurité. J'utilise aussi des workflows assistés par l'IA pour aller plus vite. Bilingue (français / anglais).",
@@ -38,7 +39,8 @@
           "value": "2",
           "label": "Langues"
         }
-      ]
+      ],
+      "keywords": "à propos de moi cv curriculum vitae parcours chronologie expérience professionnelle historique employeurs compétences formation diplôme langues Java Spring Boot ingénieur back-end tech lead Montréal bilingue"
     }
   },
   "competencies": [
