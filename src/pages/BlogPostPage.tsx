@@ -234,6 +234,33 @@ export function BlogPostPage() {
                   ))}
                 </ul>
               );
+            case 'sources':
+              return (
+                <div
+                  key={index}
+                  className="mt-2 rounded-[20px] bg-[var(--md-sys-color-surface-container-low)] border border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_50%,transparent)] p-5 flex flex-col gap-2.5"
+                >
+                  <span className="m3-label-large text-[var(--md-sys-color-on-surface)] flex items-center gap-2">
+                    <MaterialSymbol name="link" size={18} className="text-[var(--md-sys-color-primary)]" />
+                    Sources &amp; References
+                  </span>
+                  <ul className="flex flex-col gap-2">
+                    {block.items.map((src, i) => (
+                      <li key={i}>
+                        <a
+                          href={src.url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1.5 m3-body-medium text-[var(--md-sys-color-primary)] hover:underline"
+                        >
+                          <span>{src.label}</span>
+                          <MaterialSymbol name="north_east" size={15} />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
           }
         })}
       </div>

@@ -61,11 +61,11 @@ export function BlogPage() {
                 <span>Beligh&apos;s Journal</span>
               </span>
               <h1 className="m3-display-medium mt-3 text-[var(--md-sys-color-on-surface)]">
-                Writing on engineering, React, and expressive UI.
+                Writing on AI, web frameworks, and modern engineering.
               </h1>
               <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)] mt-2.5">
-                Practical deep dives into Material Design 3 motion physics, frontend architecture,
-                and building resilient software.
+                Essays and field notes on Model Context Protocol (MCP), autonomous AI agents,
+                full-stack web architecture, and developer tooling.
               </p>
             </div>
 
@@ -90,7 +90,7 @@ export function BlogPage() {
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles, topics, or tags (e.g. spring, React, Tailwind)..."
+              placeholder="Search articles, topics, or tags (e.g. MCP, AI, agents, Astro)..."
               aria-label="Search blog articles"
               className="m3-input !rounded-full focus:!rounded-[16px] !pl-12 !pr-12 !bg-[var(--md-sys-color-surface-container-high)] focus:!bg-[var(--md-sys-color-surface-container-lowest)]"
             />

@@ -25,6 +25,9 @@ export const PALETTE_OPTIONS: PaletteOption[] = [
   { id: 'ocean', name: 'Ocean', swatch: '#005ac1', secondarySwatch: '#7b4997' },
 ];
 
+const THEME_STORAGE_KEY = 'beligh-theme';
+const PALETTE_STORAGE_KEY = 'beligh-palette';
+
 interface ThemeContextValue {
   mode: ThemeMode;
   toggleMode: () => void;
@@ -37,18 +40,20 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 function getInitialMode(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
   try {
-    const stored = localStorage.getItem('beligh-theme');
-    if (stored === 'light' || stored === 'dark') return stored;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    const stored = localStorage.getItem(THEME_STORAGE_KEY);
+    if (stored === 'dark' || stored === 'light') {
+      return stored;
+    }
   } catch {
-    return 'light';
+    // Ignore storage access failures
   }
+  return 'light';
 }
 
 function getInitialPalette(): PaletteId {
   if (typeof window === 'undefined') return 'indigo';
   try {
-    const stored = localStorage.getItem('beligh-palette') as PaletteId | null;
+    const stored = localStorage.getItem(PALETTE_STORAGE_KEY) as PaletteId | null;
     if (stored && PALETTE_OPTIONS.some((p) => p.id === stored)) {
       return stored;
     }
@@ -69,29 +74,31 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     } else {
       root.classList.remove('dark');
     }
-    try {
-      localStorage.setItem('beligh-theme', mode);
-    } catch {
-      // Ignore storage errors
-    }
   }, [mode]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.setAttribute('data-palette', palette);
-    try {
-      localStorage.setItem('beligh-palette', palette);
-    } catch {
-      // Ignore storage errors
-    }
+    document.documentElement.setAttribute('data-palette', palette);
   }, [palette]);
 
   const toggleMode = useCallback(() => {
-    setMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setMode((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, next);
+      } catch {
+        // Ignore storage errors
+      }
+      return next;
+    });
   }, []);
 
   const setPalette = useCallback((next: PaletteId) => {
     setPaletteState(next);
+    try {
+      localStorage.setItem(PALETTE_STORAGE_KEY, next);
+    } catch {
+      // Ignore storage errors
+    }
   }, []);
 
   const value = useMemo(

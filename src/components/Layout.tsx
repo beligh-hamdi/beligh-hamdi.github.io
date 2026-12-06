@@ -213,7 +213,16 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
 
             {/* Right Controls: Quick Links (desktop) + Dynamic Theme & Palette */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="hidden sm:inline-flex m3-btn-text !min-h-[44px]"
+              >
+                <MaterialSymbol name="work" size={18} />
+                <span>LinkedIn</span>
+              </a>
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
@@ -251,7 +260,7 @@ export function Layout({ children }: { children: ReactNode }) {
                   {PROFILE.fullName}
                 </p>
                 <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)] text-xs">
-                  Crafted with React, TypeScript &amp; Material Design 3 Expressive.
+                  {PROFILE.location} · Crafted with React, TypeScript &amp; M3 Expressive.
                 </p>
               </div>
             </div>
@@ -266,6 +275,15 @@ export function Layout({ children }: { children: ReactNode }) {
                   {item.label}
                 </Link>
               ))}
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="m3-btn-text !min-h-[40px] !px-3.5"
+              >
+                LinkedIn
+                <MaterialSymbol name="north_east" size={16} />
+              </a>
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"

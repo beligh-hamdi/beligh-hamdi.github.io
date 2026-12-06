@@ -70,10 +70,19 @@ export function HomePage() {
                 <span>Get in Touch</span>
               </Link>
               <a
-                href={PROFILE.githubUrl}
+                href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="m3-btn-outlined group"
+              >
+                <span>LinkedIn</span>
+                <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="m3-btn-text group"
               >
                 <span>GitHub</span>
                 <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />

@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Beligh Hamdi — Software Engineer, Architecture & Design Systems. Explore projects, technical writing, and get in touch."
+      content="Beligh Hamdi — Lead Full-Stack Developer (Java, Spring, Angular & AI) in Montreal, Canada. Explore projects, technical writing, and get in touch."
     />
-    <title>Beligh Hamdi — Software Engineer &amp; Builder</title>
+    <title>Beligh Hamdi — Lead Full-Stack Developer</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -22,10 +22,12 @@
     <script>
       (function () {
         try {
+          // Default to light theme; only apply dark if explicitly saved in localStorage
           var storedTheme = localStorage.getItem('beligh-theme');
-          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (storedTheme === 'dark' || (!storedTheme && prefersDark)) {
+          if (storedTheme === 'dark') {
             document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
           }
           var storedPalette = localStorage.getItem('beligh-palette');
           if (storedPalette) {
