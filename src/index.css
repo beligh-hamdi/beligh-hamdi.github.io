@@ -1,0 +1,865 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Material Design 3 & M3 Expressive — Token Foundation
+   4 Vibrant Dynamic Color Palettes × Light & Dark Modes
+   ========================================================================== */
+
+:root,
+:root[data-palette="indigo"] {
+  /* Palette 1: Indigo Expressive (Light) */
+  --md-sys-color-primary: #4f46e5;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #dde0ff;
+  --md-sys-color-on-primary-container: #110b5e;
+  --md-sys-color-secondary: #5a528a;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #e4dfff;
+  --md-sys-color-on-secondary-container: #1b1347;
+  --md-sys-color-tertiary: #a62679;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffd6ec;
+  --md-sys-color-on-tertiary-container: #3e0029;
+  --md-sys-color-error: #ba1a1a;
+  --md-sys-color-on-error: #ffffff;
+  --md-sys-color-error-container: #ffdad6;
+  --md-sys-color-on-error-container: #410002;
+  --md-sys-color-surface: #fbf8ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f4f0fb;
+  --md-sys-color-surface-container: #ede8f7;
+  --md-sys-color-surface-container-high: #e6e0f2;
+  --md-sys-color-surface-container-highest: #dfd9ec;
+  --md-sys-color-on-surface: #191826;
+  --md-sys-color-on-surface-variant: #464459;
+  --md-sys-color-outline: #77748b;
+  --md-sys-color-outline-variant: #c7c3d9;
+  --md-sys-color-inverse-surface: #2e2d3c;
+  --md-sys-color-inverse-on-surface: #f2effb;
+  --md-sys-color-inverse-primary: #bec2ff;
+
+  /* M3 Expressive Typography */
+  --m3-font-display: "Bricolage Grotesque", "Roboto Flex", "Plus Jakarta Sans", system-ui, sans-serif;
+  --m3-font-body: "Plus Jakarta Sans", "Roboto", system-ui, sans-serif;
+  --m3-font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+
+  /* M3 Expressive Motion Physics — Spatial (bounce) vs Effects (critically damped, zero bounce) */
+  --m3-spring-spatial-fast: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+  --m3-spring-spatial-default: cubic-bezier(0.38, 1.21, 0.22, 1);
+  --m3-spring-spatial-slow: cubic-bezier(0.39, 1.29, 0.35, 0.98);
+  --m3-spring-effects-fast: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --m3-spring-effects-default: cubic-bezier(0.34, 0.8, 0.34, 1);
+  --m3-spring-effects-slow: cubic-bezier(0.34, 0.88, 0.34, 1);
+
+  --m3-duration-spatial-fast: 340ms;
+  --m3-duration-spatial-default: 490ms;
+  --m3-duration-spatial-slow: 640ms;
+  --m3-duration-effects-fast: 150ms;
+  --m3-duration-effects-default: 220ms;
+  --m3-duration-effects-slow: 320ms;
+
+  /* Expanded M3 Expressive Shape Scale */
+  --m3-shape-none: 0px;
+  --m3-shape-xs: 4px;
+  --m3-shape-sm: 8px;
+  --m3-shape-md: 12px;
+  --m3-shape-lg: 16px;
+  --m3-shape-lg-inc: 20px;
+  --m3-shape-xl: 28px;
+  --m3-shape-xl-inc: 32px;
+  --m3-shape-2xl: 48px;
+  --m3-shape-full: 9999px;
+}
+
+.dark,
+.dark[data-palette="indigo"] {
+  --md-sys-color-primary: #bec2ff;
+  --md-sys-color-on-primary: #1c137b;
+  --md-sys-color-primary-container: #3830a8;
+  --md-sys-color-on-primary-container: #e3e4ff;
+  --md-sys-color-secondary: #cbc2ff;
+  --md-sys-color-on-secondary: #2e255d;
+  --md-sys-color-secondary-container: #453c76;
+  --md-sys-color-on-secondary-container: #e8e2ff;
+  --md-sys-color-tertiary: #ffa9df;
+  --md-sys-color-on-tertiary: #5d0a43;
+  --md-sys-color-tertiary-container: #7c1f5d;
+  --md-sys-color-on-tertiary-container: #ffd8ee;
+  --md-sys-color-error: #ffb4ab;
+  --md-sys-color-on-error: #690005;
+  --md-sys-color-error-container: #93000a;
+  --md-sys-color-on-error-container: #ffdad6;
+  --md-sys-color-surface: #11111a;
+  --md-sys-color-surface-container-lowest: #0c0c14;
+  --md-sys-color-surface-container-low: #181924;
+  --md-sys-color-surface-container: #1f202d;
+  --md-sys-color-surface-container-high: #292a39;
+  --md-sys-color-surface-container-highest: #343546;
+  --md-sys-color-on-surface: #e7e5f2;
+  --md-sys-color-on-surface-variant: #c7c3d9;
+  --md-sys-color-outline: #918da6;
+  --md-sys-color-outline-variant: #464459;
+  --md-sys-color-inverse-surface: #e7e5f2;
+  --md-sys-color-inverse-on-surface: #2e2d3c;
+  --md-sys-color-inverse-primary: #4f46e5;
+}
+
+/* Palette 2: Botanical Emerald */
+:root[data-palette="emerald"] {
+  --md-sys-color-primary: #006c4c;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #89f8c7;
+  --md-sys-color-on-primary-container: #002114;
+  --md-sys-color-secondary: #4c6358;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #cee9da;
+  --md-sys-color-on-secondary-container: #092017;
+  --md-sys-color-tertiary: #9a4522;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #ffdbce;
+  --md-sys-color-on-tertiary-container: #380d00;
+  --md-sys-color-surface: #f5fbf6;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #eff5f0;
+  --md-sys-color-surface-container: #e9efe9;
+  --md-sys-color-surface-container-high: #e3eae4;
+  --md-sys-color-surface-container-highest: #dde4de;
+  --md-sys-color-on-surface: #171d1a;
+  --md-sys-color-on-surface-variant: #404944;
+  --md-sys-color-outline: #707973;
+  --md-sys-color-outline-variant: #bfc9c2;
+  --md-sys-color-inverse-surface: #2b322e;
+  --md-sys-color-inverse-on-surface: #ecf2ed;
+  --md-sys-color-inverse-primary: #6cdbac;
+}
+
+.dark[data-palette="emerald"] {
+  --md-sys-color-primary: #6cdbac;
+  --md-sys-color-on-primary: #003826;
+  --md-sys-color-primary-container: #005138;
+  --md-sys-color-on-primary-container: #89f8c7;
+  --md-sys-color-secondary: #b3ccbe;
+  --md-sys-color-on-secondary: #1e352b;
+  --md-sys-color-secondary-container: #354b41;
+  --md-sys-color-on-secondary-container: #cee9da;
+  --md-sys-color-tertiary: #ffb599;
+  --md-sys-color-on-tertiary: #5c1900;
+  --md-sys-color-tertiary-container: #7c2e0d;
+  --md-sys-color-on-tertiary-container: #ffdbce;
+  --md-sys-color-surface: #0f1512;
+  --md-sys-color-surface-container-lowest: #0a0f0d;
+  --md-sys-color-surface-container-low: #171d1a;
+  --md-sys-color-surface-container: #1b211e;
+  --md-sys-color-surface-container-high: #252b28;
+  --md-sys-color-surface-container-highest: #303633;
+  --md-sys-color-on-surface: #dee4df;
+  --md-sys-color-on-surface-variant: #bfc9c2;
+  --md-sys-color-outline: #89938c;
+  --md-sys-color-outline-variant: #404944;
+  --md-sys-color-inverse-surface: #dee4df;
+  --md-sys-color-inverse-on-surface: #2b322e;
+  --md-sys-color-inverse-primary: #006c4c;
+}
+
+/* Palette 3: Terracotta Sunset */
+:root[data-palette="terracotta"] {
+  --md-sys-color-primary: #b23b18;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #ffdbd0;
+  --md-sys-color-on-primary-container: #3a0b00;
+  --md-sys-color-secondary: #77574c;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #ffdbd0;
+  --md-sys-color-on-secondary-container: #2c150e;
+  --md-sys-color-tertiary: #006874;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #9eeffd;
+  --md-sys-color-on-tertiary-container: #001f24;
+  --md-sys-color-surface: #fff8f6;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #fef1ec;
+  --md-sys-color-surface-container: #f8ebe6;
+  --md-sys-color-surface-container-high: #f2e5e0;
+  --md-sys-color-surface-container-highest: #ece0db;
+  --md-sys-color-on-surface: #231917;
+  --md-sys-color-on-surface-variant: #53433f;
+  --md-sys-color-outline: #85736e;
+  --md-sys-color-outline-variant: #d8c2bc;
+  --md-sys-color-inverse-surface: #392e2b;
+  --md-sys-color-inverse-on-surface: #ffede8;
+  --md-sys-color-inverse-primary: #ffb59e;
+}
+
+.dark[data-palette="terracotta"] {
+  --md-sys-color-primary: #ffb59e;
+  --md-sys-color-on-primary: #601500;
+  --md-sys-color-primary-container: #8c2606;
+  --md-sys-color-on-primary-container: #ffdbd0;
+  --md-sys-color-secondary: #e7bdb0;
+  --md-sys-color-on-secondary: #442a21;
+  --md-sys-color-secondary-container: #5d4036;
+  --md-sys-color-on-secondary-container: #ffdbd0;
+  --md-sys-color-tertiary: #82d3e0;
+  --md-sys-color-on-tertiary: #00363d;
+  --md-sys-color-tertiary-container: #004f58;
+  --md-sys-color-on-tertiary-container: #9eeffd;
+  --md-sys-color-surface: #1a110f;
+  --md-sys-color-surface-container-lowest: #140c0a;
+  --md-sys-color-surface-container-low: #231917;
+  --md-sys-color-surface-container: #271d1b;
+  --md-sys-color-surface-container-high: #322825;
+  --md-sys-color-surface-container-highest: #3d322f;
+  --md-sys-color-on-surface: #f1dfda;
+  --md-sys-color-on-surface-variant: #d8c2bc;
+  --md-sys-color-outline: #a08c87;
+  --md-sys-color-outline-variant: #53433f;
+  --md-sys-color-inverse-surface: #f1dfda;
+  --md-sys-color-inverse-on-surface: #392e2b;
+  --md-sys-color-inverse-primary: #b23b18;
+}
+
+/* Palette 4: Oceanic Cobalt */
+:root[data-palette="ocean"] {
+  --md-sys-color-primary: #005ac1;
+  --md-sys-color-on-primary: #ffffff;
+  --md-sys-color-primary-container: #d8e2ff;
+  --md-sys-color-on-primary-container: #001a41;
+  --md-sys-color-secondary: #535e78;
+  --md-sys-color-on-secondary: #ffffff;
+  --md-sys-color-secondary-container: #d8e2ff;
+  --md-sys-color-on-secondary-container: #101b32;
+  --md-sys-color-tertiary: #7b4997;
+  --md-sys-color-on-tertiary: #ffffff;
+  --md-sys-color-tertiary-container: #f5d9ff;
+  --md-sys-color-on-tertiary-container: #30004a;
+  --md-sys-color-surface: #f9f9ff;
+  --md-sys-color-surface-container-lowest: #ffffff;
+  --md-sys-color-surface-container-low: #f2f3fc;
+  --md-sys-color-surface-container: #ecedf6;
+  --md-sys-color-surface-container-high: #e6e8f1;
+  --md-sys-color-surface-container-highest: #e0e2eb;
+  --md-sys-color-on-surface: #191b22;
+  --md-sys-color-on-surface-variant: #444752;
+  --md-sys-color-outline: #747783;
+  --md-sys-color-outline-variant: #c4c6d4;
+  --md-sys-color-inverse-surface: #2e3038;
+  --md-sys-color-inverse-on-surface: #f0f0f9;
+  --md-sys-color-inverse-primary: #adc6ff;
+}
+
+.dark[data-palette="ocean"] {
+  --md-sys-color-primary: #adc6ff;
+  --md-sys-color-on-primary: #002e69;
+  --md-sys-color-primary-container: #004494;
+  --md-sys-color-on-primary-container: #d8e2ff;
+  --md-sys-color-secondary: #bbc6e4;
+  --md-sys-color-on-secondary: #253048;
+  --md-sys-color-secondary-container: #3c475f;
+  --md-sys-color-on-secondary-container: #d8e2ff;
+  --md-sys-color-tertiary: #e6b4ff;
+  --md-sys-color-on-tertiary: #481865;
+  --md-sys-color-tertiary-container: #61317d;
+  --md-sys-color-on-tertiary-container: #f5d9ff;
+  --md-sys-color-surface: #11131a;
+  --md-sys-color-surface-container-lowest: #0c0e14;
+  --md-sys-color-surface-container-low: #191b22;
+  --md-sys-color-surface-container: #1d2027;
+  --md-sys-color-surface-container-high: #282a31;
+  --md-sys-color-surface-container-highest: #33353c;
+  --md-sys-color-on-surface: #e2e2eb;
+  --md-sys-color-on-surface-variant: #c4c6d4;
+  --md-sys-color-outline: #8e909e;
+  --md-sys-color-outline-variant: #444752;
+  --md-sys-color-inverse-surface: #e2e2eb;
+  --md-sys-color-inverse-on-surface: #2e3038;
+  --md-sys-color-inverse-primary: #005ac1;
+}
+
+@layer base {
+  html {
+    font-family: var(--m3-font-body);
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    transition:
+      background-color var(--m3-duration-effects-slow) var(--m3-spring-effects-slow),
+      color var(--m3-duration-effects-slow) var(--m3-spring-effects-slow);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--m3-font-display);
+  }
+
+  code,
+  pre {
+    font-family: var(--m3-font-mono);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   M3 Expressive Component Layer (Wrapped in @layer components for Tailwind v4)
+   ========================================================================== */
+@layer components {
+  /* Typography Scale (Zero-reflow Baseline & Emphasized) */
+  .m3-display-large {
+    font-family: var(--m3-font-display);
+    font-size: clamp(2.35rem, 5.2vw, 3.5625rem);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    font-weight: 700;
+  }
+  .m3-display-medium {
+    font-family: var(--m3-font-display);
+    font-size: clamp(2rem, 4vw, 2.8125rem);
+    line-height: 1.14;
+    letter-spacing: -0.018em;
+    font-weight: 700;
+  }
+  .m3-display-small {
+    font-family: var(--m3-font-display);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 700;
+  }
+  .m3-headline-large {
+    font-family: var(--m3-font-display);
+    font-size: clamp(1.625rem, 2.5vw, 2rem);
+    line-height: 1.25;
+    font-weight: 700;
+  }
+  .m3-headline-medium {
+    font-family: var(--m3-font-display);
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+    font-weight: 600;
+  }
+  .m3-headline-small {
+    font-family: var(--m3-font-display);
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 600;
+  }
+  .m3-title-large {
+    font-family: var(--m3-font-display);
+    font-size: 1.375rem;
+    line-height: 1.75rem;
+    font-weight: 600;
+  }
+  .m3-title-medium {
+    font-family: var(--m3-font-body);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    letter-spacing: 0.009em;
+    font-weight: 600;
+  }
+  .m3-title-small {
+    font-family: var(--m3-font-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.007em;
+    font-weight: 600;
+  }
+  .m3-body-large {
+    font-family: var(--m3-font-body);
+    font-size: 1.03rem;
+    line-height: 1.65;
+    font-weight: 400;
+  }
+  .m3-body-medium {
+    font-family: var(--m3-font-body);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    font-weight: 400;
+  }
+  .m3-label-large {
+    font-family: var(--m3-font-body);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    letter-spacing: 0.01em;
+    font-weight: 600;
+  }
+  .m3-label-medium {
+    font-family: var(--m3-font-body);
+    font-size: 0.75rem;
+    line-height: 1rem;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+
+  /* Surface Containers */
+  .m3-surface-hero {
+    background-color: var(--md-sys-color-surface-container-low);
+    border-radius: var(--m3-shape-xl-inc);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+    transition:
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      border-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+
+  .m3-card {
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-radius: var(--m3-shape-xl);
+    border: 1px solid color-mix(in srgb, var(--md-sys-color-outline-variant) 55%, transparent);
+    transition:
+      transform var(--m3-duration-spatial-default) var(--m3-spring-spatial-default),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      border-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      box-shadow var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+
+  .m3-card-interactive:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in srgb, var(--md-sys-color-primary) 42%, var(--md-sys-color-outline-variant));
+    box-shadow: 0 14px 30px -14px color-mix(in srgb, var(--md-sys-color-primary) 26%, transparent);
+  }
+
+  .m3-card-tonal {
+    background-color: var(--md-sys-color-surface-container);
+    border-radius: var(--m3-shape-lg-inc);
+    transition:
+      transform var(--m3-duration-spatial-default) var(--m3-spring-spatial-default),
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+
+  /* Shape-Morphing Expressive Buttons (Pill -> 12px Rounded Square on :active) */
+  .m3-btn-filled {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: var(--m3-shape-full);
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      box-shadow var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  .m3-btn-filled:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 92%, var(--md-sys-color-on-primary));
+    box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--md-sys-color-primary) 45%, transparent);
+  }
+  .m3-btn-filled:active {
+    transform: scale(0.94);
+    border-radius: var(--m3-shape-md);
+  }
+
+  .m3-btn-tonal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.5rem;
+    border-radius: var(--m3-shape-full);
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-btn-tonal:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-secondary-container) 90%,
+      var(--md-sys-color-on-secondary-container)
+    );
+  }
+  .m3-btn-tonal:active {
+    transform: scale(0.94);
+    border-radius: var(--m3-shape-md);
+  }
+
+  .m3-btn-outlined {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0 1.4rem;
+    border-radius: var(--m3-shape-full);
+    border: 1.5px solid var(--md-sys-color-outline);
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      border-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-btn-outlined:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+    border-color: var(--md-sys-color-primary);
+  }
+  .m3-btn-outlined:active {
+    transform: scale(0.94);
+    border-radius: var(--m3-shape-md);
+  }
+
+  .m3-btn-text {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: var(--m3-shape-full);
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-btn-text:hover {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  }
+  .m3-btn-text:active {
+    transform: scale(0.95);
+    border-radius: var(--m3-shape-md);
+  }
+
+  /* Icon Toggle Button (Circle -> 14px rounded-square when open/active) */
+  .m3-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--m3-shape-full);
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-icon-btn:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-surface-container-high) 88%,
+      var(--md-sys-color-primary)
+    );
+  }
+  .m3-icon-btn:active {
+    transform: scale(0.92);
+    border-radius: 14px;
+  }
+  .m3-icon-btn.is-toggled {
+    border-radius: 14px;
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  /* Shape-Morphing Filter Chip (Pill -> 12px Rounded Square when selected) */
+  .m3-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 42px;
+    padding: 0 1.05rem;
+    border-radius: var(--m3-shape-full);
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      border-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-chip:hover {
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-primary) 8%,
+      var(--md-sys-color-surface-container-lowest)
+    );
+    color: var(--md-sys-color-on-surface);
+  }
+  .m3-chip:active {
+    transform: scale(0.94);
+  }
+  .m3-chip.is-active {
+    border-radius: var(--m3-shape-md);
+    border-color: transparent;
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 700;
+  }
+
+  /* M3 Expressive Input (Soft 16px at rest -> Crisp 12px + Primary Halo on :focus) */
+  .m3-input {
+    width: 100%;
+    min-height: 52px;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--m3-shape-lg);
+    border: 1.5px solid var(--md-sys-color-outline-variant);
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--m3-font-body);
+    font-size: 0.95rem;
+    transition:
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      box-shadow var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-input::placeholder {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 75%, transparent);
+  }
+  .m3-input:focus {
+    outline: none;
+    border-radius: var(--m3-shape-md);
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-primary) 20%, transparent);
+  }
+  .m3-input.is-error {
+    border-color: var(--md-sys-color-error);
+    background-color: color-mix(in srgb, var(--md-sys-color-error-container) 28%, var(--md-sys-color-surface-container-lowest));
+  }
+  .m3-input.is-error:focus {
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--md-sys-color-error) 22%, transparent);
+  }
+
+  /* Contrasting Cycling Icon Medallions */
+  .m3-medallion {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    flex-shrink: 0;
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast);
+  }
+  .m3-medallion-squircle {
+    border-radius: 18px;
+  }
+  .m3-medallion-clover {
+    border-radius: 50% 18px 50% 18px;
+  }
+  .m3-medallion-arch {
+    border-radius: 28px 28px 12px 12px;
+  }
+  .m3-medallion-pill {
+    border-radius: var(--m3-shape-full);
+  }
+
+  .group:hover .m3-medallion-squircle {
+    transform: scale(1.12) rotate(-6deg);
+    border-radius: 50% 16px 50% 16px;
+  }
+  .group:hover .m3-medallion-clover {
+    transform: scale(1.12) rotate(6deg);
+    border-radius: 18px;
+  }
+  .group:hover .m3-medallion-arch {
+    transform: scale(1.12) rotate(-5deg);
+    border-radius: var(--m3-shape-full);
+  }
+  .group:hover .m3-medallion-pill {
+    transform: scale(1.12) rotate(6deg);
+    border-radius: 16px;
+  }
+
+  /* Material Symbols Variable Icon Animation */
+  .m3-symbol {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    user-select: none;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+    transition:
+      font-variation-settings var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast);
+  }
+  .dark .m3-symbol {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" -25, "opsz" 24;
+  }
+  .is-active .m3-symbol,
+  .m3-symbol.is-filled {
+    font-variation-settings: "FILL" 1, "wght" 500, "GRAD" 0, "opsz" 24;
+  }
+
+  /* Directional Arrow Glide */
+  .m3-arrow-glide {
+    transition: transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast);
+  }
+  .group:hover .m3-arrow-glide,
+  a:hover > .m3-arrow-glide,
+  button:hover > .m3-arrow-glide {
+    transform: translateX(4px);
+  }
+
+  /* Expressive Morphing Loading Indicator */
+  .m3-expressive-loader {
+    width: 22px;
+    height: 22px;
+    background: currentColor;
+    animation: m3-morph-loader 2.1s var(--m3-spring-spatial-default) infinite;
+  }
+
+  /* Staggered Entrance Reveal */
+  .m3-stagger-enter {
+    animation: m3-enter-up var(--m3-duration-spatial-default) var(--m3-spring-spatial-default) both;
+  }
+
+  /* Click Bounce for Navigation Icons */
+  .m3-icon-bounce {
+    animation: m3-nav-icon-bounce 460ms var(--m3-spring-spatial-fast);
+  }
+
+  /* M3 Snackbar (Inverse Surface) */
+  .m3-snackbar {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    border-radius: var(--m3-shape-lg);
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
+    animation: m3-snackbar-in var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast) both;
+  }
+}
+
+/* ==========================================================================
+   Keyframes & Reduced Motion (Outside @layer)
+   ========================================================================== */
+@keyframes m3-morph-loader {
+  0% {
+    border-radius: 50%;
+    transform: rotate(0deg) scale(0.92);
+  }
+  25% {
+    border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+    transform: rotate(90deg) scale(1.08);
+  }
+  50% {
+    border-radius: 6px;
+    transform: rotate(180deg) scale(0.95);
+  }
+  75% {
+    border-radius: 50% 6px 50% 6px;
+    transform: rotate(270deg) scale(1.08);
+  }
+  100% {
+    border-radius: 50%;
+    transform: rotate(360deg) scale(0.92);
+  }
+}
+
+@keyframes m3-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m3-nav-icon-bounce {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  35% {
+    transform: scale(1.24) rotate(-12deg);
+  }
+  68% {
+    transform: scale(0.94) rotate(7deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes m3-snackbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes m3-slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
