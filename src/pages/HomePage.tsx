@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { CraftPillar } from '../data/profile';
 import { BLOG_POSTS } from '../data/posts';
 import { useI18n } from '../hooks/useI18n';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import {
   CloverShape,
   CookieShape,
@@ -24,6 +25,7 @@ function getToneClasses(tone: CraftPillar['tone']) {
 
 export function HomePage() {
   const { t, format, profile } = useI18n();
+  useDocumentTitle();
   const latestPosts = BLOG_POSTS.slice(0, 3);
   const [avatarFailed, setAvatarFailed] = useState(false);
 
@@ -31,7 +33,7 @@ export function HomePage() {
     <div className="flex flex-col gap-12 sm:gap-16">
       {/* 1. Expressive Hero Surface */}
       <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 lg:p-14 m3-stagger-enter">
-        <SoftBurstShape className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 text-[var(--md-sys-color-primary-container)] opacity-60" />
+        <SoftBurstShape className="m3-float pointer-events-none absolute -top-24 -right-24 h-72 w-72 text-[var(--md-sys-color-primary-container)] opacity-60" />
         <CloverShape className="pointer-events-none absolute -bottom-24 -left-16 h-60 w-60 text-[var(--md-sys-color-tertiary-container)] opacity-45" />
 
         <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
@@ -155,7 +157,7 @@ export function HomePage() {
       </section>
 
       {/* 2. Core Craft Pillars */}
-      <section aria-labelledby="pillars-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="pillars-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-primary)]">
@@ -196,7 +198,7 @@ export function HomePage() {
       </section>
 
       {/* 3. Core Skills & Technologies */}
-      <section aria-labelledby="skills-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="skills-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-secondary)]">
@@ -248,7 +250,7 @@ export function HomePage() {
       </section>
 
       {/* 4. Featured Work Highlights */}
-      <section aria-labelledby="projects-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="projects-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-tertiary)]">
@@ -341,7 +343,7 @@ export function HomePage() {
       </section>
 
       {/* 5. Latest from the Blog Preview */}
-      <section aria-labelledby="latest-blog-heading" className="flex flex-col gap-6">
+      <section aria-labelledby="latest-blog-heading" className="flex flex-col gap-6 m3-reveal">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="m3-label-medium uppercase tracking-widest text-[var(--md-sys-color-primary)]">
@@ -406,7 +408,7 @@ export function HomePage() {
       </section>
 
       {/* 6. Expressive Contact Callout Banner */}
-      <section className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[var(--md-sys-color-primary-container)] via-[var(--md-sys-color-secondary-container)] to-[var(--md-sys-color-tertiary-container)] p-8 sm:p-12">
+      <section className="m3-reveal relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[var(--md-sys-color-primary-container)] via-[var(--md-sys-color-secondary-container)] to-[var(--md-sys-color-tertiary-container)] p-8 sm:p-12">
         <CloverShape className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 text-[var(--md-sys-color-on-primary-container)] opacity-10" />
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="max-w-2xl">

@@ -29,3 +29,18 @@ Design tokens and component primitives live in `src/index.css`.
 ## Tailwind CSS v4 Guardrail
 
 All custom `.m3-*` classes are placed inside `@layer components` so Tailwind utility overrides (`!min-h-[44px]`, `rounded-full`, responsive padding) always compose cleanly.
+
+## Motion utilities (M3 Expressive)
+
+All live in `@layer components` in `src/index.css`; keyframes sit outside the layer.
+
+| Class | Type | Use |
+| --- | --- | --- |
+| `m3-stagger-enter` | spatial spring | Entrance of cards and heroes |
+| `m3-page-enter` | spatial spring | Route change wrapper in `Layout` (uses `backwards` fill so fixed descendants stay viewport-anchored) |
+| `m3-menu-in` | spatial spring | Palette menu opening from its trigger corner |
+| `m3-icon-swap` | spatial spring | Theme / fullscreen icon swap; give the icon a `key` to replay |
+| `m3-float` | spatial, looping | Slow drift on decorative shapes |
+| `m3-reveal` | scroll-driven | Home sections reveal on scroll (`animation-timeline: view()`, progressive enhancement) |
+
+Scroll-driven and looping classes are explicitly disabled under `prefers-reduced-motion: reduce`, because a scroll timeline ignores the global `animation-duration` override.

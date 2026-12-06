@@ -5,6 +5,7 @@ import { store } from './store/store';
 import { useAppSelector } from './store/hooks';
 import { Layout } from './components/Layout';
 import { SnackbarHost } from './components/SnackbarHost';
+import { WebMcpTools } from './components/WebMcpTools';
 import { HomePage } from './pages/HomePage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
@@ -33,6 +34,7 @@ export function App() {
     <Provider store={store}>
       <DocumentPreferencesSync />
       <BrowserRouter>
+        <WebMcpTools />
         <Layout>
           <Routes>
             <Route path="/" element={<HomePage />} />

@@ -148,7 +148,7 @@ export function ThemeControls() {
             role="menu"
             aria-labelledby="palette-menu-title"
             onKeyDown={handleMenuKeyDown}
-            className="absolute right-0 mt-2.5 w-56 rounded-[24px] border border-[var(--md-sys-color-outline)] bg-[var(--md-sys-color-surface-container-high)] p-2.5 shadow-xl z-50 m3-stagger-enter"
+            className="absolute right-0 mt-2.5 w-56 rounded-[24px] border border-[var(--md-sys-color-outline)] bg-[var(--md-sys-color-surface-container-high)] p-2.5 shadow-xl z-50 m3-menu-in"
           >
             <div
               id="palette-menu-title"
@@ -205,10 +205,11 @@ export function ThemeControls() {
         className="m3-icon-btn"
       >
         <MaterialSymbol
+          key={themeMode}
           name={themeMode === 'dark' ? 'light_mode' : 'dark_mode'}
           filled
           size={22}
-          className="transition-transform"
+          className="m3-icon-swap"
         />
       </button>
     </div>

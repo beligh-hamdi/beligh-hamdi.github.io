@@ -5,6 +5,7 @@ import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { markArticleRead, toggleBookmark } from '../store/slices/blogSlice';
 import { showSnackbar } from '../store/slices/uiSlice';
 import { useI18n } from '../hooks/useI18n';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { CookieShape, CoverArtShape } from '../components/ExpressiveShapes';
 import { MaterialSymbol } from '../components/MaterialSymbol';
 
@@ -27,6 +28,7 @@ export function BlogPostPage() {
   const [readProgress, setReadProgress] = useState(0);
 
   const post = slug ? getPostBySlug(slug) : undefined;
+  useDocumentTitle(post?.title ?? t.nav.blog);
   const currentIndex = post ? BLOG_POSTS.findIndex((p) => p.slug === post.slug) : -1;
   const prevPost = currentIndex > 0 ? BLOG_POSTS[currentIndex - 1] : null;
   const nextPost =

@@ -12,6 +12,7 @@ import {
 } from '../store/slices/blogSlice';
 import { showSnackbar } from '../store/slices/uiSlice';
 import { useI18n } from '../hooks/useI18n';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { CoverArtShape, SoftBurstShape } from '../components/ExpressiveShapes';
 import { MaterialSymbol } from '../components/MaterialSymbol';
 
@@ -37,6 +38,7 @@ export function BlogPage() {
     readSlugs,
   } = useAppSelector((state) => state.blog);
   const { t, format } = useI18n();
+  useDocumentTitle(t.nav.blog);
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -108,7 +110,7 @@ export function BlogPage() {
     <div className="flex flex-col gap-8 sm:gap-10">
       {/* 1. Editorial Blog Header + Full-Pill Search + Morphing Chips */}
       <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 m3-stagger-enter">
-        <SoftBurstShape className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 text-[var(--md-sys-color-secondary-container)] opacity-60" />
+        <SoftBurstShape className="m3-float pointer-events-none absolute -right-20 -top-24 h-64 w-64 text-[var(--md-sys-color-secondary-container)] opacity-60" />
 
         <div className="relative z-10 flex flex-col gap-6">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

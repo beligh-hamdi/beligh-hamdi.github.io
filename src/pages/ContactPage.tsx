@@ -4,6 +4,7 @@ import { CONTACT_TOPIC_IDS, type ContactTopicId } from '../data/navigation';
 import { useAppDispatch } from '../store/hooks';
 import { showSnackbar } from '../store/slices/uiSlice';
 import { useI18n } from '../hooks/useI18n';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { CloverShape, SoftBurstShape } from '../components/ExpressiveShapes';
 import { MaterialSymbol } from '../components/MaterialSymbol';
 
@@ -16,6 +17,7 @@ interface FormErrors {
 export function ContactPage() {
   const dispatch = useAppDispatch();
   const { t, format, profile } = useI18n();
+  useDocumentTitle(t.nav.contact);
   const [topicId, setTopicId] = useState<ContactTopicId>(CONTACT_TOPIC_IDS[0]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

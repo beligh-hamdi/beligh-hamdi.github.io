@@ -1,8 +1,25 @@
 # robots.txt for https://beligh-hamdi.github.io
+# AI crawlers are configured intentionally: search/citation bots are separate from model-training bots.
+
+# --- Search & citation crawlers (appear in live AI answers) ---
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+
+# --- Model-training crawlers (currently allowed; change to "Disallow: /" to opt out) ---
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: CCBot
+Allow: /
+
+# --- Everyone else ---
 User-agent: *
 Allow: /
 
-# AI / LLM discovery
-# See https://beligh-hamdi.github.io/llms.txt
-
+# See https://beligh-hamdi.github.io/llms.txt (optional Markdown index)
 Sitemap: https://beligh-hamdi.github.io/sitemap.xml

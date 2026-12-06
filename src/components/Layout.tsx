@@ -274,7 +274,9 @@ export function Layout({ children }: { children: ReactNode }) {
           className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-28 lg:pb-14"
         >
           <PwaManager />
-          {children}
+          <div key={location.pathname} className="m3-page-enter">
+            {children}
+          </div>
         </main>
 
         <footer className="border-t border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_45%,transparent)] bg-[var(--md-sys-color-surface-container-low)] pb-28 lg:pb-10 pt-8">

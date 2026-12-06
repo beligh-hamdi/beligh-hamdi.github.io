@@ -7,349 +7,349 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog</loc>
+    <loc>https://beligh-hamdi.github.io/blog/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/contact</loc>
+    <loc>https://beligh-hamdi.github.io/contact/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/sonatype-2026-software-supply-chain-report</loc>
+    <loc>https://beligh-hamdi.github.io/blog/sonatype-2026-software-supply-chain-report/</loc>
     <lastmod>2026-01-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/opentelemetry-declarative-configuration-stable</loc>
+    <loc>https://beligh-hamdi.github.io/blog/opentelemetry-declarative-configuration-stable/</loc>
     <lastmod>2026-02-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/jdk-26-released-http3-aot-cache</loc>
+    <loc>https://beligh-hamdi.github.io/blog/jdk-26-released-http3-aot-cache/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/apache-kafka-4-2-queues-streams-dlq</loc>
+    <loc>https://beligh-hamdi.github.io/blog/apache-kafka-4-2-queues-streams-dlq/</loc>
     <lastmod>2026-03-27</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/sonatype-q1-2026-open-source-malware-index</loc>
+    <loc>https://beligh-hamdi.github.io/blog/sonatype-q1-2026-open-source-malware-index/</loc>
     <lastmod>2026-04-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/oracle-ai-database-26ai-whats-new</loc>
+    <loc>https://beligh-hamdi.github.io/blog/oracle-ai-database-26ai-whats-new/</loc>
     <lastmod>2026-05-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/mysql-9-7-lts-calendar-versioning</loc>
+    <loc>https://beligh-hamdi.github.io/blog/mysql-9-7-lts-calendar-versioning/</loc>
     <lastmod>2026-06-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/spring-security-7-mfa-oauth2-defaults</loc>
+    <loc>https://beligh-hamdi.github.io/blog/spring-security-7-mfa-oauth2-defaults/</loc>
     <lastmod>2026-07-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/liquibase-secure-5-2-agent-safe-governance</loc>
+    <loc>https://beligh-hamdi.github.io/blog/liquibase-secure-5-2-agent-safe-governance/</loc>
     <lastmod>2026-07-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/openshift-4-22-developers-kubernetes-1-35</loc>
+    <loc>https://beligh-hamdi.github.io/blog/openshift-4-22-developers-kubernetes-1-35/</loc>
     <lastmod>2026-07-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/dynatrace-intelligence-agentic-observability</loc>
+    <loc>https://beligh-hamdi.github.io/blog/dynatrace-intelligence-agentic-observability/</loc>
     <lastmod>2026-07-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/elasticsearch-9-5-columnar-mode-semantic-field</loc>
+    <loc>https://beligh-hamdi.github.io/blog/elasticsearch-9-5-columnar-mode-semantic-field/</loc>
     <lastmod>2026-08-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/docker-model-runner-gordon-vmm-2026</loc>
+    <loc>https://beligh-hamdi.github.io/blog/docker-model-runner-gordon-vmm-2026/</loc>
     <lastmod>2026-08-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/spring-91-cves-august-2026</loc>
+    <loc>https://beligh-hamdi.github.io/blog/spring-91-cves-august-2026/</loc>
     <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/kubernetes-1-37-garhwal-whats-new</loc>
+    <loc>https://beligh-hamdi.github.io/blog/kubernetes-1-37-garhwal-whats-new/</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/mcp-roadmap-august-2026-agent-identity</loc>
+    <loc>https://beligh-hamdi.github.io/blog/mcp-roadmap-august-2026-agent-identity/</loc>
     <lastmod>2026-09-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/jenkins-lts-2-568-spring-security-7</loc>
+    <loc>https://beligh-hamdi.github.io/blog/jenkins-lts-2-568-spring-security-7/</loc>
     <lastmod>2026-09-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/typescript-7-native-compiler-go</loc>
+    <loc>https://beligh-hamdi.github.io/blog/typescript-7-native-compiler-go/</loc>
     <lastmod>2026-09-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/kotlin-2-4-context-parameters-stable</loc>
+    <loc>https://beligh-hamdi.github.io/blog/kotlin-2-4-context-parameters-stable/</loc>
     <lastmod>2026-09-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/vite-8-rolldown-migration</loc>
+    <loc>https://beligh-hamdi.github.io/blog/vite-8-rolldown-migration/</loc>
     <lastmod>2026-09-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/java-ecosystem-september-2026-roundup</loc>
+    <loc>https://beligh-hamdi.github.io/blog/java-ecosystem-september-2026-roundup/</loc>
     <lastmod>2026-09-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/mongodb-9-atlas-infinite-agent-engine</loc>
+    <loc>https://beligh-hamdi.github.io/blog/mongodb-9-atlas-infinite-agent-engine/</loc>
     <lastmod>2026-09-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/openssh-10-6-compression-usernames</loc>
+    <loc>https://beligh-hamdi.github.io/blog/openssh-10-6-compression-usernames/</loc>
     <lastmod>2026-10-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/python-3-15-lazy-imports-frozendict</loc>
+    <loc>https://beligh-hamdi.github.io/blog/python-3-15-lazy-imports-frozendict/</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/deno-team-joins-cloudflare</loc>
+    <loc>https://beligh-hamdi.github.io/blog/deno-team-joins-cloudflare/</loc>
     <lastmod>2026-10-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/spring-boot-4-2-rc1-buildpacks-amqp</loc>
+    <loc>https://beligh-hamdi.github.io/blog/spring-boot-4-2-rc1-buildpacks-amqp/</loc>
     <lastmod>2026-10-23</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/github-copilot-fusion-generally-available</loc>
+    <loc>https://beligh-hamdi.github.io/blog/github-copilot-fusion-generally-available/</loc>
     <lastmod>2026-10-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/node-js-26-lts-lithium-temporal</loc>
+    <loc>https://beligh-hamdi.github.io/blog/node-js-26-lts-lithium-temporal/</loc>
     <lastmod>2026-10-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/frontier-ai-models-release-cadence-2026</loc>
+    <loc>https://beligh-hamdi.github.io/blog/frontier-ai-models-release-cadence-2026/</loc>
     <lastmod>2026-11-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/spring-boot-4-whats-new</loc>
+    <loc>https://beligh-hamdi.github.io/blog/spring-boot-4-whats-new/</loc>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/mcp-2026-07-28-stateless-spec</loc>
+    <loc>https://beligh-hamdi.github.io/blog/mcp-2026-07-28-stateless-spec/</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/rag-retrieval-rebuild-2026</loc>
+    <loc>https://beligh-hamdi.github.io/blog/rag-retrieval-rebuild-2026/</loc>
     <lastmod>2026-11-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/code-mode-mcp-tokens</loc>
+    <loc>https://beligh-hamdi.github.io/blog/code-mode-mcp-tokens/</loc>
     <lastmod>2026-11-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/java-25-lts-whats-new</loc>
+    <loc>https://beligh-hamdi.github.io/blog/java-25-lts-whats-new/</loc>
     <lastmod>2026-11-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/jdk-27-released</loc>
+    <loc>https://beligh-hamdi.github.io/blog/jdk-27-released/</loc>
     <lastmod>2026-11-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/angular-22-signal-forms-stable</loc>
+    <loc>https://beligh-hamdi.github.io/blog/angular-22-signal-forms-stable/</loc>
     <lastmod>2026-11-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/material-3-expressive-web</loc>
+    <loc>https://beligh-hamdi.github.io/blog/material-3-expressive-web/</loc>
     <lastmod>2026-11-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/react-compiler-tooling-2026</loc>
+    <loc>https://beligh-hamdi.github.io/blog/react-compiler-tooling-2026/</loc>
     <lastmod>2026-11-10</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/opentofu-1-13-terraform-fork</loc>
+    <loc>https://beligh-hamdi.github.io/blog/opentofu-1-13-terraform-fork/</loc>
     <lastmod>2026-11-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/github-actions-2026-updates</loc>
+    <loc>https://beligh-hamdi.github.io/blog/github-actions-2026-updates/</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/claude-code-2026-agents-review</loc>
+    <loc>https://beligh-hamdi.github.io/blog/claude-code-2026-agents-review/</loc>
     <lastmod>2026-11-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/ollama-2026-local-agents</loc>
+    <loc>https://beligh-hamdi.github.io/blog/ollama-2026-local-agents/</loc>
     <lastmod>2026-11-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/spring-ai-2-0-mcp-agent-skills</loc>
+    <loc>https://beligh-hamdi.github.io/blog/spring-ai-2-0-mcp-agent-skills/</loc>
     <lastmod>2026-11-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/jdk-28-jeps-valhalla-zgc-json</loc>
+    <loc>https://beligh-hamdi.github.io/blog/jdk-28-jeps-valhalla-zgc-json/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/project-leyden-aot-cache-startup</loc>
+    <loc>https://beligh-hamdi.github.io/blog/project-leyden-aot-cache-startup/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/openjdk-projects-2026-valhalla-babylon-loom-amber</loc>
+    <loc>https://beligh-hamdi.github.io/blog/openjdk-projects-2026-valhalla-babylon-loom-amber/</loc>
     <lastmod>2026-11-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/playwright-1-65-bun-webmcp-testing</loc>
+    <loc>https://beligh-hamdi.github.io/blog/playwright-1-65-bun-webmcp-testing/</loc>
     <lastmod>2026-11-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/postgresql-19-released-features</loc>
+    <loc>https://beligh-hamdi.github.io/blog/postgresql-19-released-features/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/hibernate-7-4-and-8-cr1-jakarta-ee-12</loc>
+    <loc>https://beligh-hamdi.github.io/blog/hibernate-7-4-and-8-cr1-jakarta-ee-12/</loc>
     <lastmod>2026-11-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/aws-late-november-2026-launches</loc>
+    <loc>https://beligh-hamdi.github.io/blog/aws-late-november-2026-launches/</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/aws-reinvent-2026-opening-week</loc>
+    <loc>https://beligh-hamdi.github.io/blog/aws-reinvent-2026-opening-week/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/github-actions-pull-request-target-blocked</loc>
+    <loc>https://beligh-hamdi.github.io/blog/github-actions-pull-request-target-blocked/</loc>
     <lastmod>2026-12-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/ollama-0-40-mlx-apple-silicon</loc>
+    <loc>https://beligh-hamdi.github.io/blog/ollama-0-40-mlx-apple-silicon/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/claude-code-2-1-336-enterprise-remote-control</loc>
+    <loc>https://beligh-hamdi.github.io/blog/claude-code-2-1-336-enterprise-remote-control/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/terraform-1-17-policy-provider-variables</loc>
+    <loc>https://beligh-hamdi.github.io/blog/terraform-1-17-policy-provider-variables/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://beligh-hamdi.github.io/blog/git-3-0-roadmap-sha256-reftable-rust</loc>
+    <loc>https://beligh-hamdi.github.io/blog/git-3-0-roadmap-sha256-reftable-rust/</loc>
     <lastmod>2026-12-06</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

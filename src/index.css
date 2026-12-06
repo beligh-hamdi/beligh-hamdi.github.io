@@ -335,6 +335,11 @@
   }
 }
 
+/* Pre-rendered HTML for crawlers / no-JS visitors; hidden when JavaScript runs (React replaces it). */
+html.js [data-prerendered] {
+  display: none;
+}
+
 /* ==========================================================================
    M3 Expressive Component Layer (Wrapped in @layer components for Tailwind v4)
    ========================================================================== */
@@ -814,6 +819,37 @@
     animation: m3-enter-up var(--m3-duration-spatial-default) var(--m3-spring-spatial-default) both;
   }
 
+  /* Route change: spatial spring slide-up + effects fade */
+  .m3-page-enter {
+    /* backwards (not both): no lingering transform, so fixed descendants stay viewport-anchored */
+    animation: m3-page-in var(--m3-duration-spatial-default) var(--m3-spring-spatial-default) backwards;
+  }
+
+  /* Menu / popover open: scale from the trigger corner */
+  .m3-menu-in {
+    transform-origin: top right;
+    animation: m3-menu-in var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast) both;
+  }
+
+  /* Icon swap (theme, fullscreen): re-mount with a key to replay */
+  .m3-icon-swap {
+    animation: m3-icon-swap 420ms var(--m3-spring-spatial-fast) both;
+  }
+
+  /* Decorative shapes drift slowly */
+  .m3-float {
+    animation: m3-float 9s ease-in-out infinite alternate;
+  }
+
+  /* Scroll-driven entrance (progressive enhancement, Chromium/Safari 26+) */
+  @supports (animation-timeline: view()) {
+    .m3-reveal {
+      animation: m3-reveal-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+
   /* Click Bounce for Navigation Icons */
   .m3-icon-bounce {
     animation: m3-nav-icon-bounce 460ms var(--m3-spring-spatial-fast);
@@ -892,6 +928,59 @@
   }
 }
 
+@keyframes m3-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes m3-menu-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes m3-icon-swap {
+  from {
+    opacity: 0;
+    transform: rotate(-90deg) scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+@keyframes m3-float {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(-10px, 14px) rotate(8deg);
+  }
+}
+
+@keyframes m3-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(32px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @keyframes m3-slow-spin {
   from {
     transform: rotate(0deg);
@@ -902,6 +991,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Scroll-linked and looping animations ignore duration, so switch them off */
+  .m3-reveal,
+  .m3-float {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {

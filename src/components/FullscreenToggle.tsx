@@ -47,7 +47,12 @@ export function FullscreenToggle() {
       title={label}
       className={`m3-icon-btn ${isFullscreen ? 'is-toggled' : ''}`}
     >
-      <MaterialSymbol name={isFullscreen ? 'fullscreen_exit' : 'fullscreen'} size={22} />
+      <MaterialSymbol
+        key={isFullscreen ? 'exit' : 'enter'}
+        name={isFullscreen ? 'fullscreen_exit' : 'fullscreen'}
+        size={22}
+        className="m3-icon-swap"
+      />
     </button>
   );
 }

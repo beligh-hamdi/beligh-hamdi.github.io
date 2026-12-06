@@ -44,6 +44,7 @@ npm run preview     # Local production preview
 - [Design System (M3 Expressive)](docs/design-system.md)
 - [Redux State Management](docs/redux.md)
 - [PWA & Offline Support](docs/pwa.md)
+- [WebMCP (agent tools)](docs/webmcp.md)
 - [Internationalization (EN / FR)](docs/i18n.md)
 - [SEO & AI Bots](docs/seo-and-bots.md)
 - [GitHub Pages Deployment](docs/deployment.md)
