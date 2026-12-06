@@ -1,0 +1,150 @@
+{
+  "tools": [
+    {
+      "name": "get_profile",
+      "title": "Get profile",
+      "description": "Returns Beligh Hamdi's public profile in the site's current language: name, role, headline, location, availability, stats, craft pillars, featured projects and social links.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_skills",
+      "title": "Get skills",
+      "description": "Returns the skill groups (for example Backend & Architecture, DevOps & Cloud, Security, AI & Agents) and their items. Optionally filter by a group name substring.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "group": {
+            "type": "string",
+            "description": "Optional case-insensitive substring of a skill group name, such as \"devops\"."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "list_blog_posts",
+      "title": "List blog posts",
+      "description": "Lists technical blog articles, newest first. Supports filtering by category and a free-text query over title, excerpt and tags, plus paging.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "description": "One of: AI, Web & Dev, Security, Engineering."
+          },
+          "query": {
+            "type": "string",
+            "description": "Free-text search, for example \"Spring Boot\" or \"kubernetes\"."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum articles to return (default 10)."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Number of matching articles to skip (default 0)."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "get_blog_post",
+      "title": "Get blog post",
+      "description": "Returns the full text of one blog article by slug (see list_blog_posts), including its sources.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "description": "Article slug, for example \"git-3-0-roadmap-sha256-reftable-rust\"."
+          }
+        },
+        "required": [
+          "slug"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "navigate_to",
+      "title": "Navigate",
+      "description": "Navigates the visitor to a page of the site: home, about (resume as cards and timeline), blog, tools, assistant (the full-page site assistant), semantic-search (the on-device semantic search tool), health-education-assistant (the on-device health-education assistant powered by MedGemma 2; medgemma is an alias), judge (Laya, the on-device decision model), contact, or a specific blog article when a slug is given.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "page": {
+            "type": "string",
+            "enum": [
+              "home",
+              "about",
+              "blog",
+              "tools",
+              "assistant",
+              "semantic-search",
+              "health-education-assistant",
+              "medgemma",
+              "judge",
+              "contact"
+            ]
+          },
+          "slug": {
+            "type": "string",
+            "description": "Optional blog article slug; opens that article and overrides page."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "set_preferences",
+      "title": "Set display preferences",
+      "description": "Changes the visitor's display preferences: light or dark theme and English or French language. Omitted fields are left unchanged.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "theme": {
+            "type": "string",
+            "enum": [
+              "light",
+              "dark"
+            ]
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "en",
+              "fr"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}

@@ -102,7 +102,7 @@ function renderBlocks(blocks: Block[], sourcesTitle: string): string {
 type UiText = Pick<ReturnType<typeof readUiText>, 'nav' | 'sourcesTitle' | 'primaryNavLabel'>;
 
 /** UI labels come from src/data/i18n/en.json (no hardcoded strings). */
-function readUiText(en: { nav: { home: string; blog: string; contact: string; primaryNavLabel: string }; blog: { sourcesTitle: string } }) {
+function readUiText(en: { nav: { home: string; about: string; blog: string; tools: string; contact: string; primaryNavLabel: string }; blog: { sourcesTitle: string } }) {
   return { nav: en.nav, sourcesTitle: en.blog.sourcesTitle, primaryNavLabel: en.nav.primaryNavLabel };
 }
 
@@ -110,7 +110,7 @@ const fill = (template: string, values: Record<string, string>) =>
   template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');
 
 const renderNav = (ui: UiText) =>
-  `<nav aria-label="${esc(ui.primaryNavLabel)}"><a href="/">${esc(ui.nav.home)}</a> <a href="/blog">${esc(ui.nav.blog)}</a> <a href="/contact">${esc(ui.nav.contact)}</a></nav>`;
+  `<nav aria-label="${esc(ui.primaryNavLabel)}"><a href="/">${esc(ui.nav.home)}</a> <a href="/about">${esc(ui.nav.about)}</a> <a href="/blog">${esc(ui.nav.blog)}</a> <a href="/tools">${esc(ui.nav.tools)}</a> <a href="/contact">${esc(ui.nav.contact)}</a></nav>`;
 
 function setMeta(html: string, attr: 'name' | 'property', key: string, content: string): string {
   const pattern = new RegExp(`<meta\\s+${attr}="${key}"\\s+content="[^"]*"\\s*/>`);
@@ -149,14 +149,26 @@ function renderPage(template: string, page: Page, profile: Profile, ui: UiText):
 
 export function prerenderRoutes(rootDir: string): void {
   const distDir = resolve(rootDir, 'dist');
+  const about = readJson<{
+    localized: { en: { summary: string } };
+    jobs: { start: string; end: string | null; localized: { en: { role: string; company: string; location: string; bullets: string[] } } }[];
+    education: { localized: { en: { title: string; school: string } } }[];
+  }>(resolve(rootDir, 'src/data/core/about.json'));
+  const toolList = readJson<{ tools: { id: string; to: string }[] }>(resolve(rootDir, 'src/data/tools/tools.json')).tools;
   const template = readFileSync(resolve(distDir, 'index.html'), 'utf8');
-  const profile = readJson<Profile>(resolve(rootDir, 'src/data/profile.json'));
+  const profile = readJson<Profile>(resolve(rootDir, 'src/data/core/profile.json'));
   const en = readJson<{
-    nav: { home: string; blog: string; contact: string; primaryNavLabel: string };
+    nav: { home: string; about: string; blog: string; tools: string; contact: string; primaryNavLabel: string };
+    about: { title: string; subtitle: string; timelineTitle: string; educationTitle: string };
     meta: { homeTitle: string; pageTitle: string };
     home: { skillsTitle: string };
     blog: { title: string; subtitle: string; sourcesTitle: string };
     contact: { title: string; subtitle: string };
+    semantic: { title: string; subtitle: string; privacy: string };
+    assistant: { title: string; pageSubtitle: string };
+    medgemma: { title: string; subtitle: string; warningTitle: string; warning: string };
+    judge: { title: string; subtitle: string; privacy: string };
+    tools: { title: string; subtitle: string; items: Record<string, { title: string; description: string }> };
   }>(
     resolve(rootDir, 'src/data/i18n/en.json'),
   );
@@ -172,7 +184,7 @@ export function prerenderRoutes(rootDir: string): void {
     '@id': PERSON_ID,
     name: profile.fullName,
     url: `${SITE}/`,
-    image: profile.avatarUrl,
+    image: profile.avatarUrl?.startsWith('/') ? `${SITE}${profile.avatarUrl}` : profile.avatarUrl,
     jobTitle: p.role,
     address: { '@type': 'PostalAddress', addressLocality: p.location },
     knowsAbout: p.skills.flatMap((group) => group.items),
@@ -227,6 +239,131 @@ export function prerenderRoutes(rootDir: string): void {
         `<ul>${posts
           .map((post) => `<li><a href="/blog/${esc(post.slug)}">${esc(post.title)}</a> — ${esc(post.excerpt)}</li>`)
           .join('\n')}</ul>`,
+      ].join('\n'),
+    },
+    {
+      route: 'tools',
+      title: fill(en.meta.pageTitle, { page: en.nav.tools, name: profile.fullName }),
+      description: en.tools.subtitle,
+      type: 'website',
+      jsonLd: [person(false), website],
+      body: [
+        `<h1>${esc(en.tools.title)}</h1>`,
+        `<p>${esc(en.tools.subtitle)}</p>`,
+        `<ul>${toolList
+          .map((tool) => `<li><a href="${esc(tool.to)}">${esc(en.tools.items[tool.id].title)}</a> — ${esc(en.tools.items[tool.id].description)}</li>`)
+          .join('')}</ul>`,
+      ].join('\n'),
+    },
+    {
+      route: 'tools/assistant',
+      title: fill(en.meta.pageTitle, { page: en.assistant.title, name: profile.fullName }),
+      description: en.assistant.pageSubtitle,
+      type: 'website',
+      jsonLd: [
+        person(false),
+        website,
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE}/tools/assistant/#page`,
+          url: `${SITE}/tools/assistant/`,
+          name: en.assistant.title,
+          description: en.assistant.pageSubtitle,
+          isPartOf: { '@id': WEBSITE_ID },
+        },
+      ],
+      body: [`<h1>${esc(en.assistant.title)}</h1>`, `<p>${esc(en.assistant.pageSubtitle)}</p>`].join('\n'),
+    },
+    {
+      route: 'tools/semantic-search',
+      title: fill(en.meta.pageTitle, { page: en.semantic.title, name: profile.fullName }),
+      description: en.semantic.subtitle,
+      type: 'website',
+      jsonLd: [
+        person(false),
+        website,
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE}/tools/semantic-search/#page`,
+          url: `${SITE}/tools/semantic-search/`,
+          name: en.semantic.title,
+          description: en.semantic.subtitle,
+          isPartOf: { '@id': WEBSITE_ID },
+        },
+      ],
+      body: [`<h1>${esc(en.semantic.title)}</h1>`, `<p>${esc(en.semantic.subtitle)}</p>`, `<p>${esc(en.semantic.privacy)}</p>`].join('\n'),
+    },
+    {
+      route: 'tools/health-education-assistant',
+      title: fill(en.meta.pageTitle, { page: en.medgemma.title, name: profile.fullName }),
+      description: en.medgemma.subtitle,
+      type: 'website',
+      jsonLd: [
+        person(false),
+        website,
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE}/tools/health-education-assistant/#page`,
+          url: `${SITE}/tools/health-education-assistant/`,
+          name: en.medgemma.title,
+          description: en.medgemma.subtitle,
+          isPartOf: { '@id': WEBSITE_ID },
+        },
+      ],
+      body: [
+        `<h1>${esc(en.medgemma.title)}</h1>`,
+        `<p>${esc(en.medgemma.subtitle)}</p>`,
+        `<p><strong>${esc(en.medgemma.warningTitle)}.</strong> ${esc(en.medgemma.warning)}</p>`,
+      ].join('\n'),
+    },
+    {
+      route: 'tools/judge',
+      title: fill(en.meta.pageTitle, { page: en.judge.title, name: profile.fullName }),
+      description: en.judge.subtitle,
+      type: 'website',
+      jsonLd: [
+        person(false),
+        website,
+        {
+          '@type': 'WebPage',
+          '@id': `${SITE}/tools/judge/#page`,
+          url: `${SITE}/tools/judge/`,
+          name: en.judge.title,
+          description: en.judge.subtitle,
+          isPartOf: { '@id': WEBSITE_ID },
+        },
+      ],
+      body: [`<h1>${esc(en.judge.title)}</h1>`, `<p>${esc(en.judge.subtitle)}</p>`, `<p>${esc(en.judge.privacy)}</p>`].join('\n'),
+    },
+    {
+      route: 'about',
+      title: fill(en.meta.pageTitle, { page: en.nav.about, name: profile.fullName }),
+      description: about.localized.en.summary,
+      type: 'website',
+      jsonLd: [
+        person(true),
+        website,
+        {
+          '@type': 'AboutPage',
+          '@id': `${SITE}/about/#page`,
+          url: `${SITE}/about/`,
+          name: en.about.title,
+          isPartOf: { '@id': WEBSITE_ID },
+          about: { '@id': PERSON_ID },
+        },
+      ],
+      body: [
+        `<h1>${esc(en.about.title)}</h1>`,
+        `<p>${esc(about.localized.en.summary)}</p>`,
+        `<h2>${esc(en.about.timelineTitle)}</h2>`,
+        `<ol>${about.jobs
+          .map((job) => {
+            const j = job.localized.en;
+            return `<li><h3>${esc(j.role)} — ${esc(j.company)}</h3><p>${esc(job.start)} – ${esc(job.end ?? 'present')} · ${esc(j.location)}</p><ul>${j.bullets.map((bullet) => `<li>${esc(bullet)}</li>`).join('')}</ul></li>`;
+          })
+          .join('')}</ol>`,
+        `<h2>${esc(en.about.educationTitle)}</h2>`,
+        `<ul>${about.education.map((item) => `<li>${esc(item.localized.en.title)} — ${esc(item.localized.en.school)}</li>`).join('')}</ul>`,
       ].join('\n'),
     },
     {

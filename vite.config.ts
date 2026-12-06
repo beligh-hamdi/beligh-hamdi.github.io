@@ -9,7 +9,7 @@ import { prerenderRoutes } from './scripts/prerender';
 const rootDir = dirname(fileURLToPath(import.meta.url));
 
 /**
- * Pre-renders static HTML entrypoints for SPA routes (/, /blog, /contact and every /blog/:slug)
+ * Pre-renders static HTML entrypoints for SPA routes (/, /about, /blog, /contact and every /blog/:slug)
  * with per-page head tags, JSON-LD and article text — see scripts/prerender.ts.
  */
 function githubPagesSpaRoutes(): Plugin {
@@ -93,9 +93,17 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,txt,xml}'],
+        // Do not precache the assistant runtime: most visitors never use it.
+        globIgnores: ['assets/litert-*.js', 'assets/ort-*.js'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/(robots\.txt|llms\.txt|sitemap\.xml)/],
         runtimeCaching: [
+          {
+            // The WebAssembly runtime of the Laya tool: cached after first use so the tool works offline.
+            urlPattern: /\/assets\/.*\.wasm$/i,
+            handler: 'CacheFirst',
+            options: { cacheName: 'ort-wasm', expiration: { maxEntries: 3 } },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'StaleWhileRevalidate',
@@ -128,4 +136,12 @@ export default defineConfig({
     githubPagesSpaRoutes(),
   ],
   base: '/',
+  build: {
+    rollupOptions: {
+      output: {
+        // The on-device model runtime loads only after the visitor opts in (see docs/assistant.md).
+        manualChunks: (id) => (id.includes('@litert-lm') ? 'litert' : id.includes('onnxruntime-web') ? 'ort' : undefined),
+      },
+    },
+  },
 });

@@ -6,7 +6,7 @@ Instructions for AI coding agents working on **beligh-hamdi.github.io**.
 
 1. **All Data Lives in JSON (`src/data/*.json`)**:
    - Never hardcode content, profile details, navigation items, color palettes, blog posts, or UI text strings inside `.ts` or `.tsx` files.
-   - Store structured data in `src/data/profile.json`, `src/data/posts/` (`index.json` plus one `YYYY/MM/YYYY-MM-DD.json` per article), `src/data/navigation.json`, `src/data/palettes.json`, and `src/data/i18n/{en,fr}.json`.
+   - Store structured data in `src/data/core/profile.json`, `src/data/posts/` (`posts.ts` loader, `index.json` plus one `YYYY/MM/YYYY-MM-DD.json` per article), `src/data/core/navigation.json`, `src/data/core/palettes.json`, and `src/data/i18n/{en,fr}.json`.
    - Keep `.ts` files under `src/data/` strictly as typed thin loaders/helpers.
 
 2. **Material Design 3 & M3 Expressive**:
@@ -15,13 +15,13 @@ Instructions for AI coding agents working on **beligh-hamdi.github.io**.
    - Preserve `@media (prefers-reduced-motion: reduce)`, `>= 44–48px` touch targets, and `:focus-visible` halos.
 
 3. **Redux Toolkit Recommendations**:
-   - Use typed hooks `useAppDispatch` and `useAppSelector` from `src/store/hooks.ts` (never raw `useDispatch` / `useSelector`).
-   - Keep slice reducers 100% pure; place `localStorage` and DOM side effects in `src/store/middleware/persistenceMiddleware.ts` (`createListenerMiddleware`).
+   - Use typed hooks `useAppDispatch` and `useAppSelector` from `src/core/store/hooks.ts` (never raw `useDispatch` / `useSelector`).
+   - Keep slice reducers 100% pure; place `localStorage` and DOM side effects in `src/core/store/middleware/persistenceMiddleware.ts` (`createListenerMiddleware`).
    - Default theme is `light`; default language is `en`. Persist to `localStorage` only when changed by user actions.
 
 4. **i18n (`EN` & `FR`)**:
    - Every visible UI string must exist in both `src/data/i18n/en.json` and `src/data/i18n/fr.json` with matching keys.
-   - Localized profile fields live under `localized.en` and `localized.fr` in `src/data/profile.json`.
+   - Localized profile fields live under `localized.en` and `localized.fr` in `src/data/core/profile.json`.
 
 5. **PWA, SEO & Static Routes**:
    - Keep `public/robots.txt`, `public/llms.txt`, and `public/sitemap.xml` up to date when adding new routes or blog articles.
@@ -48,6 +48,10 @@ npm run preview     # Local production preview
 - [Redux State Management](docs/redux.md)
 - [PWA & Offline Support](docs/pwa.md)
 - [WebMCP (agent tools)](docs/webmcp.md)
+- [On-device assistant (Gemma 4 + LiteRT-LM)](docs/assistant.md)
+- [Tools hub and semantic search (EmbeddingGemma 2)](docs/semantic-search.md)
+- [MedGemma 2 health-education tool](docs/medgemma.md)
+- [Judge and decisions (Laya)](docs/judge.md)
 - [Internationalization (EN / FR)](docs/i18n.md)
 - [SEO & AI Bots](docs/seo-and-bots.md)
 - [GitHub Pages Deployment](docs/deployment.md)

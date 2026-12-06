@@ -9,10 +9,10 @@
 
 ## Unit tests
 
-- `src/data/i18n.test.ts`: EN and FR have identical keys, no empty strings.
-- `src/data/posts.test.ts`: unique slugs, known categories, the display date matches the file name, and posts dated after today stay hidden (the clock is faked).
-- `src/data/search.test.ts`: MiniSearch ranking, prefix, typo tolerance, accents, full-text hits.
-- `src/store/slices/blogSlice.test.ts`: pure reducer behavior.
+- `src/data/i18n/i18n.test.ts`: EN and FR have identical keys, no empty strings.
+- `src/data/posts/posts.test.ts`: unique slugs, known categories, the display date matches the file name, and posts dated after today stay hidden (the clock is faked).
+- `src/data/search/search.test.ts`: MiniSearch ranking, prefix, typo tolerance, accents, full-text hits.
+- `src/core/store/slices/blogSlice.test.ts`: pure reducer behavior.
 - `src/pages/ContactPage.test.tsx`: no message form, mailto and Gmail links.
 
 ## End-to-end tests
@@ -26,3 +26,7 @@ First run on a machine: `npx playwright install chromium`.
 - Import `describe`, `it` and `expect` from `vitest` (no globals).
 - Prefer role-based locators (`getByRole`) in e2e, the same way assistive tech finds elements.
 - Tests that depend on post data pick slugs or titles that already exist. If you rename an article, update the tests that mention it.
+
+## On-device models
+
+The assistant (`__ASSISTANT_ENGINE__`) and semantic search (`__EMBEDDING_ENGINE__`) both expose a `window` test seam. Tests inject a scripted or bag-of-words fake, so no model is downloaded in unit or e2e runs. See [assistant](assistant.md) and [semantic search](semantic-search.md).

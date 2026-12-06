@@ -1,0 +1,590 @@
+{
+  "localized": {
+    "en": {
+      "summary": "Senior Java / Spring back-end engineer with 10+ years of experience delivering scalable enterprise back ends, REST APIs and microservices. I lead Java and Spring modernization, automate CI/CD, tune the JVM and deploy containerized services on OpenShift, with a focus on clean code, solid automated testing and secure engineering. I also use AI-assisted workflows to move faster. Bilingual (French / English).",
+      "highlights": [
+        {
+          "icon": "workspace_premium",
+          "value": "10+",
+          "label": "Years of experience"
+        },
+        {
+          "icon": "apartment",
+          "value": "5",
+          "label": "Companies, 3 countries"
+        },
+        {
+          "icon": "translate",
+          "value": "2",
+          "label": "Languages"
+        }
+      ]
+    },
+    "fr": {
+      "summary": "Ingénieur back-end Java / Spring senior avec plus de 10 ans d'expérience dans la livraison d'architectures d'entreprise évolutives, d'API REST et de microservices. Je pilote la modernisation Java et Spring, j'automatise le CI/CD, j'optimise la JVM et je déploie des services conteneurisés sur OpenShift, avec un souci de code propre, de tests automatisés solides et de sécurité. J'utilise aussi des workflows assistés par l'IA pour aller plus vite. Bilingue (français / anglais).",
+      "highlights": [
+        {
+          "icon": "workspace_premium",
+          "value": "10+",
+          "label": "Ans d'expérience"
+        },
+        {
+          "icon": "apartment",
+          "value": "5",
+          "label": "Entreprises, 3 pays"
+        },
+        {
+          "icon": "translate",
+          "value": "2",
+          "label": "Langues"
+        }
+      ]
+    }
+  },
+  "competencies": [
+    {
+      "id": "backend",
+      "icon": "dns",
+      "tone": "primary",
+      "shape": "squircle",
+      "localized": {
+        "en": {
+          "title": "Back-end & microservices"
+        },
+        "fr": {
+          "title": "Back-end et microservices"
+        }
+      },
+      "skills": [
+        "Java 8/17/21/25",
+        "Spring Boot 3/4",
+        "Spring Cloud",
+        "Spring Data / JPA / Hibernate",
+        "REST (OpenAPI)",
+        "SOAP",
+        "Apache Kafka"
+      ]
+    },
+    {
+      "id": "ai",
+      "icon": "smart_toy",
+      "tone": "tertiary",
+      "shape": "clover",
+      "localized": {
+        "en": {
+          "title": "AI-assisted engineering"
+        },
+        "fr": {
+          "title": "Ingénierie assistée par l'IA"
+        }
+      },
+      "skills": [
+        "GitHub Copilot",
+        "Claude",
+        "Gemini",
+        "Devin",
+        "GPT",
+        "Prompt engineering",
+        "Agentic workflows (MCP / RAG)"
+      ]
+    },
+    {
+      "id": "quality",
+      "icon": "verified_user",
+      "tone": "secondary",
+      "shape": "arch",
+      "localized": {
+        "en": {
+          "title": "Architecture, testing & quality"
+        },
+        "fr": {
+          "title": "Architecture, tests et qualité"
+        }
+      },
+      "skills": [
+        "ArchUnit",
+        "Testcontainers",
+        "WireMock",
+        "Cucumber",
+        "JUnit 5",
+        "Mockito",
+        "SonarQube"
+      ]
+    },
+    {
+      "id": "cloud",
+      "icon": "cloud",
+      "tone": "primary",
+      "shape": "pill",
+      "localized": {
+        "en": {
+          "title": "Cloud, containers & DevOps"
+        },
+        "fr": {
+          "title": "Cloud, conteneurs et DevOps"
+        }
+      },
+      "skills": [
+        "Red Hat OpenShift",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "Maven",
+        "Git / GitHub",
+        "Nexus"
+      ]
+    },
+    {
+      "id": "security",
+      "icon": "shield",
+      "tone": "tertiary",
+      "shape": "squircle",
+      "localized": {
+        "en": {
+          "title": "DevSecOps & security"
+        },
+        "fr": {
+          "title": "DevSecOps et sécurité"
+        }
+      },
+      "skills": [
+        "Prisma Cloud",
+        "Polaris",
+        "Nexus IQ",
+        "DependencyTrack",
+        "SCA",
+        "Vulnerability remediation"
+      ]
+    },
+    {
+      "id": "frontend",
+      "icon": "web",
+      "tone": "secondary",
+      "shape": "clover",
+      "localized": {
+        "en": {
+          "title": "Full-stack & front-end"
+        },
+        "fr": {
+          "title": "Full-stack et front-end"
+        }
+      },
+      "skills": [
+        "Angular",
+        "TypeScript",
+        "JavaScript",
+        "HTML5",
+        "CSS3 / Sass",
+        "Material Design"
+      ]
+    },
+    {
+      "id": "leadership",
+      "icon": "groups",
+      "tone": "primary",
+      "shape": "arch",
+      "localized": {
+        "en": {
+          "title": "Methods & leadership"
+        },
+        "fr": {
+          "title": "Méthodes et leadership"
+        }
+      },
+      "skills": [
+        "Agile / Scrum",
+        "Technical mentorship",
+        "Code reviews",
+        "Solution design",
+        "Developer velocity"
+      ]
+    }
+  ],
+  "jobs": [
+    {
+      "id": "intact",
+      "start": "2022-12",
+      "end": null,
+      "icon": "verified",
+      "tone": "primary",
+      "shape": "clover",
+      "stack": [
+        "Java 17/21",
+        "Spring Boot 3",
+        "Apache Kafka",
+        "OpenShift",
+        "Kubernetes",
+        "Docker",
+        "Jenkins",
+        "ArchUnit",
+        "Testcontainers",
+        "WireMock",
+        "Cucumber",
+        "JUnit 5",
+        "Prisma Cloud",
+        "GitHub Copilot",
+        "Claude"
+      ],
+      "localized": {
+        "en": {
+          "role": "Senior Lead Developer / Tech Lead",
+          "company": "Intact (Insurance)",
+          "location": "Montreal, QC, Canada",
+          "bullets": [
+            "Led the technical modernization of about 10 enterprise projects from Java 8 / Spring Boot 2 to Java 17/21 and Spring Boot 3, moving legacy Tomcat setups to containerized microservices on OpenShift.",
+            "Raised team velocity with AI-assisted and agentic workflows (GitHub Copilot, Claude, Gemini, Devin, GPT) for scaffolding, refactoring and test generation.",
+            "Designed resilient, event-driven integrations with Java, Spring Boot and Apache Kafka, with strict API contracts between services.",
+            "Set up architecture and quality gates with ArchUnit, JUnit 5, Mockito, Testcontainers and WireMock.",
+            "Directed a standard container runtime (Docker / JRE 25) across OpenShift and Kubernetes clusters.",
+            "Resolved critical production incidents through root-cause analysis, AI-assisted log triage, multithreading and JVM tuning."
+          ]
+        },
+        "fr": {
+          "role": "Développeur principal / Tech Lead",
+          "company": "Intact (Assurance)",
+          "location": "Montréal, QC, Canada",
+          "bullets": [
+            "Pilotage de la modernisation technique d'environ 10 projets d'entreprise de Java 8 / Spring Boot 2 vers Java 17/21 et Spring Boot 3, en migrant des environnements Tomcat historiques vers des microservices conteneurisés sur OpenShift.",
+            "Accélération de la vélocité de l'équipe grâce à des workflows assistés par l'IA et agentiques (GitHub Copilot, Claude, Gemini, Devin, GPT) pour le scaffolding, le refactoring et la génération de tests.",
+            "Conception d'intégrations résilientes orientées événements avec Java, Spring Boot et Apache Kafka, avec des contrats d'API stricts entre les services.",
+            "Mise en place de garde-fous d'architecture et de qualité avec ArchUnit, JUnit 5, Mockito, Testcontainers et WireMock.",
+            "Direction d'un runtime de conteneurs standardisé (Docker / JRE 25) sur les clusters OpenShift et Kubernetes.",
+            "Résolution d'incidents critiques en production par analyse des causes profondes, triage de logs assisté par l'IA, multithreading et optimisation JVM."
+          ]
+        }
+      }
+    },
+    {
+      "id": "teksystems",
+      "start": "2021-04",
+      "end": "2022-12",
+      "icon": "code",
+      "tone": "secondary",
+      "shape": "squircle",
+      "stack": [
+        "Java",
+        "Spring Framework",
+        "Angular",
+        "TypeScript",
+        "Jenkins",
+        "Docker",
+        "SonarQube",
+        "Maven",
+        "Nexus",
+        "Git",
+        "JIRA"
+      ],
+      "localized": {
+        "en": {
+          "role": "Full Stack Developer",
+          "company": "TEKsystems (client: Intact)",
+          "location": "Montreal, QC, Canada",
+          "bullets": [
+            "Delivered full-stack features: core Java services, RESTful API integrations and Angular / TypeScript interfaces.",
+            "Improved performance and reliability by triaging defects by business priority and production impact.",
+            "Strengthened CI/CD with Jenkins pipelines, Docker builds and SonarQube quality checks."
+          ]
+        },
+        "fr": {
+          "role": "Développeur Full Stack",
+          "company": "TEKsystems (client : Intact)",
+          "location": "Montréal, QC, Canada",
+          "bullets": [
+            "Livraison de fonctionnalités full-stack : services Java, intégrations d'API REST et interfaces Angular / TypeScript.",
+            "Amélioration des performances et de la fiabilité en triant les anomalies selon leur priorité métier et leur impact en production.",
+            "Renforcement du CI/CD avec des pipelines Jenkins, des builds Docker et des contrôles qualité SonarQube."
+          ]
+        }
+      }
+    },
+    {
+      "id": "r3d",
+      "start": "2020-04",
+      "end": "2021-04",
+      "icon": "web",
+      "tone": "tertiary",
+      "shape": "arch",
+      "stack": [
+        "Java",
+        "Angular",
+        "ES6",
+        "Jenkins",
+        "Docker",
+        "Maven",
+        "SonarQube",
+        "Git",
+        "JIRA"
+      ],
+      "localized": {
+        "en": {
+          "role": "Full Stack Developer",
+          "company": "R3D Conseil / Alithya (client: Vidéotron)",
+          "location": "Montreal, QC, Canada",
+          "bullets": [
+            "Developed and modernized web applications: Java back-end logic, API integrations and responsive Angular interfaces.",
+            "Diagnosed complex functional and technical issues and shipped targeted fixes aligned with business priorities.",
+            "Worked in Agile sprint teams with Git, JIRA and automated Jenkins pipelines."
+          ]
+        },
+        "fr": {
+          "role": "Développeur Full Stack",
+          "company": "R3D Conseil / Alithya (client : Vidéotron)",
+          "location": "Montréal, QC, Canada",
+          "bullets": [
+            "Développement et modernisation d'applications web : logique backend Java, intégrations d'API et interfaces Angular réactives.",
+            "Diagnostic de problèmes fonctionnels et techniques complexes, avec des correctifs ciblés alignés sur les priorités d'affaires.",
+            "Collaboration en équipes Agile avec Git, JIRA et des pipelines Jenkins automatisés."
+          ]
+        }
+      }
+    },
+    {
+      "id": "itizen",
+      "start": "2018-09",
+      "end": "2020-03",
+      "icon": "hub",
+      "tone": "primary",
+      "shape": "pill",
+      "stack": [
+        "Java 8/11",
+        "Spring Boot",
+        "Spring Cloud",
+        "Hibernate",
+        "REST",
+        "SOAP",
+        "PostgreSQL",
+        "Oracle",
+        "Angular",
+        "TypeScript"
+      ],
+      "localized": {
+        "en": {
+          "role": "Full Stack Developer",
+          "company": "ITIZEN (clients: SFR, SNCF, Prima Solutions)",
+          "location": "Paris, France",
+          "bullets": [
+            "Built microservice back ends with Java 8/11, Spring Boot and Spring Cloud for large client programs.",
+            "Implemented API integration layers over REST and SOAP, with persistence in Hibernate, JPA, PostgreSQL and Oracle.",
+            "Delivered responsive Angular / TypeScript interfaces for business workflows."
+          ]
+        },
+        "fr": {
+          "role": "Développeur Full Stack",
+          "company": "ITIZEN (clients : SFR, SNCF, Prima Solutions)",
+          "location": "Paris, France",
+          "bullets": [
+            "Conception de backends microservices avec Java 8/11, Spring Boot et Spring Cloud pour de grands programmes clients.",
+            "Mise en œuvre de couches d'intégration d'API REST et SOAP, avec persistance Hibernate, JPA, PostgreSQL et Oracle.",
+            "Développement d'interfaces Angular / TypeScript réactives pour les processus métiers."
+          ]
+        }
+      }
+    },
+    {
+      "id": "influans",
+      "start": "2015-09",
+      "end": "2018-08",
+      "icon": "stream",
+      "tone": "secondary",
+      "shape": "clover",
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "Kafka",
+        "MongoDB",
+        "Elasticsearch",
+        "Angular",
+        "Material Design",
+        "Docker",
+        "Jenkins",
+        "SonarQube"
+      ],
+      "localized": {
+        "en": {
+          "role": "Full Stack Developer",
+          "company": "Influans (Ogury)",
+          "location": "Paris, France & Tunis, Tunisia",
+          "bullets": [
+            "Developed high-throughput, event-driven services with Java, Spring Boot, REST and Apache Kafka for real-time messaging.",
+            "Integrated NoSQL stores (MongoDB, Elasticsearch) for low-latency querying and ingestion.",
+            "Built Angular / AngularJS interfaces with Material Design and automated delivery with Docker, Jenkins, Nexus and SonarQube."
+          ]
+        },
+        "fr": {
+          "role": "Développeur Full Stack",
+          "company": "Influans (Ogury)",
+          "location": "Paris, France et Tunis, Tunisie",
+          "bullets": [
+            "Développement de services événementiels à haut débit avec Java, Spring Boot, REST et Apache Kafka pour la messagerie temps réel.",
+            "Intégration de bases NoSQL (MongoDB, Elasticsearch) pour l'ingestion et le requêtage à faible latence.",
+            "Création d'interfaces Angular / AngularJS avec Material Design et automatisation de la livraison avec Docker, Jenkins, Nexus et SonarQube."
+          ]
+        }
+      }
+    }
+  ],
+  "earlier": [
+    {
+      "id": "freelance",
+      "start": "2014-01",
+      "end": "2016-09",
+      "icon": "school",
+      "tone": "tertiary",
+      "shape": "squircle",
+      "localized": {
+        "en": {
+          "role": "Freelance developer, coach and trainer",
+          "company": "Independent",
+          "location": "Tunisia",
+          "summary": ".NET, PHP and hybrid mobile projects, plus front-end and PHP training (HTML5, AngularJS, Cordova, Laravel, Joomla, WordPress)."
+        },
+        "fr": {
+          "role": "Développeur indépendant, coach et formateur",
+          "company": "Indépendant",
+          "location": "Tunisie",
+          "summary": "Projets .NET, PHP et mobiles hybrides, ainsi que formations front-end et PHP (HTML5, AngularJS, Cordova, Laravel, Joomla, WordPress)."
+        }
+      }
+    },
+    {
+      "id": "accolade",
+      "start": "2014-05",
+      "end": "2014-10",
+      "icon": "language",
+      "tone": "primary",
+      "shape": "clover",
+      "localized": {
+        "en": {
+          "role": "Web Developer",
+          "company": "Accolade Scripts",
+          "location": "Tunis, Tunisia",
+          "summary": "Websites and hybrid mobile apps (WordPress, Prestashop, Symfony2, Cordova) with Facebook, Twitter and Google API integrations."
+        },
+        "fr": {
+          "role": "Développeur Web",
+          "company": "Accolade Scripts",
+          "location": "Tunis, Tunisie",
+          "summary": "Sites web et applications mobiles hybrides (WordPress, Prestashop, Symfony2, Cordova) avec intégrations des API Facebook, Twitter et Google."
+        }
+      }
+    },
+    {
+      "id": "hp",
+      "start": "2013-05",
+      "end": "2014-03",
+      "icon": "support_agent",
+      "tone": "secondary",
+      "shape": "arch",
+      "localized": {
+        "en": {
+          "role": "Technical Support Engineer",
+          "company": "Hewlett-Packard",
+          "location": "Ariana, Tunisia",
+          "summary": "Technical support for HP professional customers in France."
+        },
+        "fr": {
+          "role": "Ingénieur support technique",
+          "company": "Hewlett-Packard",
+          "location": "Ariana, Tunisie",
+          "summary": "Support technique HP pour la clientèle professionnelle en France."
+        }
+      }
+    },
+    {
+      "id": "stream",
+      "start": "2012-03",
+      "end": "2013-05",
+      "icon": "dashboard",
+      "tone": "primary",
+      "shape": "pill",
+      "localized": {
+        "en": {
+          "role": "Web Developer",
+          "company": "Stream Global Services",
+          "location": "Tunisia",
+          "summary": "Intranets and reporting tools in PHP5, CodeIgniter, Drupal, MySQL and HighCharts."
+        },
+        "fr": {
+          "role": "Développeur Web",
+          "company": "Stream Global Services",
+          "location": "Tunisie",
+          "summary": "Intranets et outils de reporting en PHP5, CodeIgniter, Drupal, MySQL et HighCharts."
+        }
+      }
+    }
+  ],
+  "education": [
+    {
+      "id": "esprit",
+      "end": "2015-06",
+      "icon": "school",
+      "tone": "primary",
+      "shape": "squircle",
+      "localized": {
+        "en": {
+          "title": "Engineering Degree in Computer Science",
+          "school": "ESPRIT (Private Higher School of Engineering and Technologies)",
+          "location": "Tunis, Tunisia"
+        },
+        "fr": {
+          "title": "Diplôme d'ingénieur en informatique",
+          "school": "ESPRIT (École Supérieure Privée d'Ingénierie et de Technologies)",
+          "location": "Tunis, Tunisie"
+        }
+      }
+    },
+    {
+      "id": "isi",
+      "end": "2006-06",
+      "icon": "history_edu",
+      "tone": "tertiary",
+      "shape": "clover",
+      "localized": {
+        "en": {
+          "title": "DUT in Information and Communication Technology",
+          "school": "Higher Institute of Informatics (ISI)",
+          "location": "Ariana, Tunisia"
+        },
+        "fr": {
+          "title": "DUT en technologies de l'information et de la communication",
+          "school": "Institut Supérieur de l'Informatique (ISI)",
+          "location": "Ariana, Tunisie"
+        }
+      }
+    }
+  ],
+  "languages": [
+    {
+      "id": "french",
+      "icon": "translate",
+      "tone": "secondary",
+      "shape": "pill",
+      "localized": {
+        "en": {
+          "name": "French",
+          "level": "Native / bilingual"
+        },
+        "fr": {
+          "name": "Français",
+          "level": "Langue maternelle / bilingue"
+        }
+      }
+    },
+    {
+      "id": "english",
+      "icon": "language",
+      "tone": "primary",
+      "shape": "arch",
+      "localized": {
+        "en": {
+          "name": "English",
+          "level": "Full professional proficiency"
+        },
+        "fr": {
+          "name": "Anglais",
+          "level": "Capacité professionnelle complète"
+        }
+      }
+    }
+  ]
+}

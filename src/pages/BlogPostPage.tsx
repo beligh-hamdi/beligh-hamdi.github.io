@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BLOG_POSTS, getPostBySlug, type BlogPost } from '../data/posts';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
-import { markArticleRead, toggleBookmark } from '../store/slices/blogSlice';
-import { showSnackbar } from '../store/slices/uiSlice';
-import { useI18n } from '../hooks/useI18n';
-import { useDocumentTitle } from '../hooks/useDocumentTitle';
-import { CookieShape, CoverArtShape } from '../components/ExpressiveShapes';
-import { MaterialSymbol } from '../components/MaterialSymbol';
+import { BLOG_POSTS, getPostBySlug, type BlogPost } from '../data/posts/posts';
+import { useAppDispatch, useAppSelector } from '../core/store/hooks';
+import { markArticleRead, toggleBookmark } from '../core/store/slices/blogSlice';
+import { showSnackbar } from '../core/store/slices/uiSlice';
+import { useI18n } from '../shared/hooks/useI18n';
+import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
+import { CookieShape, CoverArtShape } from '../shared/components/ExpressiveShapes';
+import { MaterialSymbol } from '../shared/components/MaterialSymbol';
 
 function getToneClasses(tone: BlogPost['coverTone']) {
   switch (tone) {

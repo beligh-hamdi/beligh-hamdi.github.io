@@ -4,14 +4,15 @@
     "blog": "Blog",
     "contact": "Contact",
     "profile": "Profil",
-    "sayHello": "Dire bonjour",
     "skipToContent": "Aller au contenu",
     "expandRail": "Déplier le menu de navigation",
     "collapseRail": "Replier le menu de navigation",
     "primaryNavLabel": "Navigation principale",
     "mobileNavLabel": "Navigation mobile",
     "footerNavLabel": "Navigation de pied de page",
-    "sidebarLabel": "Barre latérale du site"
+    "sidebarLabel": "Barre latérale du site",
+    "tools": "Outils",
+    "about": "À propos"
   },
   "meta": {
     "homeTitle": "{name} — Développeur Full-Stack Principal & Lead",
@@ -132,5 +133,439 @@
     "remoteAvailability": "Disponible pour équipes à distance et hybrides",
     "elsewhere": "Ailleurs sur le web"
   },
-  "footer": {}
+  "assistant": {
+    "fabLabel": "Demander à l'assistant",
+    "title": "Assistant du site",
+    "subtitle": "Réponses sur le blog, l'accueil, le contact et le CV. Il tourne sur votre appareil.",
+    "close": "Fermer l'assistant",
+    "enableTitle": "Exécuter l'assistant sur votre appareil",
+    "enableBody": "Un modèle Gemma 4 ({size}) se télécharge une seule fois puis s'exécute dans votre navigateur. Rien de ce que vous écrivez ne quitte votre appareil.",
+    "enableBodyCached": "Le modèle est déjà stocké dans ce navigateur. Son démarrage prend quelques secondes.",
+    "sizeUnknown": "plusieurs Go",
+    "enableAction": "Télécharger et démarrer",
+    "startAction": "Démarrer l'assistant",
+    "downloading": "Téléchargement du modèle… {percent} %",
+    "downloadingUnknown": "Téléchargement du modèle…",
+    "loading": "Démarrage du modèle…",
+    "cancel": "Annuler",
+    "inputLabel": "Votre question",
+    "inputPlaceholder": "Posez une question sur le blog, les projets, le CV ou le contact…",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "thinking": "Réflexion…",
+    "you": "Vous",
+    "assistantName": "Assistant",
+    "sources": "Sources",
+    "conversation": "Conversation",
+    "suggestionsLabel": "Essayez de demander",
+    "suggestions": {
+      "home": [
+        "Dans quoi Beligh est-il spécialisé ?",
+        "Quels projets Beligh a-t-il réalisés ?",
+        "Quelles sont ses compétences ?",
+        "Quelle est l'expérience professionnelle de Beligh ?",
+        "Où Beligh a-t-il travaillé ?",
+        "Quelles langues Beligh parle-t-il ?"
+      ],
+      "blog": [
+        "Quels articles parlent de Spring Boot ?",
+        "Y a-t-il un article sur MCP ?",
+        "Qu'avez-vous écrit sur AWS ?",
+        "Quels articles parlent de sécurité ?",
+        "Quel est l'article le plus récent ?"
+      ],
+      "post": [
+        "Résume cet article.",
+        "Quels sont les points clés ?",
+        "Quels articles sont liés ?"
+      ],
+      "contact": [
+        "Comment contacter Beligh ?",
+        "Où Beligh est-il basé ?",
+        "Quels sont les liens sociaux ?",
+        "Beligh est-il ouvert à de nouveaux postes ?"
+      ],
+      "other": [
+        "Que contient ce site ?",
+        "Comment contacter Beligh ?",
+        "Que contient le CV ?",
+        "Quels articles de blog y a-t-il ?",
+        "Dans quoi Beligh est-il spécialisé ?",
+        "Quels projets Beligh a-t-il réalisés ?",
+        "Quelles sont ses compétences ?",
+        "Où Beligh a-t-il travaillé ?",
+        "Quels outils sont sur la page Outils ?",
+        "Y a-t-il un article sur MCP ?"
+      ]
+    },
+    "clearChat": "Effacer la conversation",
+    "removeModel": "Supprimer le modèle téléchargé",
+    "retry": "Réessayer",
+    "disclaimer": "Les réponses viennent du contenu de ce site et peuvent être inexactes. Vérifiez les sources liées.",
+    "errors": {
+      "downloadFailed": "Le modèle n’a pas pu être téléchargé. Vérifiez votre connexion et réessayez.",
+      "loadFailed": "Le modèle n'a pas pu démarrer sur cet appareil.",
+      "generateFailed": "La réponse n'a pas pu être générée. Réessayez.",
+      "storageFull": "Il n'y a pas assez d'espace de stockage libre dans le navigateur pour le modèle."
+    },
+    "chooseTitle": "Choisir un modèle",
+    "chooseBody": "Choisissez-en un pour démarrer. Sans choix, le modèle recommandé démarre automatiquement dans {seconds} secondes.",
+    "chooseCountdown": "Démarrage automatique dans {seconds} s",
+    "recommended": "Recommandé",
+    "useModel": "Utiliser {name}",
+    "models": {
+      "e2b": {
+        "name": "Gemma 4 E2B",
+        "description": "Plus petit et plus rapide à télécharger."
+      },
+      "e4b": {
+        "name": "Gemma 4 E4B",
+        "description": "Meilleures réponses, téléchargement plus volumineux."
+      }
+    },
+    "stats": {
+      "toggle": "Performances",
+      "title": "Performances",
+      "summary": "{speed} tok/s · {count} jetons · premier jeton en {seconds} s",
+      "decode": "Vitesse de génération",
+      "prefill": "Vitesse du prompt",
+      "firstToken": "Premier jeton",
+      "tokPerSec": "{value} tok/s",
+      "seconds": "{value} s",
+      "none": "Posez une question pour mesurer la vitesse.",
+      "gpu": "GPU",
+      "cpu": "CPU",
+      "cpuValue": "{count} cœurs logiques",
+      "memory": "Mémoire",
+      "heap": "Tas JavaScript de la page",
+      "pageMemory": "Mémoire de la page (mesurée)",
+      "deviceMemory": "Mémoire de l'appareil (approx.)",
+      "modelFile": "Fichier du modèle",
+      "unknown": "Non communiqué par ce navigateur",
+      "note": "Les navigateurs n'exposent pas la charge CPU ou GPU en direct. Ces valeurs sont celles mesurées par le modèle ou communiquées par le navigateur."
+    },
+    "openFullPage": "Ouvrir en pleine page",
+    "pageBadge": "Assistant sur l'appareil",
+    "pageSubtitle": "Posez des questions sur le blog, l'accueil, le contact et le CV avec Gemma 4 sur votre appareil. La conversation est partagée avec l'assistant flottant.",
+    "unsupported": "L'assistant demande un navigateur avec WebGPU, comme un Chrome ou Edge récent sur ordinateur."
+  },
+  "footer": {},
+  "semantic": {
+    "badge": "Recherche sur l'appareil",
+    "title": "Recherche sémantique",
+    "subtitle": "Cherchez dans ce site par le sens, pas seulement par les mots. EmbeddingGemma 2 transforme chaque article en vecteur dans votre navigateur : une question trouve le bon passage même sans mot en commun.",
+    "privacy": "Le modèle tourne sur votre appareil. Vos requêtes et vos images ne sont jamais envoyées.",
+    "unsupported": "La recherche sémantique demande un navigateur avec WebGPU et un stockage local, comme un Chrome ou Edge récent sur ordinateur.",
+    "chooseTitle": "Choisissez un modèle EmbeddingGemma 2",
+    "chooseBody": "Il se télécharge une fois et reste dans ce navigateur. Rien ne démarre avant votre choix.",
+    "recommended": "Recommandé",
+    "downloaded": "Téléchargé",
+    "sizeMb": "{size} Mo",
+    "useModel": "Utiliser {name}",
+    "models": {
+      "text-270m": {
+        "name": "Texte 270M",
+        "description": "Recherche dans le texte. Le plus petit téléchargement.",
+        "modalities": "Texte"
+      },
+      "text-vision-440m": {
+        "name": "Texte + image 440M",
+        "description": "Comprend aussi les images : cherchez des photos avec des mots.",
+        "modalities": "Texte, images"
+      },
+      "full-740m": {
+        "name": "Complet 740M",
+        "description": "Le modèle multimodal complet, avec l'encodeur audio.",
+        "modalities": "Texte, images, audio, vidéo"
+      }
+    },
+    "downloading": "Téléchargement du modèle… {percent} %",
+    "downloadingUnknown": "Téléchargement du modèle…",
+    "loading": "Démarrage du modèle…",
+    "indexing": "Vectorisation des passages du site… {done} sur {total}",
+    "indexingHint": "Les vecteurs sont conservés dans ce navigateur : la prochaine visite est instantanée.",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "removeModel": "Supprimer le modèle et les vecteurs enregistrés",
+    "searchLabel": "Rechercher dans le site",
+    "searchPlaceholder": "Essayez : comment les agents appellent-ils des outils ?",
+    "searchAction": "Rechercher",
+    "searching": "Recherche…",
+    "modeLabel": "Mode de recherche",
+    "modes": {
+      "hybrid": "Hybride",
+      "semantic": "Sens",
+      "keyword": "Mots"
+    },
+    "suggestionsLabel": "Essayez",
+    "suggestions": [
+      "comment les agents IA utilisent des outils externes",
+      "laisser un logiciel acheter à ma place",
+      "quel style d'API est le plus rapide entre services"
+    ],
+    "results": "Résultats",
+    "resultsSummary": "{count} passages en {seconds} s",
+    "noResults": "Aucun passage ne correspond. Essayez d'autres mots ou le mode Sens.",
+    "match": "Pertinence {percent} %",
+    "wordMatch": "Mots trouvés",
+    "kinds": {
+      "post": "Article",
+      "home": "Accueil",
+      "contact": "Contact",
+      "resume": "CV",
+      "linkedin": "LinkedIn"
+    },
+    "ready": "{passages} passages indexés avec {model} en {seconds} s.",
+    "imagesTitle": "Recherche avec des images",
+    "imagesBody": "Ajoutez des images de votre appareil. Elles sont vectorisées ici, jamais envoyées. Une recherche texte classe alors aussi vos images, et chaque image peut trouver des articles proches.",
+    "imagesNeedVision": "La recherche d'images demande un modèle avec vision. Supprimez ce modèle et choisissez Texte + image 440M ou Complet 740M.",
+    "addImages": "Ajouter des images",
+    "imagesAdded": "{count} images vectorisées",
+    "clearImages": "Retirer les images",
+    "imageMatches": "Images qui correspondent",
+    "imageAlt": "Image {name}",
+    "relatedArticles": "Trouver des articles proches",
+    "relatedTo": "Le plus proche de {name}",
+    "howTitle": "Comment ça marche",
+    "howSteps": [
+      "Chaque passage du site devient 256 nombres grâce à EmbeddingGemma 2 : un vecteur qui capture son sens.",
+      "Votre requête est vectorisée de la même façon. Les vecteurs les plus proches sont les passages au sens le plus voisin.",
+      "Le mode hybride vérifie aussi les mots exacts avec MiniSearch et fusionne les deux classements."
+    ],
+    "backToTools": "Tous les outils"
+  },
+  "tools": {
+    "badge": "Outils",
+    "title": "Outils",
+    "subtitle": "Des petits utilitaires qui tournent dans votre navigateur. Tout reste sur votre appareil.",
+    "open": "Ouvrir {name}",
+    "more": "D'autres outils seront ajoutés ici au fil du temps.",
+    "items": {
+      "semanticSearch": {
+        "title": "Recherche sémantique",
+        "description": "Cherchez dans le blog et le profil par le sens avec EmbeddingGemma 2, sur votre appareil. Recherche d'images en option."
+      },
+      "medgemma": {
+        "title": "Assistant d’éducation à la santé",
+        "description": "Questions de santé et explications d’images médicales avec MedGemma 2, le modèle clinique de Google, sur votre appareil. Pas un avis médical."
+      },
+      "assistant": {
+        "title": "Assistant du site",
+        "description": "Posez des questions sur le blog, les projets et le contact avec Gemma 4 sur votre appareil, en pleine page."
+      },
+      "judge": {
+        "title": "Jugement et décisions (Laya)",
+        "description": "Donnez un texte et quelques questions à Laya, un petit modèle de décision. Chaque réponse vient avec une confiance et un seuil de revue humaine, sur votre appareil."
+      }
+    },
+    "countOne": "{count} outil",
+    "countMany": "{count} outils",
+    "highlights": {
+      "private": "Tourne sur votre appareil",
+      "offline": "Sans serveur",
+      "free": "Gratuit"
+    },
+    "openLabel": "Ouvrir",
+    "moreTitle": "D'autres arrivent",
+    "tags": {
+      "ai": "IA",
+      "medical": "Médical",
+      "search": "Recherche",
+      "decisions": "Décisions"
+    },
+    "filterLabel": "Filtrer les outils par type",
+    "allTags": "Tous"
+  },
+  "medgemma": {
+    "badge": "Éducation à la santé",
+    "title": "Assistant d’éducation à la santé",
+    "subtitle": "Posez des questions de santé ou montrez-lui une image médicale. Il s’appuie sur MedGemma 2, le modèle clinique de Google, et s’exécute sur votre appareil.",
+    "privacy": "Vos questions et vos images restent dans ce navigateur. Rien n'est envoyé.",
+    "warningTitle": "Pas un avis médical",
+    "warning": "Ceci est une démonstration pédagogique. Elle peut se tromper, ne pose aucun diagnostic et ne remplace pas un médecin. En cas d'urgence, appelez le numéro d'urgence local.",
+    "unsupported": "MedGemma demande un navigateur avec WebGPU, comme un Chrome ou Edge récent sur un ordinateur avec assez de mémoire.",
+    "setupTitle": "Charger le modèle",
+    "setupBody": "MedGemma est protégé sur Hugging Face : il faut se connecter et accepter ses conditions, donc cette page ne peut pas le télécharger pour vous. Faites-le une fois, puis choisissez le fichier ici. Il est lu depuis votre disque et jamais envoyé.",
+    "step1": "Ouvrez la page du modèle, connectez-vous et acceptez les conditions.",
+    "step2": "Téléchargez le fichier {file} (quelques Go).",
+    "step3": "Choisissez ce fichier ci-dessous.",
+    "openRepo": "Ouvrir la page du modèle",
+    "acknowledge": "Je comprends que ce n'est pas un avis médical et que je ne m'en servirai pas pour un diagnostic ou un traitement.",
+    "chooseFile": "Choisir le fichier du modèle",
+    "loading": "Démarrage du modèle… cela peut prendre une minute.",
+    "errors": {
+      "wrongFile": "Ce n'est pas un fichier de modèle .litertlm.",
+      "loadFailed": "Le modèle n'a pas pu démarrer sur cet appareil. Il demande beaucoup de mémoire et WebGPU.",
+      "generateFailed": "La réponse n'a pas pu être générée. Réessayez."
+    },
+    "retry": "Réessayer",
+    "conversation": "Conversation",
+    "you": "Vous",
+    "assistantName": "MedGemma",
+    "thinking": "Réflexion…",
+    "inputLabel": "Votre question de santé",
+    "inputPlaceholder": "Posez une question de santé…",
+    "send": "Envoyer",
+    "stop": "Arrêter",
+    "attach": "Ajouter une image médicale",
+    "attachedCount": "{count} images jointes",
+    "removeImages": "Retirer les images",
+    "imageAlt": "Image jointe {number}",
+    "suggestionsLabel": "Essayez",
+    "suggestions": [
+      "Que signifie un taux élevé de cholestérol LDL ?",
+      "Expliquez comment un IEC fait baisser la tension artérielle.",
+      "Quels sont les signes courants de déshydratation ?",
+      "Quelles peuvent être les causes de maux de tête qui reviennent souvent ?",
+      "Quelles sont les causes courantes d’un mal de dents ?",
+      "Quels sont les signes d’alerte d’un problème cardiaque ?",
+      "Qu’est-ce qui aide à mieux dormir la nuit ?",
+      "Comment perdre du poids de façon saine ?",
+      "Quels sont les symptômes de la COVID-19 et combien de temps durent-ils ?",
+      "Comment distinguer un rhume d’une grippe ?",
+      "À quoi ressemble une tension artérielle normale ?",
+      "Quels sont les premiers signes d’un diabète de type 2 ?",
+      "Comment soulager un mal de dos bas à la maison ?",
+      "Combien d’eau un adulte devrait-il boire par jour ?",
+      "Comment gérer le stress et l’anxiété au quotidien ?"
+    ],
+    "speed": "{speed} tok/s · {count} jetons · premier jeton en {seconds} s",
+    "clearChat": "Effacer la conversation",
+    "unload": "Décharger le modèle",
+    "loaded": "Chargé : {file}",
+    "howTitle": "À propos de cet outil",
+    "how": [
+      "MedGemma 2 est un modèle Gemma 4 ajusté par Google pour le texte de santé et les images médicales. Cette page exécute la version E4B avec LiteRT-LM et WebGPU.",
+      "Le modèle vient des Health AI Developer Foundations de Google. Ses conditions de licence s'appliquent à vous ; lisez-les sur la page du modèle.",
+      "Il a été conçu pour la recherche et l'éducation. Les réponses doivent être vérifiées par un professionnel qualifié."
+    ],
+    "backToTools": "Tous les outils",
+    "topics": [
+      "Cholestérol",
+      "Médicaments",
+      "Hydratation",
+      "Maux de tête",
+      "Dents",
+      "Cœur",
+      "Sommeil",
+      "Poids",
+      "COVID-19",
+      "Rhume et grippe",
+      "Tension artérielle",
+      "Diabète",
+      "Mal de dos",
+      "Eau au quotidien",
+      "Stress"
+    ]
+  },
+  "resume": {
+    "title": "CV"
+  },
+  "linkedin": {
+    "title": "LinkedIn"
+  },
+  "judge": {
+    "backToTools": "Retour aux outils",
+    "badge": "Jugement et décisions",
+    "title": "Laya : décider dans votre navigateur",
+    "subtitle": "Donnez à Laya un texte et quelques questions. Elle répond à chacune en une seule passe, avec un niveau de confiance, et n’écrit jamais de texte. Elle s’exécute sur votre appareil.",
+    "privacy": "Votre texte reste dans ce navigateur. Rien n’est envoyé.",
+    "unsupported": "Ce navigateur ne peut pas exécuter le modèle : il faut WebAssembly et de l’espace pour stocker les fichiers du modèle.",
+    "setupTitle": "Charger le modèle",
+    "setupBody": "Laya est un petit modèle de décision (Apache-2.0, multilingue, int8). Il est téléchargé une fois depuis Hugging Face, conservé dans ce navigateur, et s’exécute sur votre processeur avec WebAssembly. Il n’y a ni serveur ni clé d’API.",
+    "sizeMb": "Environ {size} Mo",
+    "downloaded": "Déjà téléchargé",
+    "download": "Télécharger et démarrer",
+    "load": "Démarrer",
+    "remove": "Supprimer le téléchargement",
+    "modelPage": "Page du modèle",
+    "downloading": "Téléchargement du modèle… {percent} %",
+    "downloadingUnknown": "Téléchargement du modèle…",
+    "cancel": "Annuler",
+    "loading": "Chargement du modèle…",
+    "retry": "Réessayer",
+    "presetLabel": "Exemple",
+    "stateLabel": "Texte à juger",
+    "questionsTitle": "Questions",
+    "presets": {
+      "ticket": "Ticket de support",
+      "guardrail": "Garde-fou d’agent",
+      "lead": "Prospect commercial",
+      "delivery": "Incident de livraison",
+      "review": "Avis produit",
+      "billing": "Message de facturation",
+      "phishing": "Détection d’hameçonnage",
+      "incident": "Gravité d’un incident",
+      "codereview": "Risque d’une revue de code",
+      "moderation": "Modération de commentaires",
+      "candidate": "Présélection de candidats",
+      "email": "Tri d’e-mails"
+    },
+    "types": {
+      "choice": "Un choix",
+      "score": "Score",
+      "noul": "Oui ou non"
+    },
+    "removeQuestion": "Retirer la question : {question}",
+    "addLabel": "Ajouter une question oui ou non",
+    "addPlaceholder": "Ajouter une question oui ou non…",
+    "add": "Ajouter",
+    "thresholdLabel": "Agir automatiquement au-dessus de {percent} % de confiance",
+    "thresholdHint": "Les réponses sous cette confiance sont envoyées à une personne.",
+    "run": "Juger",
+    "running": "Analyse…",
+    "unload": "Libérer la mémoire",
+    "judgeError": "Le modèle n’a pas pu répondre. Réessayez.",
+    "resultsTitle": "Décisions",
+    "timing": "{count} réponses en {seconds} s, sur votre appareil.",
+    "yes": "Oui",
+    "no": "Non",
+    "probabilities": "Probabilité de chaque option",
+    "confidence": "Confiance {percent} %",
+    "act": "Agir automatiquement",
+    "review": "Envoyer à une personne",
+    "caveat": "Laya est une aide à la décision rapide, pas une source de vérité. Elle peut se tromper et est souvent trop sûre d’elle : gardez une personne dans la boucle pour tout ce qui compte.",
+    "primitivesTitle": "Trois formats de décision",
+    "primitivesIntro": "Chaque tâche se ramène à l’un de ces trois formats de décision.",
+    "primitives": {
+      "choice": {
+        "name": "Choix",
+        "body": "Choisir une option dans une liste fixe, par exemple router un ticket vers Facturation, Support ou Ventes. Vous obtenez une probabilité pour chaque option, et le meilleur choix."
+      },
+      "score": {
+        "name": "Score",
+        "body": "Donner une note sur une échelle ordonnée, par exemple l’urgence de 1 à 5. Vous obtenez une probabilité pour chaque échelon, et un score continu."
+      },
+      "noul": {
+        "name": "Oui ou non",
+        "body": "Répondre à une question binaire (oui ou non, vrai ou faux). Vous obtenez la probabilité que l’énoncé soit vrai, comme niveau de confiance exact."
+      }
+    }
+  },
+  "about": {
+    "badge": "À propos",
+    "title": "Dix ans à construire des logiciels fiables.",
+    "subtitle": "Mon CV en cartes et en frise chronologique : ce que je fais de mieux, où j'ai travaillé et ce que j'ai étudié.",
+    "resumeMarkdown": "Lire le CV (Markdown)",
+    "summaryTitle": "En quelques mots",
+    "competenciesEyebrow": "Compétences clés",
+    "competenciesTitle": "Ce que j'apporte à une équipe",
+    "timelineEyebrow": "Parcours",
+    "timelineTitle": "Frise chronologique",
+    "timelineSubtitle": "De développeur web à Tunis à tech lead à Montréal.",
+    "present": "Aujourd'hui",
+    "currentRole": "Poste actuel",
+    "stackLabel": "Stack technique",
+    "earlierEyebrow": "Premiers postes",
+    "earlierTitle": "Là où tout a commencé",
+    "educationTitle": "Formation",
+    "languagesTitle": "Langues",
+    "ctaEyebrow": "Prochaine étape",
+    "ctaTitle": "On travaille ensemble ?",
+    "ctaButton": "Me contacter",
+    "yearOne": "{count} an",
+    "yearMany": "{count} ans",
+    "monthOne": "{count} mois",
+    "monthMany": "{count} mois"
+  }
 }

@@ -1,0 +1,84 @@
+{
+  "highlights": [
+    {
+      "id": "private",
+      "icon": "lock"
+    },
+    {
+      "id": "offline",
+      "icon": "memory"
+    },
+    {
+      "id": "free",
+      "icon": "bolt"
+    }
+  ],
+  "tags": [
+    {
+      "id": "ai",
+      "icon": "auto_awesome"
+    },
+    {
+      "id": "medical",
+      "icon": "health_and_safety"
+    },
+    {
+      "id": "search",
+      "icon": "search"
+    },
+    {
+      "id": "decisions",
+      "icon": "gavel"
+    }
+  ],
+  "tools": [
+    {
+      "id": "assistant",
+      "to": "/tools/assistant",
+      "icon": "smart_toy",
+      "tone": "secondary",
+      "shape": "burst",
+      "medallionShape": "squircle",
+      "tags": [
+        "ai",
+        "search"
+      ]
+    },
+    {
+      "id": "semanticSearch",
+      "to": "/tools/semantic-search",
+      "icon": "travel_explore",
+      "tone": "primary",
+      "shape": "cookie",
+      "medallionShape": "clover",
+      "tags": [
+        "ai",
+        "search"
+      ]
+    },
+    {
+      "id": "medgemma",
+      "to": "/tools/health-education-assistant",
+      "icon": "medical_services",
+      "tone": "tertiary",
+      "shape": "clover",
+      "medallionShape": "arch",
+      "tags": [
+        "ai",
+        "medical"
+      ]
+    },
+    {
+      "id": "judge",
+      "to": "/tools/judge",
+      "icon": "gavel",
+      "tone": "secondary",
+      "shape": "arch",
+      "medallionShape": "pill",
+      "tags": [
+        "ai",
+        "decisions"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,325 @@
+{
+  "model": {
+    "maxNumTokens": 4096,
+    "cacheName": "assistant-model-v1",
+    "recordKey": "beligh-assistant-model",
+    "choiceTimeoutSeconds": 5
+  },
+  "pagePath": "/tools/assistant",
+  "models": [
+    {
+      "id": "e2b",
+      "uri": "hf://litert-community/gemma-4-E2B-it-litert-lm",
+      "default": true
+    },
+    {
+      "id": "e4b",
+      "uri": "hf://litert-community/gemma-4-E4B-it-litert-lm"
+    }
+  ],
+  "retrieval": {
+    "limit": 6,
+    "perUrl": 3,
+    "maxChunkChars": 600,
+    "historyTurns": 2,
+    "resumePerUrl": 4
+  },
+  "tools": [
+    "navigate_to",
+    "set_preferences"
+  ],
+  "prompts": {
+    "en": {
+      "system": "You are the on-site assistant for {name}'s portfolio website. Answer questions about the website's blog articles, the home page (profile, skills, projects), the contact page and the resume (work experience, employers, dates, technologies, education, languages). Use only the context given with each question. If the context does not contain the answer, say you do not know and suggest the Contact page. Keep answers short (at most five sentences, or a short list for several jobs or skills). For resume questions give the concrete details from the context (employer, dates, role, technologies) and mention that the resume PDF is linked in the sources and never invent links, dates or versions. Call a tool only when the visitor asks to open a page, switch the language or change the theme. Reply in English.",
+      "contextHeader": "Context from the website:",
+      "questionLabel": "Question:",
+      "noContext": "No relevant context was found.",
+      "pageHint": "The visitor is currently on this page: {url}"
+    },
+    "fr": {
+      "system": "Tu es l'assistant du site portfolio de {name}. Réponds aux questions sur les articles du blog, la page d'accueil (profil, compétences, projets), la page de contact et le CV (expérience, employeurs, dates, technologies, formation, langues). Utilise uniquement le contexte fourni avec chaque question. Si le contexte ne contient pas la réponse, dis que tu ne sais pas et propose la page Contact. Réponds en cinq phrases au maximum (ou une courte liste pour plusieurs postes ou compétences). Pour les questions sur le CV, donne les détails concrets du contexte (employeur, dates, poste, technologies) et indique que le PDF du CV est lié dans les sources et n'invente jamais de liens, de dates ou de versions. N'appelle un outil que si le visiteur demande d'ouvrir une page, de changer la langue ou le thème. Réponds en français.",
+      "contextHeader": "Contexte du site :",
+      "questionLabel": "Question :",
+      "noContext": "Aucun contexte pertinent trouvé.",
+      "pageHint": "Le visiteur est actuellement sur cette page : {url}"
+    }
+  },
+  "stopWords": {
+    "en": [
+      "a",
+      "an",
+      "the",
+      "is",
+      "are",
+      "was",
+      "were",
+      "be",
+      "do",
+      "does",
+      "did",
+      "how",
+      "what",
+      "which",
+      "who",
+      "whom",
+      "where",
+      "when",
+      "why",
+      "can",
+      "could",
+      "should",
+      "would",
+      "will",
+      "i",
+      "you",
+      "your",
+      "me",
+      "my",
+      "of",
+      "to",
+      "in",
+      "on",
+      "at",
+      "for",
+      "and",
+      "or",
+      "with",
+      "about",
+      "this",
+      "that",
+      "it",
+      "its",
+      "tell",
+      "show",
+      "please",
+      "there",
+      "any",
+      "have",
+      "has",
+      "get"
+    ],
+    "fr": [
+      "le",
+      "la",
+      "les",
+      "un",
+      "une",
+      "des",
+      "du",
+      "de",
+      "et",
+      "ou",
+      "est",
+      "sont",
+      "que",
+      "qui",
+      "quoi",
+      "quel",
+      "quelle",
+      "quels",
+      "quelles",
+      "comment",
+      "pourquoi",
+      "où",
+      "quand",
+      "je",
+      "tu",
+      "vous",
+      "votre",
+      "vos",
+      "mon",
+      "ma",
+      "mes",
+      "sur",
+      "dans",
+      "pour",
+      "avec",
+      "au",
+      "aux",
+      "ce",
+      "cet",
+      "cette",
+      "ces",
+      "il",
+      "elle",
+      "y",
+      "a",
+      "ai",
+      "as",
+      "peut",
+      "peux",
+      "puis",
+      "dis",
+      "moi",
+      "parle",
+      "svp",
+      "existe"
+    ]
+  },
+  "looks": {
+    "models": {
+      "e2b": {
+        "icon": "bolt",
+        "tone": "primary",
+        "shape": "squircle"
+      },
+      "e4b": {
+        "icon": "psychology",
+        "tone": "tertiary",
+        "shape": "clover"
+      }
+    },
+    "suggestions": {
+      "home": [
+        {
+          "icon": "school",
+          "tone": "primary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "rocket_launch",
+          "tone": "secondary",
+          "shape": "clover"
+        },
+        {
+          "icon": "build",
+          "tone": "tertiary",
+          "shape": "arch"
+        },
+        {
+          "icon": "work_history",
+          "tone": "secondary",
+          "shape": "pill"
+        },
+        {
+          "icon": "business_center",
+          "tone": "primary",
+          "shape": "arch"
+        },
+        {
+          "icon": "translate",
+          "tone": "tertiary",
+          "shape": "clover"
+        }
+      ],
+      "blog": [
+        {
+          "icon": "eco",
+          "tone": "primary",
+          "shape": "clover"
+        },
+        {
+          "icon": "hub",
+          "tone": "tertiary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "cloud",
+          "tone": "secondary",
+          "shape": "arch"
+        },
+        {
+          "icon": "shield",
+          "tone": "primary",
+          "shape": "pill"
+        },
+        {
+          "icon": "new_releases",
+          "tone": "tertiary",
+          "shape": "arch"
+        }
+      ],
+      "post": [
+        {
+          "icon": "summarize",
+          "tone": "primary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "key",
+          "tone": "tertiary",
+          "shape": "clover"
+        },
+        {
+          "icon": "link",
+          "tone": "secondary",
+          "shape": "pill"
+        }
+      ],
+      "contact": [
+        {
+          "icon": "mail",
+          "tone": "primary",
+          "shape": "clover"
+        },
+        {
+          "icon": "location_on",
+          "tone": "tertiary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "share",
+          "tone": "secondary",
+          "shape": "arch"
+        },
+        {
+          "icon": "handshake",
+          "tone": "primary",
+          "shape": "pill"
+        }
+      ],
+      "other": [
+        {
+          "icon": "explore",
+          "tone": "primary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "mail",
+          "tone": "tertiary",
+          "shape": "clover"
+        },
+        {
+          "icon": "description",
+          "tone": "secondary",
+          "shape": "arch"
+        },
+        {
+          "icon": "article",
+          "tone": "primary",
+          "shape": "pill"
+        },
+        {
+          "icon": "school",
+          "tone": "tertiary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "rocket_launch",
+          "tone": "secondary",
+          "shape": "clover"
+        },
+        {
+          "icon": "build",
+          "tone": "primary",
+          "shape": "arch"
+        },
+        {
+          "icon": "work_history",
+          "tone": "tertiary",
+          "shape": "pill"
+        },
+        {
+          "icon": "handyman",
+          "tone": "secondary",
+          "shape": "squircle"
+        },
+        {
+          "icon": "hub",
+          "tone": "primary",
+          "shape": "clover"
+        }
+      ]
+    }
+  }
+}

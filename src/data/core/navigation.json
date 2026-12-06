@@ -1,0 +1,46 @@
+{
+  "navItems": [
+    {
+      "id": "home",
+      "to": "/",
+      "icon": "home",
+      "end": true
+    },
+    {
+      "id": "about",
+      "to": "/about",
+      "icon": "person",
+      "end": false
+    },
+    {
+      "id": "blog",
+      "to": "/blog",
+      "icon": "article",
+      "end": false
+    },
+    {
+      "id": "tools",
+      "to": "/tools",
+      "icon": "build",
+      "end": false
+    },
+    {
+      "id": "contact",
+      "to": "/contact",
+      "icon": "mail",
+      "end": false
+    }
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "label": "EN",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "label": "FR",
+      "name": "Français"
+    }
+  ]
+}

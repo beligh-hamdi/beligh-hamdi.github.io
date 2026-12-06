@@ -5,7 +5,7 @@ Design tokens and component primitives live in `src/index.css`.
 ## Color System & Dynamic Palettes
 
 - **Default Theme**: Light (`light`), switching to Dark (`dark`) only when toggled by the user (persisted in `localStorage` under `beligh-theme`).
-- **4 Dynamic Palettes** (defined in `src/data/palettes.json`, CSS tokens in `src/index.css`):
+- **4 Dynamic Palettes** (defined in `src/data/core/palettes.json`, CSS tokens in `src/index.css`):
   - `indigo` (default)
   - `emerald`
   - `terracotta`
