@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { searchPostSlugs } from '../data/search';
 import { BLOG_CATEGORIES, BLOG_PAGE_SIZE, BLOG_POSTS, type BlogPost } from '../data/posts';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import {
@@ -43,21 +44,19 @@ export function BlogPage() {
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredPosts = useMemo(() => {
-    return BLOG_POSTS.filter((post) => {
+    // With a query, MiniSearch decides which articles match and in what (relevance) order.
+    const rankedSlugs = normalizedQuery ? searchPostSlugs(normalizedQuery) : null;
+    const rank = rankedSlugs ? new Map(rankedSlugs.map((slug, i) => [slug, i])) : null;
+    const matches = BLOG_POSTS.filter((post) => {
       if (showBookmarkedOnly && !bookmarkedSlugs.includes(post.slug)) {
         return false;
       }
       const matchesCategory =
         selectedCategory === 'All' || post.category === selectedCategory;
       if (!matchesCategory) return false;
-      if (!normalizedQuery) return true;
-      return (
-        post.title.toLowerCase().includes(normalizedQuery) ||
-        post.excerpt.toLowerCase().includes(normalizedQuery) ||
-        post.category.toLowerCase().includes(normalizedQuery) ||
-        post.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
-      );
+      return rank ? rank.has(post.slug) : true;
     });
+    return rank ? matches.sort((a, b) => rank.get(a.slug)! - rank.get(b.slug)!) : matches;
   }, [selectedCategory, normalizedQuery, showBookmarkedOnly, bookmarkedSlugs]);
 
   const showFeaturedBanner =

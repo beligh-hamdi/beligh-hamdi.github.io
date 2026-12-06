@@ -17,3 +17,7 @@ The site deploys automatically from the `main` branch using `.github/workflows/d
 
 - **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
 - Ensure no separate repository (such as `beligh-hamdi/blog`) has GitHub Pages enabled on a conflicting path (`/blog`).
+
+## Scheduled articles
+
+An article whose file name date (YYYY-MM-DD) is after today is hidden in the browser until that date (`src/data/posts.ts` compares it with the visitor's current date). This is a frontend-only check: no workflow change, and the pre-rendered page, sitemap and llms.txt entries are not filtered.

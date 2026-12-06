@@ -47,7 +47,19 @@ export const BLOG_PAGE_SIZE = index.pageSize;
 
 /** Newest first: sort by the ISO date in the file name, newest on top. */
 const fileDate = (path: string) => path.slice(path.lastIndexOf('/') + 1);
+/** Today as YYYY-MM-DD in the visitor's local time zone. */
+const todayIso = () => {
+  const now = new Date();
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+};
+
+/** Articles dated after today stay hidden until their publication date (the date is the file name). */
+const isPublished = (path: string, today: string) => fileDate(path).slice(0, 10) <= today;
+
+const TODAY = todayIso();
 export const BLOG_POSTS: BlogPost[] = Object.keys(postModules)
+  .filter((path) => isPublished(path, TODAY))
   .sort((a, b) => fileDate(b).localeCompare(fileDate(a)))
   .map((path) => postModules[path]);
 
