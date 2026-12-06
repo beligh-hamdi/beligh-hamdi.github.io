@@ -1,0 +1,28 @@
+# Progressive Web App (PWA) & Offline Support
+
+PWA capabilities are configured with `vite-plugin-pwa` (Workbox) in `vite.config.ts` and handled in the UI by `src/components/PwaManager.tsx`.
+
+## Manifest & Icons
+
+- Manifest generated automatically at `/manifest.webmanifest` during `npm run build` (`display: standalone`, `start_url: /`, `theme_color: #4f46e5`, `background_color: #fbf8ff`).
+- App shortcuts for **Home**, **Blog**, and **Contact**.
+- PNG icons stored in `public/icons/`:
+  - `apple-touch-icon.png` (`180×180`)
+  - `pwa-192x192.png` (`192×192`, purpose `any`)
+  - `pwa-512x512.png` (`512×512`, purpose `any`)
+  - `pwa-maskable-512x512.png` (`512×512`, purpose `maskable`)
+
+## Install Prompt & Offline Notifications
+
+`src/components/PwaManager.tsx`:
+- Captures the browser `beforeinstallprompt` event and displays an M3 Expressive install banner with **Install** and **Later** actions (tracked in Redux `ui` slice).
+- Shows an M3 Snackbar when the app is installed (`appinstalled`) or when connectivity toggles (`offline` / `online`).
+
+## Caching Strategy
+
+- **Precache**: App shell assets (`js`, `css`, `html`, `svg`, `png`, `json`, `txt`, `xml`) via Workbox `autoUpdate`.
+- **Runtime Cache**:
+  - Google Fonts stylesheets (`StaleWhileRevalidate`)
+  - Google Fonts webfonts (`CacheFirst`, 1 year)
+  - GitHub avatar image (`StaleWhileRevalidate`, 7 days)
+- `robots.txt`, `llms.txt`, and `sitemap.xml` are excluded from `navigateFallback` so bots always receive raw text/XML files.

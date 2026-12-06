@@ -1,6 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo, type MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { BLOG_CATEGORIES, BLOG_POSTS, type BlogCategory, type BlogPost } from '../data/posts';
+import { BLOG_CATEGORIES, BLOG_POSTS, type BlogPost } from '../data/posts';
+import { useAppDispatch, useAppSelector } from '../store/hooks';
+import {
+  resetBlogFilters,
+  setSearchQuery,
+  setSelectedCategory,
+  toggleBookmark,
+  toggleBookmarkedOnly,
+} from '../store/slices/blogSlice';
+import { showSnackbar } from '../store/slices/uiSlice';
+import { useI18n } from '../hooks/useI18n';
 import { CoverArtShape, SoftBurstShape } from '../components/ExpressiveShapes';
 import { MaterialSymbol } from '../components/MaterialSymbol';
 
@@ -16,13 +26,18 @@ function getCoverToneClasses(tone: BlogPost['coverTone']) {
 }
 
 export function BlogPage() {
-  const [selectedCategory, setSelectedCategory] = useState<'All' | BlogCategory>('All');
-  const [searchQuery, setSearchQuery] = useState('');
+  const dispatch = useAppDispatch();
+  const { selectedCategory, searchQuery, showBookmarkedOnly, bookmarkedSlugs, readSlugs } =
+    useAppSelector((state) => state.blog);
+  const { t, format } = useI18n();
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredPosts = useMemo(() => {
     return BLOG_POSTS.filter((post) => {
+      if (showBookmarkedOnly && !bookmarkedSlugs.includes(post.slug)) {
+        return false;
+      }
       const matchesCategory =
         selectedCategory === 'All' || post.category === selectedCategory;
       if (!matchesCategory) return false;
@@ -31,13 +46,16 @@ export function BlogPage() {
         post.title.toLowerCase().includes(normalizedQuery) ||
         post.excerpt.toLowerCase().includes(normalizedQuery) ||
         post.category.toLowerCase().includes(normalizedQuery) ||
-        post.tags.some((t) => t.toLowerCase().includes(normalizedQuery))
+        post.tags.some((tag) => tag.toLowerCase().includes(normalizedQuery))
       );
     });
-  }, [selectedCategory, normalizedQuery]);
+  }, [selectedCategory, normalizedQuery, showBookmarkedOnly, bookmarkedSlugs]);
 
   const showFeaturedBanner =
-    selectedCategory === 'All' && normalizedQuery === '' && filteredPosts.length > 0;
+    selectedCategory === 'All' &&
+    normalizedQuery === '' &&
+    !showBookmarkedOnly &&
+    filteredPosts.length > 0;
   const featuredPost = showFeaturedBanner
     ? filteredPosts.find((p) => p.featured) ?? filteredPosts[0]
     : null;
@@ -45,11 +63,22 @@ export function BlogPage() {
     ? filteredPosts.filter((p) => p.slug !== featuredPost.slug)
     : filteredPosts;
 
+  const handleBookmarkClick = (event: MouseEvent<HTMLButtonElement>, slug: string) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const wasBookmarked = bookmarkedSlugs.includes(slug);
+    dispatch(toggleBookmark(slug));
+    dispatch(
+      showSnackbar(
+        wasBookmarked ? t.blog.unsavedSnackbar : t.blog.savedSnackbar,
+        wasBookmarked ? 'bookmark_remove' : 'bookmark_added',
+      ),
+    );
+  };
+
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      {/* ================================================================
-          1. Editorial Blog Header + Full-Pill Search + Morphing Chips
-          ================================================================ */}
+      {/* 1. Editorial Blog Header + Full-Pill Search + Morphing Chips */}
       <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 m3-stagger-enter">
         <SoftBurstShape className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 text-[var(--md-sys-color-secondary-container)] opacity-60" />
 
@@ -58,14 +87,13 @@ export function BlogPage() {
             <div className="max-w-2xl">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)] px-3.5 py-1 m3-label-medium font-bold">
                 <MaterialSymbol name="edit_note" filled size={16} />
-                <span>Beligh&apos;s Journal</span>
+                <span>{t.blog.badge}</span>
               </span>
               <h1 className="m3-display-medium mt-3 text-[var(--md-sys-color-on-surface)]">
-                Writing on AI, web frameworks, and modern engineering.
+                {t.blog.title}
               </h1>
               <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)] mt-2.5">
-                Essays and field notes on Model Context Protocol (MCP), autonomous AI agents,
-                full-stack web architecture, and developer tooling.
+                {t.blog.subtitle}
               </p>
             </div>
 
@@ -74,12 +102,11 @@ export function BlogPage() {
                 {filteredPosts.length}
               </div>
               <div className="m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
-                {filteredPosts.length === 1 ? 'Article' : 'Articles'}
+                {filteredPosts.length === 1 ? t.blog.articleSingular : t.blog.articlePlural}
               </div>
             </div>
           </div>
 
-          {/* M3 Full-Pill Search Bar */}
           <div className="relative max-w-xl">
             <MaterialSymbol
               name="search"
@@ -89,16 +116,16 @@ export function BlogPage() {
             <input
               type="search"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search articles, topics, or tags (e.g. MCP, AI, agents, Astro)..."
-              aria-label="Search blog articles"
+              onChange={(e) => dispatch(setSearchQuery(e.target.value))}
+              placeholder={t.blog.searchPlaceholder}
+              aria-label={t.blog.searchAriaLabel}
               className="m3-input !rounded-full focus:!rounded-[16px] !pl-12 !pr-12 !bg-[var(--md-sys-color-surface-container-high)] focus:!bg-[var(--md-sys-color-surface-container-lowest)]"
             />
             {searchQuery && (
               <button
                 type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
+                onClick={() => dispatch(setSearchQuery(''))}
+                aria-label={t.blog.clearSearch}
                 className="absolute right-2 top-1/2 -translate-y-1/2 inline-flex h-10 w-10 items-center justify-center rounded-full text-[var(--md-sys-color-on-surface-variant)] hover:bg-[color-mix(in_srgb,var(--md-sys-color-primary)_10%,transparent)] cursor-pointer"
               >
                 <MaterialSymbol name="close" size={20} />
@@ -106,10 +133,10 @@ export function BlogPage() {
             )}
           </div>
 
-          {/* Shape-Morphing Filter Chips (Pill -> 12px Rounded Square on selection) */}
+          {/* Shape-Morphing Category & Bookmarks Filter Chips (Redux-backed) */}
           <div
             role="group"
-            aria-label="Filter articles by category"
+            aria-label={t.blog.filterAriaLabel}
             className="flex flex-wrap items-center gap-2"
           >
             {BLOG_CATEGORIES.map((category) => {
@@ -119,21 +146,29 @@ export function BlogPage() {
                   key={category}
                   type="button"
                   aria-pressed={isSelected}
-                  onClick={() => setSelectedCategory(category)}
+                  onClick={() => dispatch(setSelectedCategory(category))}
                   className={`m3-chip ${isSelected ? 'is-active' : ''}`}
                 >
                   {isSelected && <MaterialSymbol name="check" filled size={17} />}
-                  <span>{category}</span>
+                  <span>{t.blog.categories[category]}</span>
                 </button>
               );
             })}
+
+            <button
+              type="button"
+              aria-pressed={showBookmarkedOnly}
+              onClick={() => dispatch(toggleBookmarkedOnly())}
+              className={`m3-chip ${showBookmarkedOnly ? 'is-active' : ''}`}
+            >
+              <MaterialSymbol name="bookmark" filled={showBookmarkedOnly} size={17} />
+              <span>{format(t.blog.bookmarkedOnly, { count: bookmarkedSlugs.length })}</span>
+            </button>
           </div>
         </div>
       </section>
 
-      {/* ================================================================
-          2. Featured Article Card
-          ================================================================ */}
+      {/* 2. Featured Article Card */}
       {featuredPost && (
         <Link
           to={`/blog/${featuredPost.slug}`}
@@ -146,14 +181,33 @@ export function BlogPage() {
               shape={featuredPost.coverShape}
               className="pointer-events-none absolute -right-12 -bottom-14 h-64 w-64 opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12"
             />
-            <div className="relative z-10 flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-primary)] px-3.5 py-1 m3-label-medium font-bold shadow-xs">
-                <MaterialSymbol name="star" filled size={15} />
-                Featured Essay
-              </span>
-              <span className="rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/80 text-[var(--md-sys-color-on-surface)] px-3 py-1 m3-label-medium">
-                {featuredPost.category}
-              </span>
+            <div className="relative z-10 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-primary)] px-3.5 py-1 m3-label-medium font-bold shadow-xs">
+                  <MaterialSymbol name="star" filled size={15} />
+                  {t.blog.featuredEssay}
+                </span>
+                <span className="rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/80 text-[var(--md-sys-color-on-surface)] px-3 py-1 m3-label-medium">
+                  {t.blog.categories[featuredPost.category]}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={(e) => handleBookmarkClick(e, featuredPost.slug)}
+                aria-label={
+                  bookmarkedSlugs.includes(featuredPost.slug)
+                    ? t.blog.removeBookmark
+                    : t.blog.saveBookmark
+                }
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/90 text-[var(--md-sys-color-primary)] transition-transform hover:scale-110 cursor-pointer"
+              >
+                <MaterialSymbol
+                  name="bookmark"
+                  filled={bookmarkedSlugs.includes(featuredPost.slug)}
+                  size={20}
+                />
+              </button>
             </div>
 
             <div className="relative z-10 mt-8 inline-flex h-16 w-16 items-center justify-center rounded-[22px] bg-[var(--md-sys-color-surface-container-lowest)]/90 text-[var(--md-sys-color-on-surface)] shadow-sm transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
@@ -167,6 +221,11 @@ export function BlogPage() {
                 <span>{featuredPost.date}</span>
                 <span>•</span>
                 <span>{featuredPost.readTime}</span>
+                {readSlugs.includes(featuredPost.slug) && (
+                  <span className="rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] px-2.5 py-0.5 text-[11px] font-bold">
+                    {t.blog.readBadge}
+                  </span>
+                )}
               </div>
               <h2 className="m3-headline-large text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors">
                 {featuredPost.title}
@@ -188,7 +247,7 @@ export function BlogPage() {
                 ))}
               </div>
               <span className="inline-flex items-center gap-1.5 m3-label-large text-[var(--md-sys-color-primary)]">
-                <span>Read full article</span>
+                <span>{t.blog.readFullArticle}</span>
                 <MaterialSymbol name="arrow_forward" size={18} className="m3-arrow-glide" />
               </span>
             </div>
@@ -196,90 +255,104 @@ export function BlogPage() {
         </Link>
       )}
 
-      {/* ================================================================
-          3. Articles Grid or Empty State
-          ================================================================ */}
+      {/* 3. Articles Grid or Empty State */}
       {filteredPosts.length === 0 ? (
         <div className="m3-card p-10 sm:p-14 text-center flex flex-col items-center gap-4">
           <div className="inline-flex h-16 w-16 items-center justify-center rounded-[22px] bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)]">
             <MaterialSymbol name="search_off" filled size={30} />
           </div>
           <h2 className="m3-headline-small text-[var(--md-sys-color-on-surface)]">
-            No matching articles found
+            {t.blog.emptyTitle}
           </h2>
           <p className="m3-body-medium max-w-md text-[var(--md-sys-color-on-surface-variant)]">
-            Try clearing your search terms or switching back to all categories.
+            {t.blog.emptySubtitle}
           </p>
           <button
             type="button"
-            onClick={() => {
-              setSelectedCategory('All');
-              setSearchQuery('');
-            }}
+            onClick={() => dispatch(resetBlogFilters())}
             className="m3-btn-tonal mt-2"
           >
             <MaterialSymbol name="restart_alt" size={19} />
-            <span>Reset filters</span>
+            <span>{t.blog.resetFilters}</span>
           </button>
         </div>
       ) : (
-        <section aria-label="Blog articles" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {gridPosts.map((post, index) => (
-            <Link
-              key={post.slug}
-              to={`/blog/${post.slug}`}
-              style={{ animationDelay: `${Math.min(index * 55, 300)}ms` }}
-              className="group m3-card m3-card-interactive m3-stagger-enter overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                <div
-                  className={`relative h-36 px-6 flex items-center justify-between overflow-hidden ${getCoverToneClasses(post.coverTone)}`}
-                >
-                  <CoverArtShape
-                    shape={post.coverShape}
-                    className="pointer-events-none absolute -right-8 -bottom-10 h-44 w-44 opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12"
-                  />
-                  <span className="relative z-10 rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/85 text-[var(--md-sys-color-on-surface)] px-3 py-1 m3-label-medium">
-                    {post.category}
-                  </span>
-                  <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-[var(--md-sys-color-surface-container-lowest)]/85 text-[var(--md-sys-color-on-surface)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
-                    <MaterialSymbol name={post.icon} filled size={22} />
-                  </span>
-                </div>
-
-                <div className="p-6 flex flex-col gap-2.5">
-                  <div className="flex items-center gap-2 m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
-                    <span>{post.date}</span>
-                    <span>•</span>
-                    <span>{post.readTime}</span>
-                  </div>
-                  <h2 className="m3-title-large text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors">
-                    {post.title}
-                  </h2>
-                  <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)]">
-                    {post.excerpt}
-                  </p>
-                </div>
-              </div>
-
-              <div className="px-6 pb-6 pt-2 flex flex-col gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {post.tags.slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-[8px] bg-[var(--md-sys-color-surface-container-low)] px-2.5 py-0.5 m3-label-medium text-[var(--md-sys-color-on-surface-variant)]"
-                    >
-                      #{tag}
+        <section aria-label={t.blog.articlePlural} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {gridPosts.map((post, index) => {
+            const isBookmarked = bookmarkedSlugs.includes(post.slug);
+            const isRead = readSlugs.includes(post.slug);
+            return (
+              <Link
+                key={post.slug}
+                to={`/blog/${post.slug}`}
+                style={{ animationDelay: `${Math.min(index * 55, 300)}ms` }}
+                className="group m3-card m3-card-interactive m3-stagger-enter overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  <div
+                    className={`relative h-36 px-6 flex items-center justify-between overflow-hidden ${getCoverToneClasses(post.coverTone)}`}
+                  >
+                    <CoverArtShape
+                      shape={post.coverShape}
+                      className="pointer-events-none absolute -right-8 -bottom-10 h-44 w-44 opacity-20 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-12"
+                    />
+                    <span className="relative z-10 rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/85 text-[var(--md-sys-color-on-surface)] px-3 py-1 m3-label-medium">
+                      {t.blog.categories[post.category]}
                     </span>
-                  ))}
+                    <div className="relative z-10 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => handleBookmarkClick(e, post.slug)}
+                        aria-label={isBookmarked ? t.blog.removeBookmark : t.blog.saveBookmark}
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-[var(--md-sys-color-surface-container-lowest)]/90 text-[var(--md-sys-color-primary)] transition-transform hover:scale-110 cursor-pointer"
+                      >
+                        <MaterialSymbol name="bookmark" filled={isBookmarked} size={19} />
+                      </button>
+                      <span className="inline-flex h-11 w-11 items-center justify-center rounded-[14px] bg-[var(--md-sys-color-surface-container-lowest)]/85 text-[var(--md-sys-color-on-surface)] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6">
+                        <MaterialSymbol name={post.icon} filled size={22} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-6 flex flex-col gap-2.5">
+                    <div className="flex items-center gap-2 m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
+                      <span>{post.date}</span>
+                      <span>•</span>
+                      <span>{post.readTime}</span>
+                      {isRead && (
+                        <span className="rounded-full bg-[var(--md-sys-color-secondary-container)] text-[var(--md-sys-color-on-secondary-container)] px-2 py-0.5 text-[11px] font-bold">
+                          {t.blog.readBadge}
+                        </span>
+                      )}
+                    </div>
+                    <h2 className="m3-title-large text-[var(--md-sys-color-on-surface)] group-hover:text-[var(--md-sys-color-primary)] transition-colors">
+                      {post.title}
+                    </h2>
+                    <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)]">
+                      {post.excerpt}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_45%,transparent)] text-[var(--md-sys-color-primary)] m3-label-large">
-                  <span>Read article</span>
-                  <MaterialSymbol name="arrow_forward" size={18} className="m3-arrow-glide" />
+
+                <div className="px-6 pb-6 pt-2 flex flex-col gap-3">
+                  <div className="flex flex-wrap gap-1.5">
+                    {post.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-[8px] bg-[var(--md-sys-color-surface-container-low)] px-2.5 py-0.5 m3-label-medium text-[var(--md-sys-color-on-surface-variant)]"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                  <div className="flex items-center justify-between pt-2 border-t border-[color-mix(in_srgb,var(--md-sys-color-outline-variant)_45%,transparent)] text-[var(--md-sys-color-primary)] m3-label-large">
+                    <span>{t.blog.readArticle}</span>
+                    <MaterialSymbol name="arrow_forward" size={18} className="m3-arrow-glide" />
+                  </div>
                 </div>
-              </div>
-            </Link>
-          ))}
+              </Link>
+            );
+          })}
         </section>
       )}
     </div>

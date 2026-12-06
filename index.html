@@ -5,10 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Beligh Hamdi — Lead Full-Stack Developer (Java, Spring, Angular & AI) in Montreal, Canada. Explore projects, technical writing, and get in touch."
+      content="Beligh Hamdi — Principal & Lead Full-Stack Developer (Java, Spring Boot, Angular, React & AI) in Montreal, Canada. Explore projects, technical blog, and contact."
     />
-    <title>Beligh Hamdi — Lead Full-Stack Developer</title>
+    <meta name="author" content="Beligh Hamdi" />
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Beligh Hamdi" />
+
+    <!-- Canonical & OpenGraph / Twitter -->
+    <link rel="canonical" href="https://beligh-hamdi.github.io/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beligh Hamdi" />
+    <meta property="og:url" content="https://beligh-hamdi.github.io/" />
+    <meta property="og:title" content="Beligh Hamdi — Principal & Lead Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Montreal-based Principal & Lead Full-Stack Developer focusing on Java, Spring Boot, Angular, React, TypeScript, Material Design 3, and AI/MCP tooling."
+    />
+    <meta property="og:image" content="https://beligh-hamdi.github.io/icons/pwa-512x512.png" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@belighpro" />
+    <meta name="twitter:title" content="Beligh Hamdi — Principal & Lead Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack architecture, Java/Spring/Angular, Material Design 3, and AI/MCP engineering notes."
+    />
+    <meta name="twitter:image" content="https://beligh-hamdi.github.io/icons/pwa-512x512.png" />
+
+    <title>Beligh Hamdi — Principal &amp; Lead Full-Stack Developer</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -19,12 +47,36 @@
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
       rel="stylesheet"
     />
+
+    <!-- Structured Data (JSON-LD) for Search Engines & AI Bots -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Beligh Hamdi",
+        "url": "https://beligh-hamdi.github.io/",
+        "image": "https://avatars.githubusercontent.com/u/1937958?v=4",
+        "jobTitle": "Principal & Lead Full-Stack Developer",
+        "email": "mailto:beligh.hamdi@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Montreal",
+          "addressCountry": "CA"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/beligh/",
+          "https://github.com/beligh-hamdi",
+          "https://medium.com/@beligh.hamdi",
+          "https://twitter.com/belighpro"
+        ]
+      }
+    </script>
+
     <script>
       (function () {
         try {
           // Default to light theme; only apply dark if explicitly saved in localStorage
-          var storedTheme = localStorage.getItem('beligh-theme');
-          if (storedTheme === 'dark') {
+          if (localStorage.getItem('beligh-theme') === 'dark') {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');
@@ -33,6 +85,9 @@
           if (storedPalette) {
             document.documentElement.setAttribute('data-palette', storedPalette);
           }
+          var storedLang = localStorage.getItem('beligh-lang');
+          document.documentElement.setAttribute('lang', storedLang === 'fr' ? 'fr' : 'en');
+
           // Restore SPA route redirected from GitHub Pages 404.html
           var redirect = sessionStorage.getItem('gh-pages-redirect');
           if (redirect) {

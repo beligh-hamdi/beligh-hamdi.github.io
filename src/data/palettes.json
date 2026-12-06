@@ -1,0 +1,38 @@
+[
+  {
+    "id": "indigo",
+    "swatch": "#4f46e5",
+    "secondarySwatch": "#a62679",
+    "labels": {
+      "en": "Indigo",
+      "fr": "Indigo"
+    }
+  },
+  {
+    "id": "emerald",
+    "swatch": "#006c4c",
+    "secondarySwatch": "#9a4522",
+    "labels": {
+      "en": "Emerald",
+      "fr": "Émeraude"
+    }
+  },
+  {
+    "id": "terracotta",
+    "swatch": "#b23b18",
+    "secondarySwatch": "#006874",
+    "labels": {
+      "en": "Terracotta",
+      "fr": "Terre cuite"
+    }
+  },
+  {
+    "id": "ocean",
+    "swatch": "#005ac1",
+    "secondarySwatch": "#7b4997",
+    "labels": {
+      "en": "Ocean",
+      "fr": "Océan"
+    }
+  }
+]

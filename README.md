@@ -1,35 +1,22 @@
-# Beligh Hamdi — Personal Profile (`beligh-hamdi.github.io`)
+# Beligh Hamdi — Personal Profile
 
-Personal profile, portfolio, and technical blog built with **React 19**, **TypeScript**, **Vite**, **Tailwind CSS v4**, and **Material Design 3 (M3 Expressive)**.
+Personal portfolio and technical blog for **Beligh Hamdi** (`https://beligh-hamdi.github.io`), built with React 19, TypeScript, Redux Toolkit, Tailwind CSS v4, Material Design 3 Expressive, EN/FR i18n, and PWA support.
 
-## Highlights
-
-- **Pages**:
-  - **Home (`/`)** — Expressive hero surface with organic `MaterialShapes` medallion, craft pillars with contrasting hover-morphing icon medallions, selected projects, latest articles, and contact callout.
-  - **Blog (`/blog` & `/blog/:slug`)** — Full-pill live search bar, shape-morphing category filter chips, featured essay banner, and a full editorial article reader with reading progress bar and copyable code snippets.
-  - **Contact (`/contact`)** — One-click copy email with M3 Snackbar feedback, social links, shape-morphing topic chips, M3 focus-morph inputs with validation, and a morphing loading indicator.
-- **Material Design 3 Expressive System**:
-  - **4 Dynamic Color Palettes** (`Indigo`, `Emerald`, `Terracotta`, `Ocean`) × **Light & Dark modes** using all 5 tonal surface containers.
-  - **Two-Track Spring Physics** separating bouncy **Spatial** transitions from critically damped **Effects** transitions, with full `prefers-reduced-motion` support.
-  - **Adaptive Navigation**: Collapsible/expandable Navigation Rail on desktop + Floating Bottom Navigation Pill on mobile/tablet.
-  - **Variable Material Symbols Rounded** icons with smooth `FILL` & dark-mode `GRAD` adjustments.
-
-## Getting Started
+## Quick Start
 
 ```bash
 npm install
 npm run dev
-```
-
-## Build for Production
-
-```bash
 npm run build
-npm run preview
 ```
 
-## Customizing Content
+## Documentation
 
-- Edit profile details, bio, skills, email, projects, and social links in `src/data/profile.json`.
-- Add or update blog articles and categories in `src/data/posts.json`.
-- Customize M3 Expressive palettes and tokens in `src/index.css`.
+- [Architecture & JSON Data Model](docs/architecture.md)
+- [Material Design 3 Expressive System](docs/design-system.md)
+- [Redux Toolkit Architecture](docs/redux.md)
+- [PWA & Offline Support](docs/pwa.md)
+- [Internationalization (EN / FR)](docs/i18n.md)
+- [SEO, Sitemap & AI Bots (`llms.txt`)](docs/seo-and-bots.md)
+- [Deployment (GitHub Actions & Pages)](docs/deployment.md)
+- [AI Coding Agent Guide](AGENTS.md)

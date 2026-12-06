@@ -1,0 +1,31 @@
+# Material Design 3 & M3 Expressive System
+
+Design tokens and component primitives live in `src/index.css`.
+
+## Color System & Dynamic Palettes
+
+- **Default Theme**: Light (`light`), switching to Dark (`dark`) only when toggled by the user (persisted in `localStorage` under `beligh-theme`).
+- **4 Dynamic Palettes** (defined in `src/data/palettes.json`, CSS tokens in `src/index.css`):
+  - `indigo` (default)
+  - `emerald`
+  - `terracotta`
+  - `ocean`
+- **5 Tonal Surface Containers**: `surface-container-lowest`, `surface-container-low`, `surface-container`, `surface-container-high`, and `surface-container-highest` replace legacy drop-shadow elevation.
+- **State Layers**: Derived dynamically using CSS `color-mix(in srgb, ...)` for automatic light/dark/palette consistency.
+
+## Two-Track Motion Physics
+
+- **Spatial Springs** (`--m3-spring-spatial-{fast,default,slow}`): Used for `transform`, `border-radius`, shape morphing, directional arrow glide, and staggered entrances (energetic overshoot allowed).
+- **Effects Springs** (`--m3-spring-effects-{fast,default,slow}`): Used for `color`, `background-color`, `opacity`, `box-shadow`, and `font-variation-settings` (**zero bounce**, critically damped).
+- **Reduced Motion**: `@media (prefers-reduced-motion: reduce)` disables spring bounces, morph loops, and entrance animations.
+
+## Typography & Icons
+
+- **Display**: `Bricolage Grotesque` (variable)
+- **Body / UI**: `Plus Jakarta Sans`
+- **Code**: `JetBrains Mono`
+- **Icons**: `Material Symbols Rounded` variable font (`FILL`, `wght`, `GRAD`, `opsz`), with dark-mode `GRAD -25` optical adjustment and active `FILL 1` transitions.
+
+## Tailwind CSS v4 Guardrail
+
+All custom `.m3-*` classes are placed inside `@layer components` so Tailwind utility overrides (`!min-h-[44px]`, `rounded-full`, responsive padding) always compose cleanly.

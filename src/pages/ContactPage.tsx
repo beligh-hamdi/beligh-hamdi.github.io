@@ -1,18 +1,11 @@
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
-import { PROFILE } from '../data/profile';
-import { useSnackbar } from '../context/SnackbarContext';
+import { CONTACT_TOPIC_IDS, type ContactTopicId } from '../data/navigation';
+import { useAppDispatch } from '../store/hooks';
+import { showSnackbar } from '../store/slices/uiSlice';
+import { useI18n } from '../hooks/useI18n';
 import { CloverShape, SoftBurstShape } from '../components/ExpressiveShapes';
 import { MaterialSymbol } from '../components/MaterialSymbol';
-
-const CONTACT_TOPICS = [
-  'Project Inquiry',
-  'Engineering Chat',
-  'Writing / Speaking',
-  'Say Hello',
-] as const;
-
-type ContactTopic = (typeof CONTACT_TOPICS)[number];
 
 interface FormErrors {
   name?: string;
@@ -21,8 +14,9 @@ interface FormErrors {
 }
 
 export function ContactPage() {
-  const { showSnackbar } = useSnackbar();
-  const [topic, setTopic] = useState<ContactTopic>('Project Inquiry');
+  const dispatch = useAppDispatch();
+  const { t, format, profile } = useI18n();
+  const [topicId, setTopicId] = useState<ContactTopicId>(CONTACT_TOPIC_IDS[0]);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -31,25 +25,27 @@ export function ContactPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
+  const selectedTopicLabel = t.contact.topics[topicId];
+
   const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email);
-      showSnackbar(`Copied ${PROFILE.email} to clipboard`, 'content_copy');
+      await navigator.clipboard.writeText(profile.email);
+      dispatch(showSnackbar(format(t.contact.emailCopied, { email: profile.email }), 'content_copy'));
     } catch {
-      showSnackbar(`Email: ${PROFILE.email}`, 'mail');
+      dispatch(showSnackbar(profile.email, 'mail'));
     }
   };
 
   const validate = (): FormErrors => {
     const next: FormErrors = {};
     if (!name.trim() || name.trim().length < 2) {
-      next.name = 'Please enter your name.';
+      next.name = t.contact.nameError;
     }
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      next.email = 'Please enter a valid email address.';
+      next.email = t.contact.emailError;
     }
     if (!message.trim() || message.trim().length < 10) {
-      next.message = 'Please share a bit more detail (at least 10 characters).';
+      next.message = t.contact.messageError;
     }
     return next;
   };
@@ -66,14 +62,19 @@ export function ContactPage() {
     window.setTimeout(() => {
       setSubmitting(false);
       setSubmitted(true);
-      showSnackbar(`Message prepared for ${PROFILE.firstName}!`, 'check_circle');
+      dispatch(
+        showSnackbar(
+          format(t.contact.preparedSnackbar, { firstName: profile.firstName }),
+          'check_circle',
+        ),
+      );
     }, 900);
   };
 
-  const mailtoHref = `mailto:${PROFILE.email}?subject=${encodeURIComponent(
-    subject.trim() || `[${topic}] Hello from ${name.trim() || 'Website Visitor'}`,
+  const mailtoHref = `mailto:${profile.email}?subject=${encodeURIComponent(
+    subject.trim() || `[${selectedTopicLabel}] ${name.trim()}`,
   )}&body=${encodeURIComponent(
-    `Hi ${PROFILE.firstName},\n\n${message.trim()}\n\n— ${name.trim()} (${email.trim()})`,
+    `Hi ${profile.firstName},\n\n${message.trim()}\n\n— ${name.trim()} (${email.trim()})`,
   )}`;
 
   const handleReset = () => {
@@ -87,33 +88,24 @@ export function ContactPage() {
 
   return (
     <div className="flex flex-col gap-8 sm:gap-10">
-      {/* ================================================================
-          1. Contact Header Surface
-          ================================================================ */}
       <section className="m3-surface-hero relative overflow-hidden p-6 sm:p-10 m3-stagger-enter">
         <CloverShape className="pointer-events-none absolute -right-20 -bottom-24 h-64 w-64 text-[var(--md-sys-color-tertiary-container)] opacity-55" />
         <div className="relative z-10 max-w-2xl">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--md-sys-color-tertiary-container)] text-[var(--md-sys-color-on-tertiary-container)] px-3.5 py-1 m3-label-medium font-bold">
             <MaterialSymbol name="waving_hand" filled size={16} />
-            <span>Contact {PROFILE.firstName}</span>
+            <span>{format(t.contact.badge, { firstName: profile.firstName })}</span>
           </span>
           <h1 className="m3-display-medium mt-3 text-[var(--md-sys-color-on-surface)]">
-            Let&apos;s build something thoughtful together.
+            {t.contact.title}
           </h1>
           <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)] mt-2.5">
-            Whether you&apos;re exploring a product collaboration, architecture review, or just
-            want to connect about design systems and React—drop a note below.
+            {t.contact.subtitle}
           </p>
         </div>
       </section>
 
-      {/* ================================================================
-          2. Adaptive Two-Pane Contact Grid
-          ================================================================ */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Pane: Direct Channels & Availability */}
         <aside className="lg:col-span-5 flex flex-col gap-4">
-          {/* Direct Email Card */}
           <div className="m3-card p-6 flex flex-col gap-4">
             <div className="flex items-center gap-3.5">
               <div className="m3-medallion m3-medallion-squircle bg-[var(--md-sys-color-primary-container)] text-[var(--md-sys-color-on-primary-container)]">
@@ -121,10 +113,10 @@ export function ContactPage() {
               </div>
               <div className="min-w-0">
                 <span className="m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
-                  Direct Email
+                  {t.contact.directEmail}
                 </span>
                 <p className="m3-title-medium text-[var(--md-sys-color-on-surface)] truncate">
-                  {PROFILE.email}
+                  {profile.email}
                 </p>
               </div>
             </div>
@@ -136,19 +128,18 @@ export function ContactPage() {
                 className="m3-btn-tonal flex-1 !min-h-[44px]"
               >
                 <MaterialSymbol name="content_copy" size={18} />
-                <span>Copy Email</span>
+                <span>{t.contact.copyEmail}</span>
               </button>
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={`mailto:${profile.email}`}
                 className="m3-btn-outlined flex-1 !min-h-[44px]"
               >
                 <MaterialSymbol name="open_in_new" size={18} />
-                <span>Email App</span>
+                <span>{t.contact.emailApp}</span>
               </a>
             </div>
           </div>
 
-          {/* Availability & Response Time */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
             <div className="m3-card-tonal p-5 flex items-center gap-3.5">
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[var(--md-sys-color-surface-container-lowest)] text-[var(--md-sys-color-primary)]">
@@ -156,10 +147,10 @@ export function ContactPage() {
               </span>
               <div>
                 <p className="m3-title-small text-[var(--md-sys-color-on-surface)]">
-                  {PROFILE.responseTime}
+                  {profile.responseTime}
                 </p>
                 <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)] text-xs">
-                  {PROFILE.timezone}
+                  {profile.timezone}
                 </p>
               </div>
             </div>
@@ -170,22 +161,21 @@ export function ContactPage() {
               </span>
               <div>
                 <p className="m3-title-small text-[var(--md-sys-color-on-surface)]">
-                  {PROFILE.location}
+                  {profile.location}
                 </p>
                 <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)] text-xs">
-                  Available for remote &amp; hybrid teams
+                  {t.contact.remoteAvailability}
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Social Links */}
           <div className="m3-card p-6 flex flex-col gap-3">
             <h2 className="m3-title-medium text-[var(--md-sys-color-on-surface)]">
-              Elsewhere on the web
+              {t.contact.elsewhere}
             </h2>
             <div className="flex flex-col gap-2">
-              {PROFILE.socials.map((social) => {
+              {profile.socials.map((social) => {
                 const isInternal = social.url.startsWith('/');
                 const content = (
                   <>
@@ -237,7 +227,6 @@ export function ContactPage() {
           </div>
         </aside>
 
-        {/* Right Pane: Expressive Contact Form */}
         <section
           aria-labelledby="contact-form-heading"
           className="lg:col-span-7 m3-card p-6 sm:p-9 relative overflow-hidden"
@@ -255,66 +244,71 @@ export function ContactPage() {
               </div>
               <div className="max-w-md flex flex-col gap-2">
                 <h2 className="m3-headline-medium text-[var(--md-sys-color-on-surface)]">
-                  Thanks, {name.trim()}!
+                  {format(t.contact.thanksTitle, { name: name.trim() })}
                 </h2>
                 <p className="m3-body-large text-[var(--md-sys-color-on-surface-variant)]">
-                  Your <strong className="text-[var(--md-sys-color-on-surface)]">{topic}</strong>{' '}
-                  note is ready. Since this is a static GitHub Pages site, you can launch your mail
-                  client with your message pre-filled, or send another note anytime.
+                  {format(t.contact.thanksBody, { topic: selectedTopicLabel })}
                 </p>
               </div>
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                 <a href={mailtoHref} className="m3-btn-filled group">
                   <MaterialSymbol name="send" filled size={19} />
-                  <span>Open in Mail Client</span>
+                  <span>{t.contact.openMailClient}</span>
                 </a>
                 <button type="button" onClick={handleReset} className="m3-btn-tonal">
                   <MaterialSymbol name="edit" size={18} />
-                  <span>Write Another Message</span>
+                  <span>{t.contact.writeAnother}</span>
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
               <div>
-                <h2 id="contact-form-heading" className="m3-headline-small text-[var(--md-sys-color-on-surface)]">
-                  Send a message
+                <h2
+                  id="contact-form-heading"
+                  className="m3-headline-small text-[var(--md-sys-color-on-surface)]"
+                >
+                  {t.contact.formTitle}
                 </h2>
                 <p className="m3-body-medium text-[var(--md-sys-color-on-surface-variant)] mt-1">
-                  Pick a topic and tell me what you&apos;re working on.
+                  {t.contact.formSubtitle}
                 </p>
               </div>
 
-              {/* Shape-Morphing Topic Filter Chips */}
               <div className="flex flex-col gap-2">
-                <span className="m3-label-large text-[var(--md-sys-color-on-surface)]">Topic</span>
-                <div role="group" aria-label="Message topic" className="flex flex-wrap gap-2">
-                  {CONTACT_TOPICS.map((item) => {
-                    const isSelected = topic === item;
+                <span className="m3-label-large text-[var(--md-sys-color-on-surface)]">
+                  {t.contact.topicLabel}
+                </span>
+                <div
+                  role="group"
+                  aria-label={t.contact.topicAriaLabel}
+                  className="flex flex-wrap gap-2"
+                >
+                  {CONTACT_TOPIC_IDS.map((id) => {
+                    const isSelected = topicId === id;
                     return (
                       <button
-                        key={item}
+                        key={id}
                         type="button"
                         aria-pressed={isSelected}
-                        onClick={() => setTopic(item)}
+                        onClick={() => setTopicId(id)}
                         className={`m3-chip ${isSelected ? 'is-active' : ''}`}
                       >
                         {isSelected && <MaterialSymbol name="check" filled size={17} />}
-                        <span>{item}</span>
+                        <span>{t.contact.topics[id]}</span>
                       </button>
                     );
                   })}
                 </div>
               </div>
 
-              {/* Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label
                     htmlFor="contact-name"
                     className="m3-label-large text-[var(--md-sys-color-on-surface)]"
                   >
-                    Your Name
+                    {t.contact.nameLabel}
                   </label>
                   <input
                     id="contact-name"
@@ -326,7 +320,7 @@ export function ContactPage() {
                       setName(e.target.value);
                       if (errors.name) setErrors((prev) => ({ ...prev, name: undefined }));
                     }}
-                    placeholder="Alex Rivera"
+                    placeholder={t.contact.namePlaceholder}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
                     className={`m3-input ${errors.name ? 'is-error' : ''}`}
@@ -347,7 +341,7 @@ export function ContactPage() {
                     htmlFor="contact-email"
                     className="m3-label-large text-[var(--md-sys-color-on-surface)]"
                   >
-                    Email Address
+                    {t.contact.emailLabel}
                   </label>
                   <input
                     id="contact-email"
@@ -359,7 +353,7 @@ export function ContactPage() {
                       setEmail(e.target.value);
                       if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
                     }}
-                    placeholder="alex@company.com"
+                    placeholder={t.contact.emailPlaceholder}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
                     className={`m3-input ${errors.email ? 'is-error' : ''}`}
@@ -376,15 +370,14 @@ export function ContactPage() {
                 </div>
               </div>
 
-              {/* Optional Subject */}
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="contact-subject"
                   className="m3-label-large text-[var(--md-sys-color-on-surface)]"
                 >
-                  Subject{' '}
+                  {t.contact.subjectLabel}{' '}
                   <span className="font-normal text-[var(--md-sys-color-on-surface-variant)]">
-                    (optional)
+                    {t.contact.optional}
                   </span>
                 </label>
                 <input
@@ -393,18 +386,17 @@ export function ContactPage() {
                   type="text"
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  placeholder="Design system collaboration or engineering question"
+                  placeholder={t.contact.subjectPlaceholder}
                   className="m3-input"
                 />
               </div>
 
-              {/* Message */}
               <div className="flex flex-col gap-1.5">
                 <label
                   htmlFor="contact-message"
                   className="m3-label-large text-[var(--md-sys-color-on-surface)]"
                 >
-                  Message
+                  {t.contact.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -415,7 +407,7 @@ export function ContactPage() {
                     setMessage(e.target.value);
                     if (errors.message) setErrors((prev) => ({ ...prev, message: undefined }));
                   }}
-                  placeholder="Tell me a little about your project, timeline, or question..."
+                  placeholder={t.contact.messagePlaceholder}
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   className={`m3-input resize-y min-h-[140px] ${errors.message ? 'is-error' : ''}`}
@@ -431,10 +423,9 @@ export function ContactPage() {
                 )}
               </div>
 
-              {/* Submit Action with M3 Expressive Morphing Loader */}
               <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <span className="m3-label-medium text-[var(--md-sys-color-on-surface-variant)]">
-                  No spam, ever. Just a direct human reply.
+                  {t.contact.noSpam}
                 </span>
                 <button
                   type="submit"
@@ -444,11 +435,11 @@ export function ContactPage() {
                   {submitting ? (
                     <>
                       <span className="m3-expressive-loader" aria-hidden="true" />
-                      <span>Preparing...</span>
+                      <span>{t.contact.preparing}</span>
                     </>
                   ) : (
                     <>
-                      <span>Send Message</span>
+                      <span>{t.contact.sendMessage}</span>
                       <MaterialSymbol name="send" filled size={18} className="m3-arrow-glide" />
                     </>
                   )}

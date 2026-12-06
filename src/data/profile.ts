@@ -1,4 +1,5 @@
 import profileData from './profile.json';
+import type { LanguageCode } from './i18n';
 
 export interface ProfileStat {
   label: string;
@@ -43,12 +44,7 @@ export interface SocialLink {
   description: string;
 }
 
-export interface ProfileData {
-  firstName: string;
-  lastName: string;
-  fullName: string;
-  monogram: string;
-  avatarUrl?: string;
+export interface LocalizedProfileFields {
   role: string;
   headline: string;
   subheadline: string;
@@ -56,11 +52,6 @@ export interface ProfileData {
   location: string;
   timezone: string;
   responseTime: string;
-  email: string;
-  githubUrl: string;
-  linkedinUrl: string;
-  twitterUrl?: string;
-  mediumUrl?: string;
   stats: ProfileStat[];
   skills: SkillGroup[];
   pillars: CraftPillar[];
@@ -68,4 +59,28 @@ export interface ProfileData {
   socials: SocialLink[];
 }
 
-export const PROFILE = profileData as ProfileData;
+export interface ProfileBase {
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  monogram: string;
+  avatarUrl?: string;
+  email: string;
+  githubUrl: string;
+  linkedinUrl: string;
+  twitterUrl?: string;
+  mediumUrl?: string;
+  localized: Record<LanguageCode, LocalizedProfileFields>;
+}
+
+export type ResolvedProfile = Omit<ProfileBase, 'localized'> & LocalizedProfileFields;
+
+const rawProfile = profileData as ProfileBase;
+
+export function getProfile(language: LanguageCode): ResolvedProfile {
+  const { localized, ...base } = rawProfile;
+  return {
+    ...base,
+    ...localized[language],
+  };
+}

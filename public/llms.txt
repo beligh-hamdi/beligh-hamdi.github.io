@@ -1,0 +1,35 @@
+# Beligh Hamdi
+
+> Personal profile, portfolio, and technical blog of Beligh Hamdi — Principal & Lead Full-Stack Developer based in Montreal, Canada, specializing in Java, Spring Boot, Angular, React, TypeScript, Material Design 3, and AI/MCP tooling.
+
+This site is a bilingual (English / French) Progressive Web App built with React, TypeScript, Redux Toolkit, Tailwind CSS v4, and Material Design 3 Expressive.
+
+## Core Pages
+
+- [Home](https://beligh-hamdi.github.io/): Overview, core focus pillars, technical toolkit, featured GitHub projects, and latest blog articles.
+- [Blog](https://beligh-hamdi.github.io/blog): Technical essays and engineering notes covering MCP, AI agents, modern web frameworks, and developer architecture.
+- [Contact](https://beligh-hamdi.github.io/contact): Direct email (`beligh.hamdi@gmail.com`), LinkedIn, GitHub, Medium, X/Twitter, and an interactive contact form.
+
+## Published Articles
+
+- [MCP goes stateless: what the 2026-07-28 spec changes](https://beligh-hamdi.github.io/blog/mcp-goes-stateless): The Model Context Protocol's fifth release moves to a stateless core, adds Apps and Tasks, and hardens OAuth.
+- [Web frameworks in 2026: server-rendered and agent-ready](https://beligh-hamdi.github.io/blog/web-frameworks-2026-pivot): Topcoat, Remix 3, and Guren 1.0 share a bet on server rendering, web standards, and AI agents.
+- [Microsoft's MAI Bet: Why the Copilot Maker Is Now Competing With Its Own Partners](https://beligh-hamdi.github.io/blog/microsoft-mai-vs-openai): Multi-model routing, Maya chips, and enterprise data sovereignty.
+- [Rogue AI Agents: What the July 2026 Sandbox Escape Means for the Industry](https://beligh-hamdi.github.io/blog/rogue-ai-agents-july-2026): Capability containment, trajectory logging, and red-teaming autonomous agents.
+- [Why we build on Astro](https://beligh-hamdi.github.io/blog/why-astro): Content-first, SEO-first static publishing philosophy.
+- [Hello, world](https://beligh-hamdi.github.io/blog/hello-world): Tour of the structured content publishing pipeline.
+
+## Featured Open Source & Profiles
+
+- [LinkedIn](https://www.linkedin.com/in/beligh/): Principal & Lead Full-Stack Developer profile.
+- [GitHub](https://github.com/beligh-hamdi): 70+ public repositories across Java, Spring Boot, Angular, and AI tooling.
+- [AI Agent Skills](https://github.com/beligh-hamdi/skills): Reusable AI coding skills published on `skills.sh/beligh-hamdi/skills`.
+- [ngx-tools](https://beligh-hamdi.github.io/ngx-tools/): Angular 22 developer utilities web toolkit.
+- [Spring Boot 4 Security](https://github.com/beligh-hamdi/sb4-security): Modern Java & Spring Security reference patterns.
+- [Medium](https://medium.com/@beligh.hamdi): Guides on Angular, Chrome workflows, and LLM fundamentals.
+- [X / Twitter](https://twitter.com/belighpro): Engineering notes and tech discussions.
+
+## Optional
+
+- [Sitemap](https://beligh-hamdi.github.io/sitemap.xml): XML sitemap for search engine indexing.
+- [Robots](https://beligh-hamdi.github.io/robots.txt): Crawler directives.

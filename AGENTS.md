@@ -1,0 +1,49 @@
+# AGENTS.md — Coding Agent Guidelines
+
+Instructions for AI coding agents working on **beligh-hamdi.github.io**.
+
+## Non-Negotiable Rules
+
+1. **All Data Lives in JSON (`src/data/*.json`)**:
+   - Never hardcode content, profile details, navigation items, color palettes, blog posts, or UI text strings inside `.ts` or `.tsx` files.
+   - Store structured data in `src/data/profile.json`, `src/data/posts.json`, `src/data/navigation.json`, `src/data/palettes.json`, and `src/data/i18n/{en,fr}.json`.
+   - Keep `.ts` files under `src/data/` strictly as typed thin loaders/helpers.
+
+2. **Material Design 3 & M3 Expressive**:
+   - Separate **Spatial** spring transitions (`transform`, `border-radius`, shape morphing — bounce allowed) from **Effects** transitions (`color`, `background-color`, `opacity`, `box-shadow`, `font-variation-settings` — strictly zero bounce).
+   - Wrap all custom `.m3-*` CSS classes inside `@layer components` in `src/index.css` so Tailwind CSS v4 utilities override cleanly.
+   - Preserve `@media (prefers-reduced-motion: reduce)`, `>= 44–48px` touch targets, and `:focus-visible` halos.
+
+3. **Redux Toolkit Recommendations**:
+   - Use typed hooks `useAppDispatch` and `useAppSelector` from `src/store/hooks.ts` (never raw `useDispatch` / `useSelector`).
+   - Keep slice reducers 100% pure; place `localStorage` and DOM side effects in `src/store/middleware/persistenceMiddleware.ts` (`createListenerMiddleware`).
+   - Default theme is `light`; default language is `en`. Persist to `localStorage` only when changed by user actions.
+
+4. **i18n (`EN` & `FR`)**:
+   - Every visible UI string must exist in both `src/data/i18n/en.json` and `src/data/i18n/fr.json` with matching keys.
+   - Localized profile fields live under `localized.en` and `localized.fr` in `src/data/profile.json`.
+
+5. **PWA, SEO & Static Routes**:
+   - Keep `public/robots.txt`, `public/llms.txt`, and `public/sitemap.xml` up to date when adding new routes or blog articles.
+   - `vite.config.ts` automatically generates static `index.html` files for `/blog`, `/contact`, and every `/blog/<slug>` from `src/data/posts.json`.
+
+6. **Documentation**:
+   - Keep `README.md` minimal and place detailed documentation inside `/docs/`.
+
+## Verification Commands
+
+```bash
+npm run typecheck   # Strict TypeScript check
+npm run build       # tsc -b && vite build (validates PWA manifest, SW, and static SPA routes)
+npm run preview     # Local production preview
+```
+
+## Documentation Index
+
+- [Architecture](docs/architecture.md)
+- [Design System (M3 Expressive)](docs/design-system.md)
+- [Redux State Management](docs/redux.md)
+- [PWA & Offline Support](docs/pwa.md)
+- [Internationalization (EN / FR)](docs/i18n.md)
+- [SEO & AI Bots](docs/seo-and-bots.md)
+- [GitHub Pages Deployment](docs/deployment.md)

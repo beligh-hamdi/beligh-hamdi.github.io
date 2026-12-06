@@ -1,0 +1,8 @@
+# robots.txt for https://beligh-hamdi.github.io
+User-agent: *
+Allow: /
+
+# AI / LLM discovery
+# See https://beligh-hamdi.github.io/llms.txt
+
+Sitemap: https://beligh-hamdi.github.io/sitemap.xml

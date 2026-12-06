@@ -1,0 +1,40 @@
+{
+  "navItems": [
+    {
+      "id": "home",
+      "to": "/",
+      "icon": "home",
+      "end": true
+    },
+    {
+      "id": "blog",
+      "to": "/blog",
+      "icon": "article",
+      "end": false
+    },
+    {
+      "id": "contact",
+      "to": "/contact",
+      "icon": "mail",
+      "end": false
+    }
+  ],
+  "contactTopicIds": [
+    "project",
+    "engineering",
+    "speaking",
+    "hello"
+  ],
+  "languages": [
+    {
+      "code": "en",
+      "label": "EN",
+      "name": "English"
+    },
+    {
+      "code": "fr",
+      "label": "FR",
+      "name": "Français"
+    }
+  ]
+}
