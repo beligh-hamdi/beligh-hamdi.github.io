@@ -2,7 +2,7 @@
   "slug": "spring-boot-4-whats-new",
   "title": "Spring Boot 4: what changes when you upgrade from Boot 3",
   "excerpt": "Spring Boot 4.0 sits on Spring Framework 7, moves to Jackson 3, and adds built-in resilience and API versioning. The 4.1 line followed in 2026.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Nov 2, 2026",
   "readTime": "6 min read",
   "tags": [

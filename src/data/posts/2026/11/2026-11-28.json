@@ -2,7 +2,7 @@
   "slug": "amazon-eks-efa-placement-groups-auto-mode-karpenter",
   "title": "Amazon EKS adds EFA and placement groups for Auto Mode and Karpenter",
   "excerpt": "EKS Auto Mode and Karpenter node pools can now set EC2 placement groups and EFA-only network interfaces, for tightly coupled workloads.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 28, 2026",
   "readTime": "4 min read",
   "tags": [

@@ -2,7 +2,7 @@
   "slug": "mongodb-9-atlas-infinite-agent-engine",
   "title": "MongoDB 9.0 and Atlas Infinite: separating compute and storage",
   "excerpt": "MongoDB 9.0 arrived on September 29 alongside Atlas Infinite and an Atlas Agent Engine, both in public preview.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Sep 30, 2026",
   "readTime": "4 min read",
   "tags": [

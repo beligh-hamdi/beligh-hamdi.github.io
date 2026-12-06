@@ -2,7 +2,7 @@
   "slug": "amazon-ec2-2026-changes-to-plan-for",
   "title": "Amazon EC2 in 2026: the changes to plan for",
   "excerpt": "S3-backed AMI creation is sunsetting, IMDSv1 usage now has its own CloudWatch metric, and Capacity Blocks can be extended. Here is what to check.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 26, 2026",
   "readTime": "5 min read",
   "tags": [

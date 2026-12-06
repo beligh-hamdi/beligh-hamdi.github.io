@@ -2,7 +2,7 @@
   "slug": "mysql-9-7-lts-calendar-versioning",
   "title": "MySQL 9.7 LTS and the move to calendar versioning",
   "excerpt": "MySQL 9.7 is the new long-term support line, MySQL 8.0 reached end of life, and Oracle announced calendar versioning on June 16.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Jun 17, 2026",
   "readTime": "4 min read",
   "tags": [

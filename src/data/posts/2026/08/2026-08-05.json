@@ -2,7 +2,7 @@
   "slug": "elasticsearch-9-5-columnar-mode-semantic-field",
   "title": "Elasticsearch 9.5: columnar mode and semantic search for images and PDFs",
   "excerpt": "Elasticsearch 9.5 adds a columnar index mode in technical preview and extends the semantic field to images, audio, video and PDFs.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Aug 5, 2026",
   "readTime": "4 min read",
   "tags": [

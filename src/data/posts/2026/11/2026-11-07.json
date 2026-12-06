@@ -2,7 +2,7 @@
   "slug": "jdk-27-released",
   "title": "JDK 27 is out: G1 default, compact headers, post-quantum TLS",
   "excerpt": "JDK 27 shipped on September 15, 2026 as a non-LTS release. It makes G1 the default collector, turns on compact object headers, and adds post-quantum hybrid TLS.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Nov 7, 2026",
   "readTime": "5 min read",
   "tags": [

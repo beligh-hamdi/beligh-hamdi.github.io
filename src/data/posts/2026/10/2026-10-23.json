@@ -2,7 +2,7 @@
   "slug": "spring-boot-4-2-rc1-buildpacks-amqp",
   "title": "Spring Boot 4.2 RC1: new Buildpacks builder, AMQP 1.0 and LDAPS bundles",
   "excerpt": "Spring Boot 4.2.0-RC1 shipped on October 23, 2026 with 113 enhancements, an Ubuntu 26.04-based default builder, and AMQP 1.0 support from the milestones.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Oct 23, 2026",
   "readTime": "4 min read",
   "tags": [

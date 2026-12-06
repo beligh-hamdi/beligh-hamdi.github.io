@@ -2,7 +2,7 @@
   "slug": "project-leyden-aot-cache-startup",
   "title": "Project Leyden: faster Java startup with the AOT cache",
   "excerpt": "Leyden has shipped AOT class loading, command-line ergonomics and method profiling. Compiled code in the cache is the next step.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Nov 17, 2026",
   "readTime": "5 min read",
   "tags": [

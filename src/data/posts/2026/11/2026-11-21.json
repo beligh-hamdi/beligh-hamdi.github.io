@@ -2,7 +2,7 @@
   "slug": "hibernate-7-4-and-8-cr1-jakarta-ee-12",
   "title": "Hibernate 7.4 and 8.0 CR1: the road to Jakarta EE 12",
   "excerpt": "Hibernate ORM 7.4 is the stable line for Jakarta EE 11, and 8.0.0.CR1 targets Jakarta Persistence 4.0 and Jakarta EE 12.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Nov 21, 2026",
   "readTime": "4 min read",
   "tags": [

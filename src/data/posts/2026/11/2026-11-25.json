@@ -2,7 +2,7 @@
   "slug": "aws-codebuild-amazon-linux-2023-build-hosts",
   "title": "AWS CodeBuild adds Amazon Linux 2023 build hosts",
   "excerpt": "On-demand CodeBuild build hosts can now run Amazon Linux 2023 with a newer kernel and glibc. Set the host kernel per project and test it before you switch production.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 25, 2026",
   "readTime": "3 min read",
   "tags": [

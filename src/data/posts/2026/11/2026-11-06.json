@@ -2,7 +2,7 @@
   "slug": "java-25-lts-whats-new",
   "title": "Java 25 LTS: what is worth adopting now",
   "excerpt": "Java 25 is the current LTS. Unnamed variables and patterns are final, flexible constructor bodies are final, and Scoped Values are production-ready.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Nov 6, 2026",
   "readTime": "6 min read",
   "tags": [

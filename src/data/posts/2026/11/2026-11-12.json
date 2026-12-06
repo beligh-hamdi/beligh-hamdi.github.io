@@ -2,7 +2,7 @@
   "slug": "github-actions-2026-updates",
   "title": "GitHub Actions in 2026: multi-cloud runners and new token controls",
   "excerpt": "Linux jobs can now run on AWS as well as Azure, runner deprecation data is exposed through an API, and GITHUB_TOKEN gets a vulnerability-alerts permission.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 12, 2026",
   "readTime": "5 min read",
   "tags": [

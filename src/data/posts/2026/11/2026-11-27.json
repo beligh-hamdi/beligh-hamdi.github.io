@@ -2,7 +2,7 @@
   "slug": "amazon-ecs-fargate-32-vcpu-tasks",
   "title": "Amazon ECS on Fargate now supports 32 vCPU tasks",
   "excerpt": "Fargate tasks can use 32 vCPU with 60, 120 or 244 GiB of memory, on x86 or ARM, through both Fargate and Fargate Spot.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 27, 2026",
   "readTime": "3 min read",
   "tags": [

@@ -2,7 +2,7 @@
   "slug": "liquibase-secure-5-2-agent-safe-governance",
   "title": "Liquibase Secure 5.2: governance for AI-generated database changes",
   "excerpt": "Liquibase Secure 5.2 added Agent Safe Governance for AI-generated database change, with 5.2.1 following on July 8.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Jul 9, 2026",
   "readTime": "4 min read",
   "tags": [

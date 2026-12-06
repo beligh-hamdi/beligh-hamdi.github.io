@@ -2,7 +2,7 @@
   "slug": "postgresql-19-released-features",
   "title": "PostgreSQL 19 is released: parallel autovacuum, faster inserts and property graphs",
   "excerpt": "PostgreSQL 19 shipped on November 19, 2026 with WAIT FOR LSN, REPACK CONCURRENTLY, pg_plan_advice, SNI support and deprecated MD5 passwords.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Nov 20, 2026",
   "readTime": "4 min read",
   "tags": [

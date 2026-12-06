@@ -2,7 +2,7 @@
   "slug": "opentofu-1-13-terraform-fork",
   "title": "OpenTofu 1.13 and the Terraform fork",
   "excerpt": "OpenTofu 1.12 added dynamic prevent_destroy and 1.13 brings experimental linting and symbol libraries. Here is what the fork ships while HashiCorp moves Terraform on.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Nov 11, 2026",
   "readTime": "5 min read",
   "tags": [

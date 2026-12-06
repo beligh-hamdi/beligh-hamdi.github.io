@@ -2,7 +2,7 @@
   "slug": "amazon-s3-default-intelligent-tiering-tables-50-tb-objects",
   "title": "Amazon S3 in 2026: default Intelligent-Tiering, Iceberg migration and 50 TB objects",
   "excerpt": "S3 can now default new objects to Intelligent-Tiering, migrate Glue Hive tables to S3 Tables without compute, filter replication by prefix or tag, and store objects up to 50 TB.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Dec 8, 2026",
   "readTime": "5 min read",
   "tags": [

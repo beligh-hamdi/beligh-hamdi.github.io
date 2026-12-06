@@ -2,7 +2,7 @@
   "slug": "opentelemetry-declarative-configuration-stable",
   "title": "OpenTelemetry declarative configuration is now stable",
   "excerpt": "Key parts of the declarative configuration specification are stable, including a 1.0.0 JSON schema. One YAML file can configure SDKs across languages.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Feb 27, 2026",
   "readTime": "4 min read",
   "tags": [

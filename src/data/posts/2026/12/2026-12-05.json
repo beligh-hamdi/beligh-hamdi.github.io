@@ -2,7 +2,7 @@
   "slug": "terraform-1-17-policy-provider-variables",
   "title": "Terraform 1.17: Terraform Policy GA and variables in provider requirements",
   "excerpt": "Terraform 1.17 makes Terraform Policy generally available, allows variables in provider requirements, supports import blocks in child modules and adds -minimal-refresh.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Dec 5, 2026",
   "readTime": "5 min read",
   "tags": [

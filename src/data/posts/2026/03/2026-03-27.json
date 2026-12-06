@@ -2,7 +2,7 @@
   "slug": "apache-kafka-4-2-queues-streams-dlq",
   "title": "Apache Kafka 4.2: queues, server-side rebalancing and Streams dead letter queues",
   "excerpt": "Kafka 4.2 makes Kafka Queues (share groups) production-ready, takes Streams server-side rebalancing to GA and adds dead letter queue support for Streams.",
-  "category": "Engineering",
+  "category": "Data",
   "date": "Mar 27, 2026",
   "readTime": "4 min read",
   "tags": [

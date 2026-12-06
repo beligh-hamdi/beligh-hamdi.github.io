@@ -2,7 +2,7 @@
   "slug": "openshift-4-22-developers-kubernetes-1-35",
   "title": "OpenShift 4.22: Kubernetes 1.35 and a multicluster developer gateway",
   "excerpt": "Red Hat OpenShift 4.22 is based on Kubernetes 1.35, with a multicluster developer gateway and persistent home directories on by default.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Jul 15, 2026",
   "readTime": "4 min read",
   "tags": [

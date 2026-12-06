@@ -2,7 +2,7 @@
   "slug": "jenkins-lts-2-568-spring-security-7",
   "title": "Jenkins LTS 2.568: Spring Security 7 and a new description editor",
   "excerpt": "Jenkins 2.568.1 arrived on July 8 with Spring Security 7, Spring Framework 7 and a new editor dialog. The LTS line no longer supports Java 17.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Sep 4, 2026",
   "readTime": "4 min read",
   "tags": [

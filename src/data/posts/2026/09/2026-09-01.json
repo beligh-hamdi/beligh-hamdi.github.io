@@ -2,7 +2,7 @@
   "slug": "kubernetes-1-37-garhwal-whats-new",
   "title": "Kubernetes 1.37 \"Garhwal\": Metrics API GA, scale-to-zero HPA and rootless kubelet",
   "excerpt": "Kubernetes 1.37 shipped on August 26, 2026 with 67 enhancements. The Metrics API and DRA extended resources go stable, and HPA scale to zero reaches beta.",
-  "category": "Engineering",
+  "category": "Cloud & DevOps",
   "date": "Sep 1, 2026",
   "readTime": "5 min read",
   "tags": [

@@ -2,7 +2,7 @@
   "slug": "kotlin-2-4-context-parameters-stable",
   "title": "Kotlin 2.4: context parameters are stable",
   "excerpt": "Kotlin 2.4.0 stabilized context parameters and explicit backing fields. Kotlin 2.4.20 followed on September 7.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Sep 9, 2026",
   "readTime": "4 min read",
   "tags": [

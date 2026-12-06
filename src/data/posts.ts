@@ -1,6 +1,13 @@
 import postsIndex from './posts/index.json';
 
-export type BlogCategory = 'AI' | 'Web & Dev' | 'Security' | 'Engineering';
+export type BlogCategory =
+  | 'AI'
+  | 'Web & Dev'
+  | 'Java & Spring'
+  | 'Cloud & DevOps'
+  | 'Data'
+  | 'Security'
+  | 'Engineering';
 
 export type ArticleBlock =
   | { type: 'paragraph'; text: string }

@@ -35,12 +35,15 @@ Instructions for AI coding agents working on **beligh-hamdi.github.io**.
 ```bash
 npm run typecheck   # Strict TypeScript check
 npm run build       # tsc -b && vite build (validates PWA manifest, SW, and static SPA routes)
+npm test            # Vitest unit and component tests
+npm run test:e2e    # Playwright end-to-end tests (builds and previews the site)
 npm run preview     # Local production preview
 ```
 
 ## Documentation Index
 
 - [Architecture](docs/architecture.md)
+- [Testing (Vitest + Playwright)](docs/testing.md)
 - [Design System (M3 Expressive)](docs/design-system.md)
 - [Redux State Management](docs/redux.md)
 - [PWA & Offline Support](docs/pwa.md)

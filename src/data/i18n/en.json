@@ -113,6 +113,9 @@
       "All": "All",
       "AI": "AI",
       "Web & Dev": "Web & Dev",
+      "Java & Spring": "Java & Spring",
+      "Cloud & DevOps": "Cloud & DevOps",
+      "Data": "Data & Databases",
       "Security": "Security",
       "Engineering": "Engineering"
     }

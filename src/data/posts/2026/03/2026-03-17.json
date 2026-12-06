@@ -2,7 +2,7 @@
   "slug": "jdk-26-released-http3-aot-cache",
   "title": "JDK 26 is out: HTTP/3, Applet API removed and AOT caching for any GC",
   "excerpt": "JDK 26 shipped on March 17, 2026 with 10 JEPs, five of them previews or incubators. It is a non-LTS release.",
-  "category": "Engineering",
+  "category": "Java & Spring",
   "date": "Mar 17, 2026",
   "readTime": "4 min read",
   "tags": [
