@@ -4,7 +4,13 @@
     "cacheName": "assistant-model-v1",
     "recordKey": "beligh-assistant-model",
     "loadingKey": "beligh-assistant-loading",
-    "choiceTimeoutSeconds": 5
+    "choiceTimeoutSeconds": 5,
+    "appleMobile": {
+      "maxNumTokens": 1024,
+      "modelIds": [
+        "e2b"
+      ]
+    }
   },
   "pagePath": "/tools/assistant",
   "models": [

@@ -28,7 +28,15 @@ export type SuggestionKind = 'home' | 'blog' | 'post' | 'contact' | 'other';
 interface AssistantJson {
   looks: { models: Record<string, ExpressiveLook>; suggestions: Record<SuggestionKind, ExpressiveLook[]> };
   pagePath: string;
-  model: { maxNumTokens: number; cacheName: string; recordKey: string; loadingKey: string; choiceTimeoutSeconds: number };
+  model: {
+    maxNumTokens: number;
+    cacheName: string;
+    recordKey: string;
+    loadingKey: string;
+    choiceTimeoutSeconds: number;
+    /** iPhone and iPad give a page far less memory: a smaller context and only the models listed here. */
+    appleMobile: { maxNumTokens: number; modelIds: string[] };
+  };
   models: AssistantModelOption[];
   retrieval: { limit: number; perUrl: number; resumePerUrl: number; maxChunkChars: number; historyTurns: number };
   tools: string[];

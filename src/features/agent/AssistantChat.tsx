@@ -11,7 +11,9 @@ import {
 } from './controller';
 import { getPageContext } from './prompt';
 import { readDeviceInfo, type DeviceInfo } from './deviceInfo';
-import { ASSISTANT_LOOKS, ASSISTANT_MODEL, ASSISTANT_MODELS, DEFAULT_ASSISTANT_MODEL } from '../../data/tools/assistant';
+import { ASSISTANT_LOOKS, ASSISTANT_MODEL, DEFAULT_ASSISTANT_MODEL } from '../../data/tools/assistant';
+import { deviceAssistantModels } from './deviceModels';
+import { isAppleMobile } from '../../shared/lib/platform';
 import { TONES } from '../../shared/components/tones';
 import { useI18n } from '../../shared/hooks/useI18n';
 import { isFileUrl } from '../../shared/lib/links';
@@ -172,8 +174,14 @@ export function AssistantChat({ pathname, navigate, active, layout, showStats, i
                 {t.assistant.chooseTitle}
               </h3>
               <p className="sr-only">{format(t.assistant.chooseBody, { seconds: ASSISTANT_MODEL.choiceTimeoutSeconds })}</p>
+              {isAppleMobile() && (
+                <p className="flex items-start gap-2 m3-body-small text-[var(--md-sys-color-on-surface-variant)]">
+                  <MaterialSymbol name="phone_iphone" size={18} className="shrink-0 text-[var(--md-sys-color-primary)]" />
+                  <span>{t.assistant.appleMobileNote}</span>
+                </p>
+              )}
               <div className={`grid gap-3 ${layout === 'page' ? 'md:grid-cols-2' : ''}`}>
-                {ASSISTANT_MODELS.map((model) => {
+                {deviceAssistantModels().map((model) => {
                   const label = t.assistant.models[model.id as keyof typeof t.assistant.models];
                   const look = ASSISTANT_LOOKS.models[model.id] ?? ASSISTANT_LOOKS.models.e2b;
                   const tone = TONES[look.tone];

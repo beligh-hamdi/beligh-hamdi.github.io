@@ -217,6 +217,7 @@
     },
     "chooseTitle": "Choose a model",
     "chooseBody": "Pick one to start. If you do not choose, the recommended model starts automatically in {seconds} seconds.",
+    "appleMobileNote": "On iPhone and iPad, only the smaller model is offered, with a shorter memory of the conversation: browsers there give a page much less memory than on Android or a computer.",
     "chooseCountdown": "Starting automatically in {seconds}s",
     "recommended": "Recommended",
     "useModel": "Use {name}",
@@ -400,7 +401,24 @@
       "deleted": "All downloaded models were deleted.",
       "deletedFreed": "All downloaded models were deleted ({size} freed).",
       "deletedPending": "All downloaded models were deleted. Your browser gives the space back after it restarts.",
-      "storagePending": "The deleted models are still counted until you restart the browser."
+      "storagePending": "The deleted models are still counted until you restart the browser.",
+      "showDetails": "Show storage details",
+      "hideDetails": "Hide storage details",
+      "details": {
+        "title": "Storage details",
+        "where": "Where are the files? Not in a folder on your disk: the browser keeps them in this site's Cache Storage ({origin}), so other sites cannot read them. To look at them, open the browser's developer tools, then Application → Cache storage.",
+        "runtime": "ONNX runtime",
+        "runtimeName": "WebAssembly runtime for Laya",
+        "embeddingName": "EmbeddingGemma 2 · {name}",
+        "stored": "Stored · {size}",
+        "storedNoSize": "Stored",
+        "notStored": "Not downloaded",
+        "loaded": "Loaded in memory",
+        "cache": "Cache: {name} · {count} entries",
+        "source": "Source:",
+        "medgemma": "Not stored by the site: it loads the .litertlm file you pick, each time.",
+        "unavailable": "This browser has no Cache Storage, so no model can be stored."
+      }
     }
   },
   "medgemma": {

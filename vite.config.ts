@@ -116,6 +116,9 @@ export default defineConfig({
             options: {
               cacheName: 'google-fonts-stylesheets',
               expiration: { maxEntries: 10, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              // The <link>s use crossorigin, so the response is readable. Chrome counts an opaque (no-cors) entry as
+              // about 7 MB of storage whatever its real size, so only readable responses are kept.
+              cacheableResponse: { statuses: [200] },
             },
           },
           {
@@ -124,7 +127,7 @@ export default defineConfig({
             options: {
               cacheName: 'google-fonts-webfonts',
               expiration: { maxEntries: 20, maxAgeSeconds: 60 * 60 * 24 * 365 },
-              cacheableResponse: { statuses: [0, 200] },
+              cacheableResponse: { statuses: [200] },
             },
           },
           {

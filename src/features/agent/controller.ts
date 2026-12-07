@@ -17,6 +17,7 @@ import { searchSite } from '../../data/search/siteIndex';
 import { getProfile } from '../../data/core/profile';
 import { WEBMCP_TOOLS } from '../../data/core/webmcp';
 import { navigateToAction, setPreferencesAction } from './actions';
+import { deviceModelId } from './deviceModels';
 import {
   createLiteRtEngine,
   getInjectedEngine,
@@ -165,7 +166,8 @@ export async function startAssistant(modelId?: string): Promise<void> {
 
 async function runStart(modelId: string | undefined, signal: AbortSignal): Promise<void> {
   const { dispatch } = store;
-  const wanted = modelId ?? lastModelId ?? readModelRecord()?.id ?? DEFAULT_ASSISTANT_MODEL.id;
+  // On iPhone and iPad a model too large for the device (even one downloaded earlier) is replaced by the small one.
+  const wanted = deviceModelId(modelId ?? lastModelId ?? readModelRecord()?.id ?? DEFAULT_ASSISTANT_MODEL.id);
   lastModelId = wanted;
   const release = holdReload();
   try {

@@ -1,7 +1,7 @@
 import { MODEL_CACHE_NAMES } from '../../core/pwa/modelCaches';
 import { store, type RootState } from '../../core/store/store';
-import { ASSISTANT_MODEL } from '../../data/tools/assistant';
-import { EMBEDDING_STORE } from '../../data/search/embedding';
+import { ASSISTANT_MODEL, ASSISTANT_MODELS } from '../../data/tools/assistant';
+import { EMBEDDING_MODELS, EMBEDDING_STORE } from '../../data/search/embedding';
 import { LAYA } from '../../data/tools/laya';
 import { removeAssistantModel, unloadAssistant } from '../agent/controller';
 import { removeEmbeddingModel, unloadEmbedding } from '../embedding/controller';
@@ -9,7 +9,7 @@ import { removeLayaModel, unloadLaya } from '../laya/controller';
 import { unloadMedGemma } from '../medgemma/controller';
 
 /** Which models are loaded in memory (or being downloaded or loaded) right now. */
-function activeModels(state: RootState) {
+export function activeModels(state: RootState) {
   return {
     assistant: ['downloading', 'loading', 'ready', 'generating'].includes(state.agent.status),
     embedding: ['downloading', 'loading', 'indexing', 'ready'].includes(state.embedding.status),
@@ -58,6 +58,74 @@ export async function removeAllModels(): Promise<void> {
   } catch {
     /* storage unavailable */
   }
+}
+
+export type StoredModelKind = 'assistant' | 'embedding' | 'laya' | 'runtime';
+
+/** What the browser holds for one tool, read without opening the model files (reading them would pin their space). */
+export interface StoredModel {
+  kind: StoredModelKind;
+  /** The Cache Storage cache that holds the files. */
+  cacheName: string;
+  stored: boolean;
+  /** Entries in the cache: the parts of large files, plus small manifests. */
+  entries: number;
+  /** The downloaded model's id, from its record (assistant: e2b / e4b, embedding: text-270m …, laya: its variant). */
+  modelId: string | null;
+  /** Bytes, as recorded when the download finished. */
+  size: number | null;
+  /** Where the files were downloaded from. */
+  sourceUrl: string | null;
+}
+
+const hfPage = (uri: string | undefined) => (uri ? uri.replace(/^hf:\/\//, 'https://huggingface.co/') : null);
+
+function readJson(key: string): { id?: unknown; size?: unknown } | null {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as { id?: unknown; size?: unknown }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Every model cache of the site, with the model it holds, its size and its source. */
+export async function describeStoredModels(): Promise<StoredModel[]> {
+  const sources: { kind: StoredModelKind; cacheName: string; recordKey: string | null; source: (id: string | null) => string | null }[] = [
+    {
+      kind: 'assistant',
+      cacheName: ASSISTANT_MODEL.cacheName,
+      recordKey: ASSISTANT_MODEL.recordKey,
+      source: (id) => hfPage((ASSISTANT_MODELS.find((model) => model.id === id) ?? ASSISTANT_MODELS[0]).uri),
+    },
+    {
+      kind: 'embedding',
+      cacheName: EMBEDDING_STORE.cacheName,
+      recordKey: EMBEDDING_STORE.recordKey,
+      source: (id) => hfPage((EMBEDDING_MODELS.find((model) => model.id === id) ?? EMBEDDING_MODELS[0]).uri),
+    },
+    { kind: 'laya', cacheName: LAYA.cacheName, recordKey: LAYA.recordKey, source: () => LAYA.portUrl },
+    { kind: 'runtime', cacheName: 'ort-wasm', recordKey: null, source: () => null },
+  ];
+  const supported = typeof caches !== 'undefined';
+  return Promise.all(
+    sources.map(async ({ kind, cacheName, recordKey, source }) => {
+      // keys() lists the entries without reading their bodies.
+      const entries = supported && (await caches.has(cacheName)) ? (await (await caches.open(cacheName)).keys()).length : 0;
+      const record = recordKey ? readJson(recordKey) : null;
+      const modelId = typeof record?.id === 'string' ? record.id : null;
+      const size = typeof record?.size === 'number' && record.size > 0 ? record.size : null;
+      return {
+        kind,
+        cacheName,
+        stored: entries > 0,
+        entries,
+        modelId,
+        size: entries > 0 ? size : null,
+        sourceUrl: kind === 'runtime' ? null : source(modelId),
+      };
+    }),
+  );
 }
 
 /**

@@ -1,5 +1,5 @@
 import type { JsonValue } from '@litert-lm/core';
-import { ASSISTANT_MODEL } from '../../data/tools/assistant';
+import { deviceMaxNumTokens } from './deviceModels';
 
 export interface AssistantTool {
   name: string;
@@ -65,7 +65,7 @@ export function createLiteRtEngine(): AssistantEngine {
       lib = await import('@litert-lm/core');
       engine = await lib.Engine.create({
         model,
-        mainExecutorSettings: { maxNumTokens: ASSISTANT_MODEL.maxNumTokens },
+        mainExecutorSettings: { maxNumTokens: deviceMaxNumTokens() },
       });
     },
 

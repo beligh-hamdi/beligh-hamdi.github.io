@@ -61,6 +61,34 @@ test.describe('downloaded models on /tools', () => {
     expect(await page.evaluate(() => localStorage.getItem('beligh-theme-probe'))).toBe('kept');
   });
 
+  test('shows where each model is stored, its size and its source', async ({ page }) => {
+    await page.goto('/tools');
+    await page.evaluate(async () => {
+      const cache = await caches.open('assistant-model-v1');
+      for (let part = 0; part < 3; part += 1) await cache.put(`/model?part=${part}`, new Response('x'));
+      localStorage.setItem('beligh-assistant-model', JSON.stringify({ id: 'e2b', url: 'https://x/model', size: 2.3e9, parts: 3 }));
+    });
+    const card = page.getByRole('region', { name: 'Downloaded models' });
+    const toggle = card.getByRole('button', { name: 'Show storage details' });
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.click();
+    const details = card.getByRole('region', { name: 'Storage details' });
+    await expect(details).toContainText("this site's Cache Storage");
+    await expect(details).toContainText('Gemma 4 E2B');
+    await expect(details).toContainText('Stored · 2.3 GB');
+    await expect(details).toContainText('Cache: assistant-model-v1 · 3 entries');
+    await expect(details.getByRole('link', { name: /huggingface\.co\/litert-community\/gemma-4-E2B-it-litert-lm/ })).toHaveAttribute('target', '_blank');
+    await expect(details).toContainText('Not downloaded'); // the other tools
+
+    // After a delete the details are read again.
+    await card.getByRole('button', { name: 'Delete all downloaded models' }).click();
+    await card.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+    await expect(details).not.toContainText('Stored ·');
+
+    await card.getByRole('button', { name: 'Hide storage details' }).click();
+    await expect(details).toHaveCount(0);
+  });
+
   test('says when the browser has not given the space back yet', async ({ page }) => {
     await page.goto('/tools');
     await page.evaluate(async () => {

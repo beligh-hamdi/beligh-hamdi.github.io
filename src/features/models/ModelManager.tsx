@@ -3,6 +3,7 @@ import { useAppDispatch, useAppSelector } from '../../core/store/hooks';
 import { showSnackbar } from '../../core/store/slices/uiSlice';
 import { useI18n } from '../../shared/hooks/useI18n';
 import { MaterialSymbol } from '../../shared/components/MaterialSymbol';
+import { StorageDetails } from './StorageDetails';
 import { APP_ONLY_STORAGE_BYTES, countLoadedModels, removeAllModels, storageUsed, unloadAllModels } from './manageModels';
 
 /** Tools page card: unload every loaded model, or delete every downloaded one (after a confirmation). */
@@ -16,6 +17,9 @@ export function ModelManager() {
   const [confirming, setConfirming] = useState(false);
   /** The models were deleted, but the browser still counts their space (it frees it later, often at restart). */
   const [releasePending, setReleasePending] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  /** Bumped after an unload or a delete, so the storage details are read again. */
+  const [detailsVersion, setDetailsVersion] = useState(0);
   const deleteButtonRef = useRef<HTMLButtonElement>(null);
   const confirmButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -49,6 +53,7 @@ export function ModelManager() {
       await unloadAllModels();
       dispatch(showSnackbar(m.unloaded, 'memory'));
     } finally {
+      setDetailsVersion((value) => value + 1);
       setBusy(null);
     }
   };
@@ -65,6 +70,7 @@ export function ModelManager() {
       const message = pending ? m.deletedPending : freed > 1e6 ? format(m.deletedFreed, { size: size(freed) }) : m.deleted;
       dispatch(showSnackbar(message, 'delete_forever'));
     } finally {
+      setDetailsVersion((value) => value + 1);
       setBusy(null);
       setConfirming(false);
       deleteButtonRef.current?.focus();
@@ -171,8 +177,23 @@ export function ModelManager() {
             <MaterialSymbol name="delete_forever" size={18} />
             <span>{m.deleteAll}</span>
           </button>
+          <button
+            type="button"
+            aria-expanded={showDetails}
+            aria-controls="model-storage-details"
+            onClick={() => {
+              if (!showDetails) setDetailsVersion((value) => value + 1);
+              setShowDetails((value) => !value);
+            }}
+            className="m3-btn-text !min-h-[48px]"
+          >
+            <MaterialSymbol name={showDetails ? 'expand_less' : 'info'} size={18} />
+            <span>{showDetails ? m.hideDetails : m.showDetails}</span>
+          </button>
         </div>
       )}
+
+      {showDetails && <StorageDetails id="model-storage-details" version={detailsVersion} formatSize={size} />}
     </section>
   );
 }

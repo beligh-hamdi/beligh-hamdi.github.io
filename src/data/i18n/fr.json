@@ -217,6 +217,7 @@
     },
     "chooseTitle": "Choisir un modèle",
     "chooseBody": "Choisissez-en un pour démarrer. Sans choix, le modèle recommandé démarre automatiquement dans {seconds} secondes.",
+    "appleMobileNote": "Sur iPhone et iPad, seul le petit modèle est proposé, avec une mémoire de conversation plus courte : les navigateurs y donnent bien moins de mémoire à une page que sur Android ou un ordinateur.",
     "chooseCountdown": "Démarrage automatique dans {seconds} s",
     "recommended": "Recommandé",
     "useModel": "Utiliser {name}",
@@ -400,7 +401,24 @@
       "deleted": "Tous les modèles téléchargés ont été supprimés.",
       "deletedFreed": "Tous les modèles téléchargés ont été supprimés ({size} libérés).",
       "deletedPending": "Tous les modèles téléchargés ont été supprimés. Le navigateur libère l'espace après son redémarrage.",
-      "storagePending": "Les modèles supprimés restent comptés jusqu'au redémarrage du navigateur."
+      "storagePending": "Les modèles supprimés restent comptés jusqu'au redémarrage du navigateur.",
+      "showDetails": "Afficher les détails du stockage",
+      "hideDetails": "Masquer les détails du stockage",
+      "details": {
+        "title": "Détails du stockage",
+        "where": "Où sont les fichiers ? Pas dans un dossier de votre disque : le navigateur les garde dans le Cache Storage de ce site ({origin}), et les autres sites ne peuvent pas les lire. Pour les voir, ouvrez les outils de développement du navigateur, puis Application → Cache storage.",
+        "runtime": "Moteur ONNX",
+        "runtimeName": "Moteur WebAssembly de Laya",
+        "embeddingName": "EmbeddingGemma 2 · {name}",
+        "stored": "Stocké · {size}",
+        "storedNoSize": "Stocké",
+        "notStored": "Non téléchargé",
+        "loaded": "Chargé en mémoire",
+        "cache": "Cache : {name} · {count} entrées",
+        "source": "Source :",
+        "medgemma": "Non stocké par le site : il charge le fichier .litertlm que vous choisissez, à chaque fois.",
+        "unavailable": "Ce navigateur n'a pas de Cache Storage : aucun modèle ne peut être stocké."
+      }
     }
   },
   "medgemma": {

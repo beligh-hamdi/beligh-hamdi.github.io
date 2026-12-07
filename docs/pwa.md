@@ -30,7 +30,7 @@ The header Options menu also has **Reload the latest version** (`src/core/shell/
 
 - **Precache**: App shell assets (`js`, `css`, `html`, `svg`, `png`, `json`, `txt`, `xml`) via Workbox `autoUpdate`.
 - **Runtime Cache**:
-  - Google Fonts stylesheets (`StaleWhileRevalidate`)
-  - Google Fonts webfonts (`CacheFirst`, 1 year)
+  - Google Fonts stylesheets (`StaleWhileRevalidate`). The `<link>`s in `index.html` use `crossorigin="anonymous"` and only status 200 is cached: Chrome counts an opaque (no-cors) cache entry as about 7 MB of storage whatever its size, which had made a fresh visit use 29 MB instead of about 10 MB.
+  - Google Fonts webfonts (`CacheFirst`, 1 year, status 200 only)
   - GitHub avatar image (`StaleWhileRevalidate`, 7 days)
 - `robots.txt`, `llms.txt`, and `sitemap.xml` are excluded from `navigateFallback` so bots always receive raw text/XML files.
