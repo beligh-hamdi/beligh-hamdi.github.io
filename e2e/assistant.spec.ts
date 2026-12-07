@@ -246,9 +246,10 @@ test.describe('assistant full page', () => {
 
   test('leaving while the model loads and coming back still starts it', async ({ page }) => {
     await installMockEngine(page);
-    // Read by the mock engine at load time (init scripts run in no guaranteed order).
+    // Read by the mock engine at load time (init scripts run in no guaranteed order). Long enough that the
+    // "Starting the model…" state is still there after the page-change loading indicator (420 ms) on slow CI.
     await page.addInitScript(() => {
-      (window as unknown as { __loadDelay: number }).__loadDelay = 800;
+      (window as unknown as { __loadDelay: number }).__loadDelay = 2500;
     });
     await page.goto('/tools/assistant');
     await page.getByRole('button', { name: 'Download and start' }).click();
