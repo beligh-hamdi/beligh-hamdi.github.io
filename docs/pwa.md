@@ -25,6 +25,8 @@ PWA capabilities are configured with `vite-plugin-pwa` (Workbox) in `vite.config
 
 `src/core/pwa/registerServiceWorker.ts` registers the worker (`injectRegister: false`, `registerType: 'autoUpdate'`). A new build gets a new precache manifest, so the browser installs the new worker, which takes over at once (`skipWaiting`, `clientsClaim`) and deletes the old build's caches (`cleanupOutdatedCaches`); the page then reloads once so it runs the new code. An open tab or installed app checks for a new version on load, when it becomes visible again, when the connection returns and every 15 minutes. Reloading interrupts a running chat or model download, which is the price of always running the latest version.
 
+The header also has a **Reload the latest version** button (`src/core/shell/RefreshAppButton.tsx`, `src/core/pwa/forceRefresh.ts`). It unregisters the service worker, deletes the app caches (keeping the downloaded AI models) and reloads from the network. It is the manual fallback if the automatic update does not happen on a device. It only exists in builds that include it: a device still running an older build (served by an older worker) has no button, so clear the site data once by hand (iOS: Settings > Safari > Advanced > Website Data; Android Chrome: site settings > Clear & reset), after which the button and the automatic update are available.
+
 ## Caching Strategy
 
 - **Precache**: App shell assets (`js`, `css`, `html`, `svg`, `png`, `json`, `txt`, `xml`) via Workbox `autoUpdate`.

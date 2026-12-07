@@ -10,6 +10,7 @@ import { MaterialSymbol } from '../../shared/components/MaterialSymbol';
 import { ThemeControls } from './ThemeControls';
 import { PwaManager } from './PwaManager';
 import { InstallAppButton } from './InstallAppButton';
+import { RefreshAppButton } from './RefreshAppButton';
 import { FullscreenToggle } from '../../shared/components/FullscreenToggle';
 
 export function Layout({ children }: { children: ReactNode }) {
@@ -252,6 +253,7 @@ export function Layout({ children }: { children: ReactNode }) {
                 <span>GitHub</span>
               </ExternalLink>
               <InstallAppButton />
+              <RefreshAppButton />
               <FullscreenToggle />
               <ThemeControls />
             </div>

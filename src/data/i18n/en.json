@@ -34,7 +34,8 @@
     "dismissNotification": "Dismiss notification",
     "enterFullscreen": "Enter full screen",
     "exitFullscreen": "Exit full screen",
-    "fullscreenFailed": "Full screen is not available right now"
+    "fullscreenFailed": "Full screen is not available right now",
+    "refreshApp": "Reload the latest version"
   },
   "pwa": {
     "installButton": "Install App",
