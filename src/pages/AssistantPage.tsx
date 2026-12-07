@@ -1,10 +1,11 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAppSelector } from '../core/store/hooks';
 import { useI18n } from '../shared/hooks/useI18n';
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import { MaterialSymbol } from '../shared/components/MaterialSymbol';
 import { AssistantChat, isChatVisible } from '../features/agent/AssistantChat';
+import { startAssistant, unloadAssistant } from '../features/agent/controller';
 import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 
 /** The site assistant on its own page. It shares its model and conversation with the floating drawer. */
@@ -12,12 +13,29 @@ export function AssistantPage() {
   const navigate = useNavigate();
   const { t } = useI18n();
   useDocumentTitle(t.assistant.title);
-  const { status, messages } = useAppSelector((state) => state.agent);
+  const { status, messages, modelCached } = useAppSelector((state) => state.agent);
   const [showStats, setShowStats] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const surfaceRef = useRef<HTMLElement>(null);
   const a = t.assistant;
   const unsupported = status === 'unsupported';
+
+  // The model is already downloaded: start it without asking, once per visit of the page.
+  const autoStarted = useRef(false);
+  useEffect(() => {
+    if (autoStarted.current || status !== 'idle' || !modelCached) return;
+    autoStarted.current = true;
+    void startAssistant();
+  }, [status, modelCached]);
+
+  // Leaving the page frees the memory the model uses; the downloaded file stays for next time.
+  useEffect(
+    () => () => {
+      autoStarted.current = false; // StrictMode remounts the page: let it start again after this unload
+      void unloadAssistant();
+    },
+    [],
+  );
 
   return (
     <div className="flex flex-col gap-8 sm:gap-10">

@@ -37,7 +37,12 @@ import {
 import { buildSystemPrompt, buildUserMessage, getPageContext, sourcesFor } from './prompt';
 
 let engine: AssistantEngine | null = null;
-let currentRun: AbortController | null = null;
+/** A start (download and load) in progress, and the promise that settles when it has fully wound down. */
+let startRun: { controller: AbortController; done: Promise<void> } | null = null;
+/** An answer in progress. */
+let askRun: { controller: AbortController; done: Promise<void> } | null = null;
+/** The previous model being released; a new start waits for it so two models never share the GPU. */
+let disposing: Promise<void> | null = null;
 /** The model the visitor last asked to start, so Retry repeats that choice. */
 let lastModelId: string | null = null;
 
@@ -66,14 +71,26 @@ export async function initAssistant(): Promise<void> {
  * already stored, or the default one. Resolves when the assistant is ready.
  */
 export async function startAssistant(modelId?: string): Promise<void> {
-  const { dispatch } = store;
+  if (startRun && !startRun.controller.signal.aborted) return; // a start is already in progress
+  if (startRun) await startRun.done; // a cancelled start is still winding down
+  if (disposing) await disposing;
   if (engine) {
-    dispatch(setAssistantStatus('ready'));
+    store.dispatch(setAssistantStatus('ready'));
     return;
   }
-  if (currentRun) return; // a start is already in progress
-  currentRun = new AbortController();
-  const { signal } = currentRun;
+  if (startRun) return; // another caller started while this one waited
+  const controller = new AbortController();
+  const done = runStart(modelId, controller.signal);
+  startRun = { controller, done };
+  try {
+    await done;
+  } finally {
+    if (startRun?.done === done) startRun = null;
+  }
+}
+
+async function runStart(modelId: string | undefined, signal: AbortSignal): Promise<void> {
+  const { dispatch } = store;
   const wanted = modelId ?? lastModelId ?? readModelRecord()?.id ?? DEFAULT_ASSISTANT_MODEL.id;
   lastModelId = wanted;
   try {
@@ -98,6 +115,10 @@ export async function startAssistant(modelId?: string): Promise<void> {
       dispatch(setDownloadProgress(null));
       dispatch(setAssistantStatus('loading'));
       model = await openCachedModel();
+      if (signal.aborted) {
+        dispatch(setAssistantStatus('idle'));
+        return;
+      }
     } else {
       dispatch(setAssistantStatus('loading'));
     }
@@ -107,7 +128,14 @@ export async function startAssistant(modelId?: string): Promise<void> {
     } catch (error) {
       throw new AssistantError('loadFailed', error);
     }
+    if (signal.aborted) {
+      // The visitor left the page while the model was loading: release it right away.
+      await candidate.dispose().catch(() => undefined);
+      dispatch(setAssistantStatus('idle'));
+      return;
+    }
     engine = candidate;
+    dispatch(setModelCached(true));
     dispatch(setAssistantStatus('ready'));
   } catch (error) {
     dispatch(setDownloadProgress(null));
@@ -117,8 +145,6 @@ export async function startAssistant(modelId?: string): Promise<void> {
       return;
     }
     dispatch(setAssistantError(errorKey(error)));
-  } finally {
-    currentRun = null;
   }
 }
 
@@ -151,22 +177,47 @@ export async function askAssistant(question: string, pathname: string, navigate:
 
   dispatch(startExchange({ question: trimmed, sources: sourcesFor(chunks) }));
   dispatch(setAssistantStatus('generating'));
-  currentRun = new AbortController();
+  const current = engine;
+  const controller = new AbortController();
+  const done = runAsk(current, controller.signal, { language, trimmed, chunks, page, history, navigate });
+  askRun = { controller, done };
   try {
-    const stats = await engine.ask({
+    await done;
+  } finally {
+    if (askRun?.done === done) askRun = null;
+  }
+}
+
+async function runAsk(
+  current: AssistantEngine,
+  signal: AbortSignal,
+  input: {
+    language: ReturnType<typeof store.getState>['preferences']['language'];
+    trimmed: string;
+    chunks: ReturnType<typeof searchSite>;
+    page: ReturnType<typeof getPageContext>;
+    history: HistoryTurn[];
+    navigate: (to: string) => void;
+  },
+): Promise<void> {
+  const { dispatch } = store;
+  const { language, trimmed, chunks, page, history, navigate } = input;
+  try {
+    const stats = await current.ask({
       system: buildSystemPrompt(language, getProfile(language).fullName),
       history,
       userMessage: buildUserMessage(language, trimmed, chunks, page),
       tools: buildTools(navigate),
       onText: (text) => dispatch(appendAnswer(text)),
-      signal: currentRun.signal,
+      signal,
     });
+    // The model was unloaded while it answered (the visitor left the page): unloadAssistant sets the status.
+    if (engine !== current) return;
     if (stats) dispatch(setAnswerStats(stats));
     dispatch(setAssistantStatus('ready'));
   } catch {
+    if (engine !== current) return;
     dispatch(setAssistantError('generateFailed'));
-  } finally {
-    currentRun = null;
   }
 }
 
@@ -181,14 +232,48 @@ export async function retryAssistant(): Promise<void> {
 
 /** Cancels a download or a running answer. */
 export function stopAssistant(): void {
-  currentRun?.abort();
+  startRun?.controller.abort();
+  askRun?.controller.abort();
+}
+
+/**
+ * Frees the memory and GPU the loaded model uses, but keeps the downloaded file, so the next start skips the
+ * download. Called when the visitor leaves the assistant page. A download in progress is cancelled.
+ */
+export async function unloadAssistant(): Promise<void> {
+  const { dispatch, getState } = store;
+  // A start in progress is cancelled; its own abort path returns the panel to idle once it has wound down.
+  startRun?.controller.abort();
+  const loaded = engine;
+  engine = null;
+  // An answer in progress is allowed to finish (the assistant's navigate_to tool opens a page mid-answer).
+  const answering = askRun?.done;
+  const settle = () => {
+    const { status } = getState().agent;
+    if (status === 'ready' || status === 'generating') dispatch(setAssistantStatus('idle'));
+  };
+  if (!answering) settle(); // before the dispose, so nothing can use the panel while the model is released
+  const previous = disposing;
+  const release = (async () => {
+    if (previous) await previous; // an earlier unload still releasing its model
+    if (answering) await answering;
+    if (loaded) await loaded.dispose().catch(() => undefined);
+  })();
+  disposing = release;
+  try {
+    await release;
+  } finally {
+    if (disposing === release) disposing = null;
+  }
+  if (answering && disposing === null) settle();
 }
 
 export async function removeAssistantModel(): Promise<void> {
   const { dispatch } = store;
+  const starting = startRun?.done;
   stopAssistant();
-  await engine?.dispose().catch(() => undefined);
-  engine = null;
+  await unloadAssistant();
+  if (starting) await starting; // a cancelled download must not write its file after the delete
   await deleteModel();
   lastModelId = null;
   dispatch(setModelCached(false));

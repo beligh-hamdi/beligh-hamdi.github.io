@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../../core/store/hooks';
 import { setAssistantOpen } from '../../core/store/slices/agentSlice';
-import { initAssistant } from './controller';
+import { initAssistant, startAssistant } from './controller';
 import { ASSISTANT_PAGE_PATH } from '../../data/tools/assistant';
 import { useI18n } from '../../shared/hooks/useI18n';
 import { AssistantChat, isChatVisible } from './AssistantChat';
@@ -14,7 +14,7 @@ export function Assistant() {
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const { t } = useI18n();
-  const { open, status, messages } = useAppSelector((s) => s.agent);
+  const { open, status, messages, modelCached } = useAppSelector((s) => s.agent);
   const [showStats, setShowStats] = useState(false);
   const fabRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -31,6 +31,11 @@ export function Assistant() {
   useEffect(() => {
     if (onFullPage) dispatch(setAssistantOpen(false));
   }, [onFullPage, dispatch]);
+
+  // The model is already downloaded: opening the drawer starts it without asking.
+  useEffect(() => {
+    if (open && !onFullPage && status === 'idle' && modelCached) void startAssistant();
+  }, [open, onFullPage, status, modelCached]);
 
   const chatVisible = isChatVisible(status, messages.length);
 

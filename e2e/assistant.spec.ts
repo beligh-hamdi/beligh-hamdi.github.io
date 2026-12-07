@@ -6,7 +6,8 @@ const installMockEngine = (page: Page) =>
     (window as unknown as { __ASSISTANT_ENGINE__: unknown }).__ASSISTANT_ENGINE__ = {
       async load(_model: unknown, modelId: string) {
         (window as unknown as { __loadedModel: string }).__loadedModel = modelId;
-        await new Promise((resolve) => setTimeout(resolve, 50));
+        const delay = (window as unknown as { __loadDelay?: number }).__loadDelay ?? 50;
+        await new Promise((resolve) => setTimeout(resolve, delay));
       },
       async ask({ userMessage, onText, signal }: { userMessage: string; onText: (t: string) => void; signal: AbortSignal }) {
         const hasEmail = userMessage.includes('@gmail.com');
@@ -21,7 +22,10 @@ const installMockEngine = (page: Page) =>
           ? null
           : { decodeTokensPerSecond: 21.5, decodeTokens: 42, prefillTokensPerSecond: 150, prefillTokens: 300, firstTokenSeconds: 1.2 };
       },
-      async dispose() {},
+      async dispose() {
+        const w = window as unknown as { __disposed: number };
+        w.__disposed = (w.__disposed ?? 0) + 1;
+      },
     };
   });
 
@@ -202,6 +206,67 @@ test.describe('assistant full page', () => {
     await expect(fab).toBeVisible();
     await fab.click();
     await expect(page.getByRole('dialog', { name: 'Site assistant' }).getByRole('log')).toContainText('NO_EMAIL');
+  });
+
+  test('starts without asking once the model is downloaded, and frees it when you leave the page', async ({ page }) => {
+    await installMockEngine(page);
+    await page.goto('/tools/assistant');
+    await page.getByRole('button', { name: 'Download and start' }).click();
+    await page.getByRole('button', { name: /Use Gemma 4 E2B/ }).click();
+    await expect(page.getByRole('textbox', { name: 'Your question' })).toBeVisible();
+
+    // Leaving the page unloads the model but keeps it downloaded.
+    await page.getByRole('link', { name: 'All tools' }).click();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { __disposed?: number }).__disposed ?? 0)).toBe(1);
+
+    // Coming back starts it again with no question and no model choice.
+    await page.getByRole('link', { name: /Open Site assistant|Site assistant/ }).first().click();
+    await expect(page).toHaveURL(/\/tools\/assistant$/);
+    await expect(page.getByRole('textbox', { name: 'Your question' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Download and start' })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Use Gemma 4 E2B/ })).toHaveCount(0);
+  });
+
+  test('leaving the page during an answer lets it finish, then the drawer restarts the model', async ({ page }) => {
+    await installMockEngine(page);
+    await page.goto('/tools/assistant');
+    await page.getByRole('button', { name: 'Download and start' }).click();
+    await page.getByRole('button', { name: /Use Gemma 4 E2B/ }).click();
+    await page.getByRole('button', { name: 'What is on this site?' }).click();
+    await page.getByRole('link', { name: 'All tools' }).click();
+
+    await page.getByRole('button', { name: 'Ask the assistant' }).click();
+    const panel = page.getByRole('dialog', { name: 'Site assistant' });
+    await expect(panel.getByRole('log')).toContainText('NO_EMAIL context.');
+    const input = panel.getByRole('textbox', { name: 'Your question' });
+    await input.fill('How can I contact Beligh?');
+    await panel.getByRole('button', { name: 'Send' }).click();
+    await expect(panel.getByRole('log')).toContainText('CONTEXT_HAS_EMAIL');
+  });
+
+  test('leaving while the model loads and coming back still starts it', async ({ page }) => {
+    await installMockEngine(page);
+    // Read by the mock engine at load time (init scripts run in no guaranteed order).
+    await page.addInitScript(() => {
+      (window as unknown as { __loadDelay: number }).__loadDelay = 800;
+    });
+    await page.goto('/tools/assistant');
+    await page.getByRole('button', { name: 'Download and start' }).click();
+    await page.getByRole('button', { name: /Use Gemma 4 E2B/ }).click();
+    const input = page.getByRole('textbox', { name: 'Your question' });
+    await expect(input).toBeVisible();
+
+    // Leave, come back: the stored model restarts by itself; leave again while it is still loading.
+    await page.getByRole('link', { name: 'All tools' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Site assistant' })).toHaveCount(0);
+    await page.goBack();
+    await expect(page.getByText('Starting the model…')).toBeVisible();
+    await page.goForward();
+    await expect(page.getByRole('heading', { level: 1, name: 'Site assistant' })).toHaveCount(0);
+    await page.goBack();
+    await expect(page).toHaveURL(/\/tools\/assistant$/);
+    await expect(input).toBeVisible({ timeout: 10000 });
+    await expect(page.getByRole('button', { name: /Use Gemma 4 E2B/ })).toHaveCount(0);
   });
 
   test('the drawer can open the full page and closes itself', async ({ page }) => {
