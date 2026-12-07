@@ -204,7 +204,7 @@
     "retry": "Réessayer",
     "disclaimer": "Les réponses viennent du contenu de ce site et peuvent être inexactes. Vérifiez les sources liées.",
     "errors": {
-      "downloadFailed": "Le modèle n’a pas pu être téléchargé. Vérifiez votre connexion et réessayez.",
+      "downloadFailed": "Le modèle n’a pas pu être téléchargé. Vérifiez votre connexion et réessayez : le téléchargement reprend là où il s’est arrêté.",
       "loadFailed": "Le modèle n'a pas pu démarrer sur cet appareil.",
       "generateFailed": "La réponse n'a pas pu être générée. Réessayez.",
       "storageFull": "Il n'y a pas assez d'espace de stockage libre dans le navigateur pour le modèle.",
@@ -249,7 +249,8 @@
     "openFullPage": "Ouvrir en pleine page",
     "pageBadge": "Assistant sur l'appareil",
     "pageSubtitle": "Posez des questions sur le blog, l'accueil, le contact et le CV avec Gemma 4 sur votre appareil. La conversation est partagée avec l'assistant flottant.",
-    "unsupported": "L'assistant demande un navigateur avec WebGPU, comme un Chrome ou Edge récent sur ordinateur."
+    "unsupported": "L'assistant demande un navigateur avec WebGPU, comme un Chrome ou Edge récent sur ordinateur.",
+    "errorDetail": "Détails : {detail}"
   },
   "footer": {},
   "semantic": {

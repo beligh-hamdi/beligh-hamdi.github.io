@@ -31,6 +31,7 @@ import {
   downloadModel,
   isCacheSupported,
   isModelCached,
+  KEEP_PARTIAL_DOWNLOAD,
   openCachedModel,
   readModelRecord,
   resolveModelDownload,
@@ -49,6 +50,13 @@ let lastModelId: string | null = null;
 
 const errorKey = (error: unknown): AssistantErrorKey =>
   error instanceof AssistantError ? error.code : 'loadFailed';
+
+/** The underlying cause in the browser's words ("TypeError: Load failed", "HTTP 403"), if there is one. */
+const errorDetail = (error: unknown): string | null => {
+  const cause = error instanceof AssistantError ? error.cause : error;
+  if (cause instanceof Error) return cause.name === 'Error' ? cause.message : `${cause.name}: ${cause.message}`;
+  return cause === undefined || cause === null ? null : String(cause);
+};
 
 /**
  * A marker kept in localStorage while the model loads. Loading needs GBs of memory; on a phone the browser can
@@ -218,7 +226,7 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
     }
     // A deploy happened while this page kept the old build: its runtime files may be gone. Reload instead.
     if (reloadIfPending()) return;
-    dispatch(setAssistantError(errorKey(error)));
+    dispatch(setAssistantError({ key: errorKey(error), detail: errorDetail(error) }));
   } finally {
     loadMarker.clear();
     release();
@@ -322,8 +330,9 @@ export function stopAssistant(): void {
  */
 export async function unloadAssistant(): Promise<void> {
   const { dispatch, getState } = store;
-  // A start in progress is cancelled; its own abort path returns the panel to idle once it has wound down.
-  startRun?.controller.abort();
+  // A start in progress is cancelled (a download keeps its parts to resume); its own abort path returns the panel
+  // to idle once it has wound down.
+  startRun?.controller.abort(KEEP_PARTIAL_DOWNLOAD);
   const loaded = engine;
   engine = null;
   // An answer in progress is allowed to finish (the assistant's navigate_to tool opens a page mid-answer).

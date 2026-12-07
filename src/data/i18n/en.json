@@ -204,7 +204,7 @@
     "retry": "Try again",
     "disclaimer": "Answers come from this site's content and can be wrong. Check the linked sources.",
     "errors": {
-      "downloadFailed": "The model could not be downloaded. Check your connection and try again.",
+      "downloadFailed": "The model could not be downloaded. Check your connection and try again: the download continues where it stopped.",
       "loadFailed": "The model could not be started on this device.",
       "generateFailed": "The answer could not be generated. Try again.",
       "storageFull": "There is not enough free browser storage for the model.",
@@ -249,7 +249,8 @@
     "openFullPage": "Open in full page",
     "pageBadge": "On-device assistant",
     "pageSubtitle": "Ask about the blog, the home page, the contact page and the resume with Gemma 4 on your device. The conversation is shared with the floating assistant.",
-    "unsupported": "The assistant needs a browser with WebGPU, such as a recent Chrome or Edge on a computer."
+    "unsupported": "The assistant needs a browser with WebGPU, such as a recent Chrome or Edge on a computer.",
+    "errorDetail": "Details: {detail}"
   },
   "footer": {},
   "semantic": {

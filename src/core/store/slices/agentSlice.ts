@@ -49,6 +49,8 @@ export interface AgentState {
   /** The question being typed, kept when the drawer closes or the full page opens. */
   draft: string;
   error: AgentErrorKey | null;
+  /** The browser's own words for the error, shown small under the message to help find the cause. */
+  errorDetail: string | null;
   nextId: number;
 }
 
@@ -61,6 +63,7 @@ const initialState: AgentState = {
   messages: [],
   draft: '',
   error: null,
+  errorDetail: null,
   nextId: 1,
 };
 
@@ -73,14 +76,19 @@ const agentSlice = createSlice({
     },
     setAssistantStatus(state, action: PayloadAction<AssistantStatus>) {
       state.status = action.payload;
-      if (action.payload !== 'error') state.error = null;
+      if (action.payload !== 'error') {
+        state.error = null;
+        state.errorDetail = null;
+      }
     },
     setAssistantDraft(state, action: PayloadAction<string>) {
       state.draft = action.payload;
     },
-    setAssistantError(state, action: PayloadAction<AgentErrorKey>) {
+    setAssistantError(state, action: PayloadAction<AgentErrorKey | { key: AgentErrorKey; detail: string | null }>) {
+      const { key, detail } = typeof action.payload === 'string' ? { key: action.payload, detail: null } : action.payload;
       state.status = 'error';
-      state.error = action.payload;
+      state.error = key;
+      state.errorDetail = detail;
     },
     setModelCached(state, action: PayloadAction<boolean>) {
       state.modelCached = action.payload;

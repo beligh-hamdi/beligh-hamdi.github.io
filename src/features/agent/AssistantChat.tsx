@@ -49,7 +49,7 @@ function sourceIcon(url: string): string {
 export function AssistantChat({ pathname, navigate, active, layout, showStats, inputRef, onChooserCancel }: AssistantChatProps) {
   const dispatch = useAppDispatch();
   const { t, format, language } = useI18n();
-  const { status, progress, modelCached, modelSize, messages, error, draft } = useAppSelector((s) => s.agent);
+  const { status, progress, modelCached, modelSize, messages, error, errorDetail, draft } = useAppSelector((s) => s.agent);
   const setDraft = (value: string) => dispatch(setAssistantDraft(value));
   const [choosing, setChoosing] = useState(false);
   const [device, setDevice] = useState<DeviceInfo | null>(null);
@@ -253,6 +253,9 @@ export function AssistantChat({ pathname, navigate, active, layout, showStats, i
           {status === 'error' && error && (
             <div role="alert" className="flex flex-col gap-2 rounded-[16px] bg-[var(--md-sys-color-error-container)] p-3 text-[var(--md-sys-color-on-error-container)]">
               <p className="m3-body-medium">{t.assistant.errors[error]}</p>
+              {errorDetail && (
+                <p className="m3-body-small break-words opacity-80">{format(t.assistant.errorDetail, { detail: errorDetail })}</p>
+              )}
               <button type="button" onClick={() => void retryAssistant()} className="m3-btn-text self-start">
                 <MaterialSymbol name="refresh" size={18} />
                 <span>{t.assistant.retry}</span>
