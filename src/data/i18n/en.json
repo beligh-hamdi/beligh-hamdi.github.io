@@ -398,7 +398,9 @@
       "confirmDelete": "Delete",
       "cancel": "Cancel",
       "deleted": "All downloaded models were deleted.",
-      "deletedFreed": "All downloaded models were deleted ({size} freed)."
+      "deletedFreed": "All downloaded models were deleted ({size} freed).",
+      "deletedPending": "All downloaded models were deleted. Your browser gives the space back after it restarts.",
+      "storagePending": "The deleted models are still counted until you restart the browser."
     }
   },
   "medgemma": {

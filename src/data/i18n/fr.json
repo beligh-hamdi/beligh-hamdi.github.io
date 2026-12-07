@@ -398,7 +398,9 @@
       "confirmDelete": "Supprimer",
       "cancel": "Annuler",
       "deleted": "Tous les modèles téléchargés ont été supprimés.",
-      "deletedFreed": "Tous les modèles téléchargés ont été supprimés ({size} libérés)."
+      "deletedFreed": "Tous les modèles téléchargés ont été supprimés ({size} libérés).",
+      "deletedPending": "Tous les modèles téléchargés ont été supprimés. Le navigateur libère l'espace après son redémarrage.",
+      "storagePending": "Les modèles supprimés restent comptés jusqu'au redémarrage du navigateur."
     }
   },
   "medgemma": {

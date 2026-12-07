@@ -16,7 +16,7 @@ The Tools page ends with a **Downloaded models** card (`src/features/models/Mode
 
 - It shows how many models are loaded in memory (assistant, semantic search, Laya, MedGemma; counted from their Redux status) and the site's storage use (`navigator.storage.estimate()`).
 - **Unload all models** frees the memory and GPU of every loaded model (`unloadAssistant`, `unloadEmbedding`, `unloadLaya`, `unloadMedGemma`); the downloads stay. It is disabled when nothing is loaded.
-- **Delete all downloaded models** asks for a confirmation (an inline `alertdialog`; Escape or Cancel closes it), then unloads everything, runs each tool's remove, deletes every model cache (`MODEL_CACHE_NAMES` in `src/core/pwa/modelCaches.ts`: assistant, embedding, Laya and the `ort-wasm` runtime) and the model records in localStorage. The app cache and settings (theme, language) are kept. A snackbar reports the space freed.
+- **Delete all downloaded models** asks for a confirmation (an inline `alertdialog`; Escape or Cancel closes it), then unloads everything, runs each tool's remove, deletes every model cache (`MODEL_CACHE_NAMES` in `src/core/pwa/modelCaches.ts`: assistant, embedding, Laya and the `ort-wasm` runtime) and the model records in localStorage. The app cache and settings (theme, language) are kept. A snackbar reports the space freed. Once a model has been read in this session, Chrome keeps the deleted files on disk until it collects the page's memory (in practice often the next browser restart; a page cannot force it). When the site still uses more than `APP_ONLY_STORAGE_BYTES` (150 MB) after the delete, the snackbar and a line in the card say the space comes back after a browser restart.
 
 ## Flow
 

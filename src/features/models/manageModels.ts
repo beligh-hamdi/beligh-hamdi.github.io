@@ -60,6 +60,13 @@ export async function removeAllModels(): Promise<void> {
   }
 }
 
+/**
+ * Above this, the site still stores more than its offline copy, fonts and search index. Right after a delete that
+ * means the browser has not given the space back yet: once a model has been read in this session, Chrome keeps the
+ * deleted files until it collects the page's memory, which in practice is often the next browser restart.
+ */
+export const APP_ONLY_STORAGE_BYTES = 150e6;
+
 /** Bytes this site stores (all storage, models included), when the browser can tell. */
 export async function storageUsed(): Promise<number | null> {
   try {

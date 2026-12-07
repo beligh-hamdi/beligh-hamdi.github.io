@@ -60,4 +60,20 @@ test.describe('downloaded models on /tools', () => {
     expect(await page.evaluate(() => localStorage.getItem('beligh-assistant-model'))).toBeNull();
     expect(await page.evaluate(() => localStorage.getItem('beligh-theme-probe'))).toBe('kept');
   });
+
+  test('says when the browser has not given the space back yet', async ({ page }) => {
+    await page.goto('/tools');
+    await page.evaluate(async () => {
+      const cache = await caches.open('assistant-model-v1');
+      await cache.put('/model?part=0', new Response(new Uint8Array(200e6)));
+      // Reading the file, as loading the model does, makes Chrome keep it on disk after the delete.
+      (window as unknown as { __held: Blob }).__held = await (await cache.match('/model?part=0'))!.blob();
+    });
+    const card = page.getByRole('region', { name: 'Downloaded models' });
+    await card.getByRole('button', { name: 'Delete all downloaded models' }).click();
+    await card.getByRole('alertdialog').getByRole('button', { name: 'Delete' }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'gives the space back after it restarts' })).toBeAttached();
+    await expect(card).toContainText('still counted until you restart the browser');
+    expect(await page.evaluate(() => caches.has('assistant-model-v1'))).toBe(false);
+  });
 });
