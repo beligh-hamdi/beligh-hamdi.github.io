@@ -257,6 +257,12 @@ export function AssistantChat({ pathname, navigate, active, layout, showStats, i
                 <MaterialSymbol name="refresh" size={18} />
                 <span>{t.assistant.retry}</span>
               </button>
+              {error === 'outOfMemory' && (
+                <button type="button" onClick={() => void removeAssistantModel()} className="m3-btn-text self-start">
+                  <MaterialSymbol name="delete" size={18} />
+                  <span>{t.assistant.removeModel}</span>
+                </button>
+              )}
             </div>
           )}
 

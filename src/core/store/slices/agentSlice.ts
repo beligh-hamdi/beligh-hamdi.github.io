@@ -11,6 +11,8 @@ export type AssistantStatus =
   | 'error';
 
 export type AssistantErrorKey = 'downloadFailed' | 'loadFailed' | 'generateFailed' | 'storageFull';
+/** The chat assistant's errors: the shared ones, plus a page that died while the model was loading. */
+export type AgentErrorKey = AssistantErrorKey | 'outOfMemory';
 
 export interface AssistantSource {
   title: string;
@@ -46,7 +48,7 @@ export interface AgentState {
   messages: AssistantMessage[];
   /** The question being typed, kept when the drawer closes or the full page opens. */
   draft: string;
-  error: AssistantErrorKey | null;
+  error: AgentErrorKey | null;
   nextId: number;
 }
 
@@ -76,7 +78,7 @@ const agentSlice = createSlice({
     setAssistantDraft(state, action: PayloadAction<string>) {
       state.draft = action.payload;
     },
-    setAssistantError(state, action: PayloadAction<AssistantErrorKey>) {
+    setAssistantError(state, action: PayloadAction<AgentErrorKey>) {
       state.status = 'error';
       state.error = action.payload;
     },

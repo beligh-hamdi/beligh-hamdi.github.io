@@ -38,6 +38,8 @@ Queries use OR matching with stop words (`assistant.json`), at most 3 passages p
 - Early-preview library: the version is pinned by `package.json`; update it deliberately.
 - GitHub Pages cannot send COOP/COEP headers. If a future runtime needs cross-origin isolation, a service-worker workaround or another host is required.
 - The model file is several GB; the browser may refuse the storage (the panel shows a message).
+- **Phones may not have enough memory to load it** (Gemma 4 E2B is about 2.3 GB, loaded into the GPU). The browser then kills the page and reloads it. The controller keeps a marker in localStorage (`model.loadingKey` in `assistant.json`) from reading the cached file until the engine is created, and clears it when loading ends or the page is left (`pagehide`; a page restored from the back/forward cache with the load still running sets it again). A marker found at the next start means the page died while loading: the model is not started again by itself (that would crash in a loop) and the panel shows the `outOfMemory` error with **Try again** and **Delete downloaded model**.
+- Downloading, loading and answering hold the service worker's update reload (`src/core/pwa/reloadGuard.ts`), so a deploy found meanwhile reloads the page only once that work has finished and the tab is hidden (see [PWA](pwa.md)). A crash during the first answer (GPU memory allocated then) is not detected by the marker.
 - A small model can still answer wrongly. Answers are grounded in retrieved passages and linked to their sources, and the panel says so.
 
 ## LinkedIn profile in the index

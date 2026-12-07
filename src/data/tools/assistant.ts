@@ -28,7 +28,7 @@ export type SuggestionKind = 'home' | 'blog' | 'post' | 'contact' | 'other';
 interface AssistantJson {
   looks: { models: Record<string, ExpressiveLook>; suggestions: Record<SuggestionKind, ExpressiveLook[]> };
   pagePath: string;
-  model: { maxNumTokens: number; cacheName: string; recordKey: string; choiceTimeoutSeconds: number };
+  model: { maxNumTokens: number; cacheName: string; recordKey: string; loadingKey: string; choiceTimeoutSeconds: number };
   models: AssistantModelOption[];
   retrieval: { limit: number; perUrl: number; resumePerUrl: number; maxChunkChars: number; historyTurns: number };
   tools: string[];

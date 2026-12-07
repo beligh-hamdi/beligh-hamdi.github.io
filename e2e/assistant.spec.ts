@@ -269,6 +269,29 @@ test.describe('assistant full page', () => {
     await expect(page.getByRole('button', { name: /Use Gemma 4 E2B/ })).toHaveCount(0);
   });
 
+  test('a page that died while the model loaded does not start it again by itself', async ({ page }) => {
+    await installMockEngine(page);
+    // The marker left by a load that never finished (the browser killed the page); set on the first load only.
+    await page.addInitScript(() => {
+      if (sessionStorage.getItem('seeded')) return;
+      sessionStorage.setItem('seeded', '1');
+      localStorage.setItem('beligh-assistant-loading', '1');
+    });
+    await page.goto('/tools/assistant');
+    await expect(page.getByRole('alert')).toContainText('does not have enough memory');
+    await expect(page.getByRole('alert').getByRole('button', { name: "Delete downloaded model" })).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { __loadedModel?: string }).__loadedModel)).toBeUndefined();
+
+    await page.getByRole('alert').getByRole('button', { name: "Try again" }).click();
+    await expect(page.getByRole('textbox', { name: 'Your question' })).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('beligh-assistant-loading'))).toBeNull();
+
+    // A normal reload after a successful start shows no warning.
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Download and start' })).toBeVisible();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
+
   test('the drawer can open the full page and closes itself', async ({ page }) => {
     await installMockEngine(page);
     await page.goto('/');

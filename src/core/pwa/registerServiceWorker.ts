@@ -1,4 +1,5 @@
 import { registerSW } from 'virtual:pwa-register';
+import { whenReloadAllowed } from './reloadGuard';
 
 /** How often an open tab asks the server whether a new version was deployed. */
 const UPDATE_CHECK_MS = 15 * 60 * 1000;
@@ -17,7 +18,8 @@ export function registerServiceWorker(): void {
   const reload = () => {
     if (reloading) return;
     reloading = true;
-    window.location.reload();
+    // A model download or load in progress would be lost: reload once it has finished.
+    whenReloadAllowed(() => window.location.reload());
   };
   // The first change of controller on a page that had none is the new worker claiming it (first visit): not an update.
   let claimed = !!navigator.serviceWorker.controller;

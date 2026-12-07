@@ -207,7 +207,8 @@
       "downloadFailed": "The model could not be downloaded. Check your connection and try again.",
       "loadFailed": "The model could not be started on this device.",
       "generateFailed": "The answer could not be generated. Try again.",
-      "storageFull": "There is not enough free browser storage for the model."
+      "storageFull": "There is not enough free browser storage for the model.",
+      "outOfMemory": "The page restarted while the model was starting: this device probably does not have enough memory for it. You can try again, or delete the downloaded model to free the space."
     },
     "chooseTitle": "Choose a model",
     "chooseBody": "Pick one to start. If you do not choose, the recommended model starts automatically in {seconds} seconds.",

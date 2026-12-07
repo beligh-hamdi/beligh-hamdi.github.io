@@ -3,6 +3,7 @@
     "maxNumTokens": 4096,
     "cacheName": "assistant-model-v1",
     "recordKey": "beligh-assistant-model",
+    "loadingKey": "beligh-assistant-loading",
     "choiceTimeoutSeconds": 5
   },
   "pagePath": "/tools/assistant",

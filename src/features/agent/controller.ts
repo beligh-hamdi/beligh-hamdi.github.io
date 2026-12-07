@@ -11,7 +11,8 @@ import {
   startExchange,
   type AssistantErrorKey,
 } from '../../core/store/slices/agentSlice';
-import { ASSISTANT_RETRIEVAL, ASSISTANT_TOOL_NAMES, DEFAULT_ASSISTANT_MODEL } from '../../data/tools/assistant';
+import { holdReload, reloadIfPending } from '../../core/pwa/reloadGuard';
+import { ASSISTANT_MODEL, ASSISTANT_RETRIEVAL, ASSISTANT_TOOL_NAMES, DEFAULT_ASSISTANT_MODEL } from '../../data/tools/assistant';
 import { searchSite } from '../../data/search/siteIndex';
 import { getProfile } from '../../data/core/profile';
 import { WEBMCP_TOOLS } from '../../data/core/webmcp';
@@ -49,10 +50,70 @@ let lastModelId: string | null = null;
 const errorKey = (error: unknown): AssistantErrorKey =>
   error instanceof AssistantError ? error.code : 'loadFailed';
 
+/**
+ * A marker kept in localStorage while the model loads. Loading needs GBs of memory; on a phone the browser can
+ * kill the page and reload it. A marker still there at the next start means that happened, so the model is not
+ * started again by itself (it would crash the page in a loop) and the visitor is told why.
+ */
+const loadMarker = {
+  /** True while this page is loading the model. */
+  active: false,
+  set() {
+    loadMarker.active = true;
+    try {
+      localStorage.setItem(ASSISTANT_MODEL.loadingKey, String(Date.now()));
+    } catch {
+      /* storage unavailable: no crash detection */
+    }
+  },
+  clear() {
+    loadMarker.active = false;
+    try {
+      localStorage.removeItem(ASSISTANT_MODEL.loadingKey);
+    } catch {
+      /* storage unavailable */
+    }
+  },
+  /** Reads and removes the marker. */
+  take(): boolean {
+    try {
+      const found = localStorage.getItem(ASSISTANT_MODEL.loadingKey) !== null;
+      if (found) localStorage.removeItem(ASSISTANT_MODEL.loadingKey);
+      return found;
+    } catch {
+      return false;
+    }
+  },
+};
+/** Read once when the app starts (React may run the init effect twice in development). */
+let crashedAtBoot = loadMarker.take();
+if (typeof window !== 'undefined') {
+  // Closing or leaving the page while the model loads is not a crash.
+  window.addEventListener('pagehide', (event) => {
+    if (!loadMarker.active) return;
+    try {
+      localStorage.removeItem(ASSISTANT_MODEL.loadingKey);
+    } catch {
+      /* storage unavailable */
+    }
+    if (!event.persisted) loadMarker.active = false;
+  });
+  // Back from the back/forward cache with the load still running: watch it again.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted && loadMarker.active) loadMarker.set();
+  });
+}
+
 /** Decides the first state of the panel: unsupported, needs a download, or ready to start. */
 export async function initAssistant(): Promise<void> {
   const { dispatch } = store;
+  const crashed = crashedAtBoot;
   if (getInjectedEngine()) {
+    if (crashed) {
+      dispatch(setModelCached(true));
+      dispatch(setAssistantError('outOfMemory'));
+      return;
+    }
     dispatch(setAssistantStatus('idle'));
     return;
   }
@@ -62,7 +123,12 @@ export async function initAssistant(): Promise<void> {
   }
   const record = readModelRecord();
   if (record?.size) dispatch(setModelSize(record.size));
-  dispatch(setModelCached(await isModelCached()));
+  const cached = await isModelCached();
+  dispatch(setModelCached(cached));
+  if (cached && crashed) {
+    dispatch(setAssistantError('outOfMemory'));
+    return;
+  }
   dispatch(setAssistantStatus('idle'));
 }
 
@@ -93,6 +159,7 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
   const { dispatch } = store;
   const wanted = modelId ?? lastModelId ?? readModelRecord()?.id ?? DEFAULT_ASSISTANT_MODEL.id;
   lastModelId = wanted;
+  const release = holdReload();
   try {
     const injected = getInjectedEngine();
     let model: Blob | null = null;
@@ -114,6 +181,7 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
       }
       dispatch(setDownloadProgress(null));
       dispatch(setAssistantStatus('loading'));
+      loadMarker.set(); // reading the file out of the cache needs memory too
       model = await openCachedModel();
       if (signal.aborted) {
         dispatch(setAssistantStatus('idle'));
@@ -123,10 +191,13 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
       dispatch(setAssistantStatus('loading'));
     }
     const candidate = injected ?? createLiteRtEngine();
+    loadMarker.set();
     try {
       await candidate.load(model, wanted);
     } catch (error) {
       throw new AssistantError('loadFailed', error);
+    } finally {
+      loadMarker.clear();
     }
     if (signal.aborted) {
       // The visitor left the page while the model was loading: release it right away.
@@ -135,6 +206,7 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
       return;
     }
     engine = candidate;
+    crashedAtBoot = false;
     dispatch(setModelCached(true));
     dispatch(setAssistantStatus('ready'));
   } catch (error) {
@@ -144,7 +216,12 @@ async function runStart(modelId: string | undefined, signal: AbortSignal): Promi
       dispatch(setAssistantStatus('idle'));
       return;
     }
+    // A deploy happened while this page kept the old build: its runtime files may be gone. Reload instead.
+    if (reloadIfPending()) return;
     dispatch(setAssistantError(errorKey(error)));
+  } finally {
+    loadMarker.clear();
+    release();
   }
 }
 
@@ -202,6 +279,7 @@ async function runAsk(
 ): Promise<void> {
   const { dispatch } = store;
   const { language, trimmed, chunks, page, history, navigate } = input;
+  const release = holdReload();
   try {
     const stats = await current.ask({
       system: buildSystemPrompt(language, getProfile(language).fullName),
@@ -218,6 +296,8 @@ async function runAsk(
   } catch {
     if (engine !== current) return;
     dispatch(setAssistantError('generateFailed'));
+  } finally {
+    release();
   }
 }
 
@@ -276,6 +356,7 @@ export async function removeAssistantModel(): Promise<void> {
   if (starting) await starting; // a cancelled download must not write its file after the delete
   await deleteModel();
   lastModelId = null;
+  crashedAtBoot = false;
   dispatch(setModelCached(false));
   dispatch(setModelSize(null));
   dispatch(clearChat());

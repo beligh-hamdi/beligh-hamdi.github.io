@@ -207,7 +207,8 @@
       "downloadFailed": "Le modèle n’a pas pu être téléchargé. Vérifiez votre connexion et réessayez.",
       "loadFailed": "Le modèle n'a pas pu démarrer sur cet appareil.",
       "generateFailed": "La réponse n'a pas pu être générée. Réessayez.",
-      "storageFull": "Il n'y a pas assez d'espace de stockage libre dans le navigateur pour le modèle."
+      "storageFull": "Il n'y a pas assez d'espace de stockage libre dans le navigateur pour le modèle.",
+      "outOfMemory": "La page a redémarré pendant le démarrage du modèle : cet appareil n'a probablement pas assez de mémoire pour lui. Vous pouvez réessayer, ou supprimer le modèle téléchargé pour libérer l'espace."
     },
     "chooseTitle": "Choisir un modèle",
     "chooseBody": "Choisissez-en un pour démarrer. Sans choix, le modèle recommandé démarre automatiquement dans {seconds} secondes.",

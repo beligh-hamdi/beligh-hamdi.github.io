@@ -1,4 +1,5 @@
 import { ASSISTANT_MODEL, ASSISTANT_MODELS } from '../../data/tools/assistant';
+import { holdReload } from '../../core/pwa/reloadGuard';
 
 export type AssistantErrorCode = 'downloadFailed' | 'loadFailed' | 'generateFailed' | 'storageFull';
 
@@ -77,6 +78,7 @@ export function createModelStore(catalog: ModelCatalog) {
     onProgress: (loaded: number, total: number) => void,
     signal: AbortSignal,
   ): Promise<void> {
+    const release = holdReload();
     try {
       const response = await fetch(target.url, { signal });
       if (!response.ok || !response.body) throw new AssistantError('downloadFailed');
@@ -106,6 +108,8 @@ export function createModelStore(catalog: ModelCatalog) {
       if (error instanceof AssistantError) throw error;
       const quota = error instanceof DOMException && error.name === 'QuotaExceededError';
       throw new AssistantError(quota ? 'storageFull' : 'downloadFailed', error);
+    } finally {
+      release();
     }
   }
 
