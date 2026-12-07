@@ -6,6 +6,7 @@ import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import { MaterialSymbol } from '../shared/components/MaterialSymbol';
 import { TONES } from '../shared/components/tones';
 import { ArchShape, CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
+import { ModelManager } from '../features/models/ModelManager';
 
 const SHAPES = { cookie: CookieShape, clover: CloverShape, burst: SoftBurstShape, arch: ArchShape };
 
@@ -129,6 +130,8 @@ export function ToolsPage() {
         </li>
         )}
       </ul>
+
+      <ModelManager />
     </div>
   );
 }

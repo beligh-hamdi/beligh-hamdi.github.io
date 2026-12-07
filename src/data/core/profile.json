@@ -282,7 +282,9 @@
           "handle": "/in/beligh",
           "url": "https://www.linkedin.com/in/beligh/",
           "icon": "work",
-          "description": "Principal & Lead Developer profile, experience, and professional network."
+          "description": "Principal & Lead Developer profile, experience, and professional network.",
+          "brand": "linkedin",
+          "showInLinks": true
         },
         {
           "id": "github",
@@ -290,7 +292,9 @@
           "handle": "@beligh-hamdi",
           "url": "https://github.com/beligh-hamdi",
           "icon": "code",
-          "description": "70+ open-source repositories across Java, Spring, Angular, and AI skills."
+          "description": "70+ open-source repositories across Java, Spring, Angular, and AI skills.",
+          "brand": "github",
+          "showInLinks": true
         },
         {
           "id": "medium",
@@ -298,7 +302,8 @@
           "handle": "@beligh.hamdi",
           "url": "https://medium.com/@beligh.hamdi",
           "icon": "edit_note",
-          "description": "Published guides on Angular, Chrome dev workflows, and LLM fundamentals."
+          "description": "Published guides on Angular, Chrome dev workflows, and LLM fundamentals.",
+          "brand": "medium"
         },
         {
           "id": "twitter",
@@ -306,7 +311,8 @@
           "handle": "@belighpro",
           "url": "https://twitter.com/belighpro",
           "icon": "alternate_email",
-          "description": "Tech updates, software engineering notes, and web discussions."
+          "description": "Tech updates, software engineering notes, and web discussions.",
+          "brand": "x"
         },
         {
           "id": "blog",
@@ -590,7 +596,9 @@
           "handle": "/in/beligh",
           "url": "https://www.linkedin.com/in/beligh/",
           "icon": "work",
-          "description": "Profil Développeur Principal & Lead, parcours et réseau professionnel."
+          "description": "Profil Développeur Principal & Lead, parcours et réseau professionnel.",
+          "brand": "linkedin",
+          "showInLinks": true
         },
         {
           "id": "github",
@@ -598,7 +606,9 @@
           "handle": "@beligh-hamdi",
           "url": "https://github.com/beligh-hamdi",
           "icon": "code",
-          "description": "Plus de 70 dépôts open-source en Java, Spring, Angular et compétences IA."
+          "description": "Plus de 70 dépôts open-source en Java, Spring, Angular et compétences IA.",
+          "brand": "github",
+          "showInLinks": true
         },
         {
           "id": "medium",
@@ -606,7 +616,8 @@
           "handle": "@beligh.hamdi",
           "url": "https://medium.com/@beligh.hamdi",
           "icon": "edit_note",
-          "description": "Guides publiés sur Angular, Chrome et les fondamentaux des LLM."
+          "description": "Guides publiés sur Angular, Chrome et les fondamentaux des LLM.",
+          "brand": "medium"
         },
         {
           "id": "twitter",
@@ -614,7 +625,8 @@
           "handle": "@belighpro",
           "url": "https://twitter.com/belighpro",
           "icon": "alternate_email",
-          "description": "Veille technique, notes d'ingénierie logicielle et discussions web."
+          "description": "Veille technique, notes d'ingénierie logicielle et discussions web.",
+          "brand": "x"
         },
         {
           "id": "blog",

@@ -121,13 +121,14 @@
     {
       "name": "set_preferences",
       "title": "Set display preferences",
-      "description": "Changes the visitor's display preferences: light or dark theme and English or French language. Omitted fields are left unchanged.",
+      "description": "Changes the visitor's display preferences: system (follows the device), light or dark theme and English or French language. Omitted fields are left unchanged.",
       "inputSchema": {
         "type": "object",
         "properties": {
           "theme": {
             "type": "string",
             "enum": [
+              "system",
               "light",
               "dark"
             ]

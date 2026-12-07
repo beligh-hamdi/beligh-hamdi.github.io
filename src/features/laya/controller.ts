@@ -89,11 +89,16 @@ async function runStart(run: AbortController): Promise<void> {
   }
 }
 
-/** Cancels a download or a load; a download keeps nothing. */
-export function stopLaya(): void {
+/** Aborts the run in flight: its download keeps nothing, and the model it was loading is freed when the load ends. */
+function abortRun(): void {
   currentRun?.abort();
   currentRun = null;
   store.dispatch(setLayaProgress(null));
+}
+
+/** Cancels a download or a load; a download keeps nothing. */
+export function stopLaya(): void {
+  abortRun();
   store.dispatch(setLayaStatus('idle'));
 }
 
@@ -112,8 +117,12 @@ export async function judgeText(state: string, questions: LayaQuestion[]): Promi
   return { answers, seconds: (performance.now() - started) / 1000 };
 }
 
-/** Frees the model's memory and returns to the start screen (the stored files stay). */
+/**
+ * Frees the model's memory and returns to the start screen (the stored files stay). A download or a load in
+ * progress is cancelled first, so the model cannot become ready again once the run ends.
+ */
 export async function unloadLaya(): Promise<void> {
+  abortRun();
   const current = engine;
   engine = null;
   await current?.dispose();
@@ -122,8 +131,10 @@ export async function unloadLaya(): Promise<void> {
 
 /** Deletes the stored model files. */
 export async function removeLayaModel(): Promise<void> {
-  await settling;
+  // Cancel first: waiting for the run alone would wait for its whole download.
   await unloadLaya();
+  // A cancelled run cleans up after itself; wait for it so it cannot write after the delete.
+  await settling;
   await removeLaya();
   store.dispatch(setLayaModelCached(false));
 }

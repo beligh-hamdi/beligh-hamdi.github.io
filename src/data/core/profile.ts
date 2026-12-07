@@ -41,6 +41,10 @@ export interface SocialLink {
   handle: string;
   url: string;
   icon: string;
+  /** Brand logo shown instead of `icon` (see BrandIcon): linkedin, github, medium or x. */
+  brand?: string;
+  /** Also shown as an icon link in the header and footer (the contact page lists every social link). */
+  showInLinks?: boolean;
   description: string;
 }
 

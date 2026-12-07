@@ -5,6 +5,7 @@ import { useI18n } from '../shared/hooks/useI18n';
 import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import { CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { BrandIcon } from '../shared/components/BrandIcon';
 import { TONES } from '../shared/components/tones';
 
 /** Month and year in the visitor's language, e.g. "Dec 2022" / "déc. 2022". */
@@ -58,7 +59,7 @@ export function AboutPage() {
                 <span>{t.home.getInTouch}</span>
               </Link>
               <a href={profile.linkedinUrl} target="_blank" rel="noreferrer" className="m3-btn-outlined">
-                <MaterialSymbol name="work" size={18} />
+                <BrandIcon brand="linkedin" size={18} />
                 <span>LinkedIn</span>
                 <span className="sr-only">{t.a11y.opensInNewTab}</span>
               </a>

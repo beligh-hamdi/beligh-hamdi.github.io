@@ -12,7 +12,8 @@
     "footerNavLabel": "Footer navigation",
     "sidebarLabel": "Site sidebar",
     "tools": "Tools",
-    "about": "About"
+    "about": "About",
+    "socialLabel": "Social profiles"
   },
   "meta": {
     "homeTitle": "{name} — Principal & Lead Full-Stack Developer",
@@ -24,19 +25,23 @@
     "pageLoading": "Loading page"
   },
   "controls": {
-    "paletteTitle": "Dynamic M3 Palette",
-    "choosePalette": "Choose dynamic color palette",
-    "switchToDark": "Switch to dark theme",
-    "switchToLight": "Switch to light theme",
+    "paletteTitle": "Theme color",
     "switchLanguage": "Switch language",
     "switchLanguageTo": "Switch language to {name}",
-    "paletteSwitched": "Switched to {name} dynamic palette",
+    "paletteSwitched": "Theme color: {name}",
     "languageSwitched": "Language switched to {name}",
     "dismissNotification": "Dismiss notification",
-    "enterFullscreen": "Enter full screen",
-    "exitFullscreen": "Exit full screen",
     "fullscreenFailed": "Full screen is not available right now",
-    "refreshApp": "Reload the latest version"
+    "refreshApp": "Reload the latest version",
+    "options": "Options",
+    "theme": "Theme",
+    "themeOptions": {
+      "system": "System",
+      "dark": "Dark",
+      "light": "Light"
+    },
+    "fullscreen": "Full screen",
+    "language": "Language"
   },
   "pwa": {
     "installButton": "Install App",
@@ -378,7 +383,23 @@
       "decisions": "Decisions"
     },
     "filterLabel": "Filter tools by type",
-    "allTags": "All"
+    "allTags": "All",
+    "models": {
+      "title": "Downloaded models",
+      "description": "The AI models run on your device and stay stored in your browser, so they start without a new download.",
+      "loadedNone": "No model is loaded in memory.",
+      "loadedOne": "{count} model is loaded in memory.",
+      "loadedMany": "{count} models are loaded in memory.",
+      "storage": "This site uses {size} of storage on this device.",
+      "unloadAll": "Unload all models",
+      "unloaded": "Models unloaded. Their memory is free; the downloads are kept.",
+      "deleteAll": "Delete all downloaded models",
+      "confirm": "Delete every downloaded model and its stored files? You will need to download them again to use the tools.",
+      "confirmDelete": "Delete",
+      "cancel": "Cancel",
+      "deleted": "All downloaded models were deleted.",
+      "deletedFreed": "All downloaded models were deleted ({size} freed)."
+    }
   },
   "medgemma": {
     "badge": "Health education",

@@ -42,5 +42,19 @@
       "label": "FR",
       "name": "Français"
     }
+  ],
+  "themes": [
+    {
+      "id": "system",
+      "icon": "computer"
+    },
+    {
+      "id": "dark",
+      "icon": "dark_mode"
+    },
+    {
+      "id": "light",
+      "icon": "light_mode"
+    }
   ]
 }

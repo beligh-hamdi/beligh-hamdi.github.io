@@ -6,7 +6,8 @@ import laya from '../src/data/tools/laya.json' with { type: 'json' };
 /** Clicks the header button and waits for the page to come back with a fresh window. */
 async function reloadWithButton(page: Page): Promise<void> {
   const loaded = page.waitForEvent('load');
-  await page.getByRole('button', { name: 'Reload the latest version' }).click();
+  await page.getByRole('button', { name: 'Options' }).click();
+  await page.getByRole('menuitem', { name: 'Reload the latest version' }).click();
   await loaded;
   await page.waitForLoadState('domcontentloaded');
   expect(await page.evaluate(() => (window as unknown as { __marker?: boolean }).__marker ?? false)).toBe(false);
@@ -48,6 +49,7 @@ test.describe('with a service worker', () => {
     expect(await page.evaluate(() => sessionStorage.getItem('unregistered'))).toBe('true');
     // The fresh page registers a new worker; the page works with it.
     await expect.poll(() => page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(1);
-    await expect(page.getByRole('button', { name: 'Reload the latest version' })).toBeVisible();
+    await page.getByRole('button', { name: 'Options' }).click();
+    await expect(page.getByRole('menuitem', { name: 'Reload the latest version' })).toBeVisible();
   });
 });

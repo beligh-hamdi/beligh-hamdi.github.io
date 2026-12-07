@@ -11,6 +11,7 @@ import {
   SoftBurstShape,
 } from '../shared/components/ExpressiveShapes';
 import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { BrandIcon } from '../shared/components/BrandIcon';
 import { TONES } from '../shared/components/tones';
 
 /** Rotating looks for cards whose data carries no tone or shape (design only). */
@@ -81,6 +82,7 @@ export function HomePage() {
                 rel="noreferrer"
                 className="m3-btn-outlined group"
               >
+                <BrandIcon brand="linkedin" size={18} />
                 <span>LinkedIn</span>
                 <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />
               </a>
@@ -90,6 +92,7 @@ export function HomePage() {
                 rel="noreferrer"
                 className="m3-btn-text group"
               >
+                <BrandIcon brand="github" size={18} />
                 <span>GitHub</span>
                 <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />
               </a>
@@ -223,6 +226,7 @@ export function HomePage() {
             rel="noreferrer"
             className="m3-btn-text group w-fit"
           >
+            <BrandIcon brand="linkedin" size={18} />
             <span>{t.home.fullLinkedIn}</span>
             <MaterialSymbol name="north_east" size={18} className="m3-arrow-glide" />
           </a>
@@ -276,6 +280,7 @@ export function HomePage() {
             rel="noreferrer"
             className="m3-btn-text group w-fit"
           >
+            <BrandIcon brand="github" size={18} />
             <span>{t.home.exploreGitHub}</span>
             <MaterialSymbol name="arrow_forward" size={18} className="m3-arrow-glide" />
           </a>

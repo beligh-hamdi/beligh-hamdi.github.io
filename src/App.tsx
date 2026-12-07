@@ -3,6 +3,7 @@ import { Provider } from 'react-redux';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { store } from './core/store/store';
 import { useAppSelector } from './core/store/hooks';
+import { applyThemeMode, watchSystemTheme } from './core/theme/themeMode';
 import { Layout } from './core/shell/Layout';
 import { SnackbarHost } from './core/shell/SnackbarHost';
 import { Assistant } from './features/agent/Assistant';
@@ -22,7 +23,10 @@ function DocumentPreferencesSync() {
   const { themeMode, palette, language } = useAppSelector((state) => state.preferences);
 
   useEffect(() => {
-    document.documentElement.classList.toggle('dark', themeMode === 'dark');
+    applyThemeMode(themeMode);
+    // In System mode, follow the device when it switches between light and dark.
+    if (themeMode !== 'system') return undefined;
+    return watchSystemTheme(() => applyThemeMode(themeMode));
   }, [themeMode]);
 
   useEffect(() => {

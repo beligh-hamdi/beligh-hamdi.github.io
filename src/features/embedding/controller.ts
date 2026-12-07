@@ -39,6 +39,8 @@ const modelStore = createModelStore({
 
 let engine: EmbeddingEngineLike | null = null;
 let currentRun: AbortController | null = null;
+/** The start in flight, so a delete can wait for a cancelled download to end before removing its file. */
+let starting: Promise<void> | null = null;
 let lastModelId: string | null = null;
 let loadedVariant: { id: string; vision: boolean } | null = null;
 let passages: Passage[] = [];
@@ -115,14 +117,24 @@ async function releaseEngine(): Promise<void> {
  * Without an id it uses the model already stored, or the default one.
  */
 export async function startEmbedding(modelId?: string): Promise<void> {
-  const { dispatch, getState } = store;
+  const { dispatch } = store;
   if (engine) {
     dispatch(setEmbeddingStatus('ready'));
     return;
   }
   if (currentRun) return;
   currentRun = new AbortController();
-  const { signal } = currentRun;
+  const work = runStart(currentRun.signal, modelId);
+  starting = work;
+  try {
+    await work;
+  } finally {
+    if (starting === work) starting = null;
+  }
+}
+
+async function runStart(signal: AbortSignal, modelId?: string): Promise<void> {
+  const { dispatch, getState } = store;
   const wanted = modelId ?? lastModelId ?? modelStore.readRecord()?.id ?? DEFAULT_EMBEDDING_MODEL.id;
   const variant = EMBEDDING_MODELS.find((model) => model.id === wanted) ?? DEFAULT_EMBEDDING_MODEL;
   lastModelId = variant.id;
@@ -251,9 +263,21 @@ export function stopEmbedding(): void {
   currentRun?.abort();
 }
 
+/** Frees the model's memory; the downloaded file stays, so the next start skips the download. */
+export async function unloadEmbedding(): Promise<void> {
+  const pending = starting;
+  stopEmbedding();
+  if (pending) await pending; // a cancelled start winds down before the panel says idle
+  await releaseEngine();
+  const { status } = store.getState().embedding;
+  if (status !== 'checking' && status !== 'unsupported') store.dispatch(setEmbeddingStatus('idle'));
+}
+
 export async function removeEmbeddingModel(): Promise<void> {
   const { dispatch } = store;
+  const pending = starting;
   stopEmbedding();
+  if (pending) await pending; // a cancelled download must not write its file after the delete
   await releaseEngine();
   await modelStore.remove();
   await getCache().clear();

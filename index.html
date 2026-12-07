@@ -53,8 +53,12 @@
     <script>
       (function () {
         try {
-          // Default to light theme; only apply dark if explicitly saved in localStorage
-          if (localStorage.getItem('beligh-theme') === 'dark') {
+          // Default to light theme; dark only when saved as "dark", or "system" on a device set to dark
+          var storedTheme = localStorage.getItem('beligh-theme');
+          if (
+            storedTheme === 'dark' ||
+            (storedTheme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ) {
             document.documentElement.classList.add('dark');
           } else {
             document.documentElement.classList.remove('dark');

@@ -1,15 +1,7 @@
-import { ASSISTANT_MODEL } from '../../data/tools/assistant';
-import { EMBEDDING_STORE } from '../../data/search/embedding';
-import { LAYA } from '../../data/tools/laya';
+import { MODEL_CACHE_NAMES } from './modelCaches';
 
 /** Downloaded AI models (several GB): kept, so a refresh never forces a new download. */
-const MODEL_CACHES = new Set([
-  ASSISTANT_MODEL.cacheName,
-  EMBEDDING_STORE.cacheName,
-  LAYA.cacheName,
-  // ONNX runtime WASM used by the on-device models (runtime cache declared in vite.config.ts).
-  'ort-wasm',
-]);
+const MODEL_CACHES = new Set(MODEL_CACHE_NAMES);
 
 /**
  * Loads the newest deployed version for sure: removes the service worker and the cached app files

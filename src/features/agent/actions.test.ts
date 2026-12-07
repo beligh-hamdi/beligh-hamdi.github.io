@@ -43,6 +43,11 @@ describe('setPreferencesAction', () => {
     setPreferencesAction({ theme: 'light', language: 'en' });
   });
 
+  it('accepts the system theme', () => {
+    expect(setPreferencesAction({ theme: 'system' })).toEqual({ theme: 'system', language: 'en' });
+    setPreferencesAction({ theme: 'light' });
+  });
+
   it('rejects invalid values', () => {
     expect(() => setPreferencesAction({ theme: 'neon' })).toThrow(/theme must be/);
     expect(() => setPreferencesAction({ language: 'de' })).toThrow(/language must be/);

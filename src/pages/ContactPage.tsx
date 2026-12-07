@@ -6,6 +6,7 @@ import { useDocumentTitle } from '../shared/hooks/useDocumentTitle';
 import { CloverShape, CookieShape, SoftBurstShape } from '../shared/components/ExpressiveShapes';
 import { TONES } from '../shared/components/tones';
 import { MaterialSymbol } from '../shared/components/MaterialSymbol';
+import { BrandIcon, isBrandId } from '../shared/components/BrandIcon';
 
 /** Rotating look of the social cards (design only; the content comes from the profile data). */
 const SOCIAL_TONES = ['primary', 'tertiary', 'secondary'] as const;
@@ -102,7 +103,11 @@ export function ContactPage() {
               const content = (
                 <>
                   <span className={`m3-medallion m3-medallion-${shape} !h-12 !w-12 shrink-0 shadow-sm ${palette.medallion}`}>
-                    <MaterialSymbol name={social.icon} filled size={22} />
+                    {isBrandId(social.brand) ? (
+                      <BrandIcon brand={social.brand} size={22} />
+                    ) : (
+                      <MaterialSymbol name={social.icon} filled size={22} />
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline gap-x-2">

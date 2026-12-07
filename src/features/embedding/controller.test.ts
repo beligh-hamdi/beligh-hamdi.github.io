@@ -90,4 +90,21 @@ describe('embedding controller (fake engine)', () => {
     expect(store.getState().embedding).toMatchObject({ status: 'idle', modelId: null, indexInfo: null });
     await expect(searchEmbedding('x', 'hybrid', 'en')).rejects.toMatchObject({ code: 'loadFailed' });
   });
+
+  it('waits for a cancelled start before deleting, so nothing loads afterwards', async () => {
+    let finish: () => void = () => {};
+    const load = fake.load;
+    fake.load = (model, variant) => new Promise<void>((resolve) => (finish = () => void load(model, variant).then(resolve)));
+    const start = startEmbedding('text-270m');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(store.getState().embedding.status).toBe('loading');
+    let removed = false;
+    const removal = removeEmbeddingModel().then(() => (removed = true));
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(removed).toBe(false);
+    finish();
+    await Promise.all([start, removal]);
+    expect(store.getState().embedding).toMatchObject({ status: 'idle', modelId: null });
+    expect(fake.loaded).toBeNull();
+  });
 });

@@ -19,7 +19,8 @@ test.describe('site', () => {
   test('language switch updates the page language', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('html')).toHaveAttribute('lang', 'en');
-    await page.getByRole('button', { name: /Switch language to/ }).first().click();
+    await page.getByRole('button', { name: 'Options' }).click();
+    await page.getByRole('menuitem', { name: /Switch language to/ }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
   });
 

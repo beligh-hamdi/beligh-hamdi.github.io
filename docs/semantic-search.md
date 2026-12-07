@@ -10,6 +10,14 @@ LiteRT-LM (`@litert-lm/core`). It lives under the **Tools** hub (`/tools`, `src/
 2. Add `tools.items.<id>` (title, description) to `en.json` and `fr.json`.
 3. Add the page and its `<Route>` in `src/App.tsx`, a pre-rendered page in `scripts/prerender.ts`, and `sitemap.xml` / `llms.txt` entries.
 
+## Downloaded models card
+
+The Tools page ends with a **Downloaded models** card (`src/features/models/ModelManager.tsx`, logic in `manageModels.ts`, text in `tools.models` of the i18n files):
+
+- It shows how many models are loaded in memory (assistant, semantic search, Laya, MedGemma; counted from their Redux status) and the site's storage use (`navigator.storage.estimate()`).
+- **Unload all models** frees the memory and GPU of every loaded model (`unloadAssistant`, `unloadEmbedding`, `unloadLaya`, `unloadMedGemma`); the downloads stay. It is disabled when nothing is loaded.
+- **Delete all downloaded models** asks for a confirmation (an inline `alertdialog`; Escape or Cancel closes it), then unloads everything, runs each tool's remove, deletes every model cache (`MODEL_CACHE_NAMES` in `src/core/pwa/modelCaches.ts`: assistant, embedding, Laya and the `ort-wasm` runtime) and the model records in localStorage. The app cache and settings (theme, language) are kept. A snackbar reports the space freed.
+
 ## Flow
 
 1. **Choose a model** (nothing downloads before a click): Text 270M (default, about 157 MB), Text + image 440M (about 370 MB) or Full 740M (about 462 MB). Catalog and sizes: `src/data/search/embedding.json`.

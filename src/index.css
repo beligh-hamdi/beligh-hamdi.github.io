@@ -979,6 +979,103 @@ html.js [data-prerendered] {
     animation: m3-progress-slide 0.9s linear infinite;
   }
 
+  /* Header options menu: items (state layer = effects), selected palette morphs to a rounded square (spatial). */
+  .m3-menu-item {
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+    transition:
+      background-color var(--m3-duration-effects-fast) var(--m3-spring-effects-fast),
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast);
+  }
+  .m3-menu-item:hover,
+  .m3-menu-item:focus-visible {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 10%, transparent);
+  }
+  .m3-menu-item:focus-visible {
+    outline-offset: -3px;
+  }
+  .m3-menu-item.is-selected {
+    border-radius: 12px;
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    font-weight: 700;
+  }
+  .m3-menu-switch {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 44px;
+    height: 26px;
+    flex-shrink: 0;
+    border-radius: 9999px;
+    border: 2px solid var(--md-sys-color-outline);
+    background: var(--md-sys-color-surface-container-highest);
+    transition:
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      border-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  .m3-menu-switch-handle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    margin-left: 4px;
+    border-radius: 9999px;
+    background: var(--md-sys-color-outline);
+    color: var(--md-sys-color-primary);
+    transition:
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      width var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      height var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  .m3-menu-switch.is-on {
+    border-color: var(--md-sys-color-primary);
+    background: var(--md-sys-color-primary);
+  }
+  .m3-menu-switch.is-on .m3-menu-switch-handle {
+    width: 20px;
+    height: 20px;
+    transform: translateX(14px);
+    background: var(--md-sys-color-on-primary);
+  }
+
+  /* Assistant FAB: icon-only switch; the shape morphs from a squircle to a circle when open (spatial spring),
+     its colors change with the effects curve (no bounce). */
+  .m3-assistant-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 18px;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    transition:
+      border-radius var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      transform var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast),
+      background-color var(--m3-duration-effects-default) var(--m3-spring-effects-default),
+      color var(--m3-duration-effects-default) var(--m3-spring-effects-default);
+  }
+  @media (hover: hover) {
+    .m3-assistant-fab:hover {
+      transform: scale(1.06);
+    }
+  }
+  .m3-assistant-fab:active {
+    transform: scale(0.94);
+  }
+  .m3-assistant-fab.is-open {
+    border-radius: 9999px;
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .m3-assistant-panel-in {
+    transform-origin: bottom right;
+    animation: m3-menu-in var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast) both;
+  }
+
   /* Staggered Entrance Reveal */
   .m3-stagger-enter {
     animation: m3-enter-up var(--m3-duration-spatial-default) var(--m3-spring-spatial-default) both;
@@ -1218,6 +1315,7 @@ html.js [data-prerendered] {
   .m3-btn-filled,
   .m3-btn-tonal,
   .m3-icon-btn,
+  .m3-assistant-fab,
   .m3-card,
   .m3-card-tonal,
   .m3-snackbar {

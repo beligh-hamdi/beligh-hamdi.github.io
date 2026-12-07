@@ -58,20 +58,20 @@ export function Assistant() {
 
   return (
     <>
-      {!open && (
-        <button
-          ref={fabRef}
-          type="button"
-          onClick={() => dispatch(setAssistantOpen(true))}
-          aria-haspopup="dialog"
-          aria-controls="assistant-panel"
-          aria-expanded={false}
-          className="m3-btn-filled fixed right-4 bottom-24 lg:right-8 lg:bottom-8 z-40 !min-h-[56px] shadow-lg"
-        >
-          <MaterialSymbol name="smart_toy" filled size={22} />
-          <span>{t.assistant.fabLabel}</span>
-        </button>
-      )}
+      {/* Icon-only switch: opens the assistant, and closes it again (the icon turns into a close mark). */}
+      <button
+        ref={fabRef}
+        type="button"
+        onClick={() => dispatch(setAssistantOpen(!open))}
+        aria-haspopup="dialog"
+        aria-controls="assistant-panel"
+        aria-expanded={open}
+        aria-label={t.assistant.fabLabel}
+        title={t.assistant.fabLabel}
+        className={`m3-assistant-fab fixed right-4 bottom-24 lg:right-8 lg:bottom-8 z-50 shadow-lg ${open ? 'is-open' : ''}`}
+      >
+        <MaterialSymbol key={open ? 'close' : 'bot'} name={open ? 'close' : 'smart_toy'} filled={!open} size={26} className="m3-icon-swap" />
+      </button>
 
       {open && (
         <div
@@ -81,7 +81,7 @@ export function Assistant() {
           aria-label={t.assistant.title}
           tabIndex={-1}
           onKeyDown={onKeyDown}
-          className="m3-card m3-menu-in fixed z-50 inset-x-3 bottom-24 lg:inset-x-auto lg:right-8 lg:bottom-8 lg:w-[420px] max-h-[75vh] flex flex-col gap-3 p-4 shadow-2xl outline-none"
+          className="m3-card m3-assistant-panel-in fixed z-50 inset-x-3 bottom-[10.5rem] lg:inset-x-auto lg:right-8 lg:bottom-[6.5rem] lg:w-[420px] max-h-[min(75vh,calc(100dvh-13rem))] flex flex-col gap-3 p-4 shadow-2xl outline-none"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">

@@ -1,6 +1,6 @@
 # On-device assistant
 
-A floating **Site assistant** answers questions about the blog, the home page and the contact page. It runs a Gemma 4 model in the visitor's browser through [LiteRT-LM Web](https://developers.google.com/edge/litert-lm/js) (`@litert-lm/core`, an early-preview API). Nothing the visitor types is sent to a server.
+A floating **Site assistant** (an icon-only button at the bottom right; it is a switch: a click opens the panel, a second click closes it, and the icon turns into a close mark with `aria-expanded`) answers questions about the blog, the home page and the contact page. It runs a Gemma 4 model in the visitor's browser through [LiteRT-LM Web](https://developers.google.com/edge/litert-lm/js) (`@litert-lm/core`, an early-preview API). Nothing the visitor types is sent to a server.
 
 ## How it works
 

@@ -5,13 +5,10 @@ import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { toggleRailExpanded } from '../store/slices/preferencesSlice';
 import { useI18n } from '../../shared/hooks/useI18n';
 import { CookieShape } from '../../shared/components/ExpressiveShapes';
-import { ExternalLink } from '../../shared/components/ExternalLink';
 import { MaterialSymbol } from '../../shared/components/MaterialSymbol';
-import { ThemeControls } from './ThemeControls';
 import { PwaManager } from './PwaManager';
-import { InstallAppButton } from './InstallAppButton';
-import { RefreshAppButton } from './RefreshAppButton';
-import { FullscreenToggle } from '../../shared/components/FullscreenToggle';
+import { HeaderMenu } from './HeaderMenu';
+import { SocialIconLinks } from '../../shared/components/SocialIconLinks';
 import { RouteLoadingIndicator } from './RouteLoadingIndicator';
 
 /** How long the loading indicator plays before the next page slides in. */
@@ -256,24 +253,8 @@ export function Layout({ children }: { children: ReactNode }) {
             </div>
 
             <div className="flex items-center gap-2 sm:gap-3">
-              <ExternalLink
-                href={profile.linkedinUrl}
-                className="hidden md:inline-flex m3-btn-text !min-h-[44px]"
-              >
-                <MaterialSymbol name="work" size={18} />
-                <span>LinkedIn</span>
-              </ExternalLink>
-              <ExternalLink
-                href={profile.githubUrl}
-                className="hidden md:inline-flex m3-btn-text !min-h-[44px]"
-              >
-                <MaterialSymbol name="code" size={18} />
-                <span>GitHub</span>
-              </ExternalLink>
-              <InstallAppButton />
-              <RefreshAppButton />
-              <FullscreenToggle />
-              <ThemeControls />
+              <SocialIconLinks className="hidden md:flex" />
+              <HeaderMenu />
             </div>
           </div>
         </header>
@@ -322,15 +303,8 @@ export function Layout({ children }: { children: ReactNode }) {
                   {t.nav[item.id]}
                 </Link>
               ))}
-              <ExternalLink href={profile.linkedinUrl} className="m3-btn-text !min-h-[44px] !px-3.5">
-                LinkedIn
-                <MaterialSymbol name="north_east" size={16} />
-              </ExternalLink>
-              <ExternalLink href={profile.githubUrl} className="m3-btn-text !min-h-[44px] !px-3.5">
-                GitHub
-                <MaterialSymbol name="north_east" size={16} />
-              </ExternalLink>
             </nav>
+            <SocialIconLinks />
           </div>
         </footer>
       </div>

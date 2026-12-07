@@ -6,8 +6,8 @@ import {
   setThemeMode,
   toggleLanguage,
   toggleRailExpanded,
-  toggleThemeMode,
 } from '../slices/preferencesSlice';
+import { applyThemeMode } from '../../theme/themeMode';
 import {
   BLOG_STORAGE_KEYS,
   markArticleRead,
@@ -25,10 +25,10 @@ export const persistenceMiddleware = createListenerMiddleware();
 const startAppListening = persistenceMiddleware.startListening.withTypes<RootState>();
 
 startAppListening({
-  matcher: isAnyOf(toggleThemeMode, setThemeMode),
+  actionCreator: setThemeMode,
   effect: (_action, listenerApi) => {
     const mode = listenerApi.getState().preferences.themeMode;
-    document.documentElement.classList.toggle('dark', mode === 'dark');
+    applyThemeMode(mode);
     try {
       localStorage.setItem(STORAGE_KEYS.theme, mode);
     } catch {

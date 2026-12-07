@@ -12,7 +12,8 @@
     "footerNavLabel": "Navigation de pied de page",
     "sidebarLabel": "Barre latérale du site",
     "tools": "Outils",
-    "about": "À propos"
+    "about": "À propos",
+    "socialLabel": "Profils sociaux"
   },
   "meta": {
     "homeTitle": "{name} — Développeur Full-Stack Principal & Lead",
@@ -24,19 +25,23 @@
     "pageLoading": "Chargement de la page"
   },
   "controls": {
-    "paletteTitle": "Palette M3 dynamique",
-    "choosePalette": "Choisir la palette de couleurs",
-    "switchToDark": "Passer au thème sombre",
-    "switchToLight": "Passer au thème clair",
+    "paletteTitle": "Couleur du thème",
     "switchLanguage": "Changer de langue",
     "switchLanguageTo": "Passer la langue en {name}",
-    "paletteSwitched": "Palette dynamique changée vers {name}",
+    "paletteSwitched": "Couleur du thème : {name}",
     "languageSwitched": "Langue changée en {name}",
     "dismissNotification": "Fermer la notification",
-    "enterFullscreen": "Passer en plein écran",
-    "exitFullscreen": "Quitter le plein écran",
     "fullscreenFailed": "Le plein écran n'est pas disponible pour le moment",
-    "refreshApp": "Recharger la dernière version"
+    "refreshApp": "Recharger la dernière version",
+    "options": "Options",
+    "theme": "Thème",
+    "themeOptions": {
+      "system": "Système",
+      "dark": "Sombre",
+      "light": "Clair"
+    },
+    "fullscreen": "Plein écran",
+    "language": "Langue"
   },
   "pwa": {
     "installButton": "Installer",
@@ -378,7 +383,23 @@
       "decisions": "Décisions"
     },
     "filterLabel": "Filtrer les outils par type",
-    "allTags": "Tous"
+    "allTags": "Tous",
+    "models": {
+      "title": "Modèles téléchargés",
+      "description": "Les modèles d’IA tournent sur votre appareil et restent enregistrés dans votre navigateur, pour démarrer sans nouveau téléchargement.",
+      "loadedNone": "Aucun modèle n’est chargé en mémoire.",
+      "loadedOne": "{count} modèle est chargé en mémoire.",
+      "loadedMany": "{count} modèles sont chargés en mémoire.",
+      "storage": "Ce site utilise {size} de stockage sur cet appareil.",
+      "unloadAll": "Décharger tous les modèles",
+      "unloaded": "Modèles déchargés. Leur mémoire est libérée ; les téléchargements sont conservés.",
+      "deleteAll": "Supprimer tous les modèles téléchargés",
+      "confirm": "Supprimer tous les modèles téléchargés et leurs fichiers ? Il faudra les télécharger de nouveau pour utiliser les outils.",
+      "confirmDelete": "Supprimer",
+      "cancel": "Annuler",
+      "deleted": "Tous les modèles téléchargés ont été supprimés.",
+      "deletedFreed": "Tous les modèles téléchargés ont été supprimés ({size} libérés)."
+    }
   },
   "medgemma": {
     "badge": "Éducation à la santé",

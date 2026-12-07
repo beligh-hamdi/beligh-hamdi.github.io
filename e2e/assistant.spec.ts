@@ -132,6 +132,20 @@ test.describe('assistant', () => {
     await expect(panel.getByText('Try asking')).toBeVisible();
   });
 
+  test('the button is an icon that opens and closes the assistant', async ({ page }) => {
+    await installMockEngine(page);
+    await page.goto('/blog');
+    const button = page.getByRole('button', { name: 'Ask the assistant' });
+    await expect(button).toHaveText(/^\s*smart_toy\s*$/); // icon only: no visible label
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await button.click();
+    await expect(page.getByRole('dialog', { name: 'Site assistant' })).toBeVisible();
+    await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await button.click();
+    await expect(page.getByRole('dialog')).toHaveCount(0);
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+  });
+
   test('closes with Escape and returns focus to the button', async ({ page }) => {
     await installMockEngine(page);
     await page.goto('/blog');
@@ -145,7 +159,8 @@ test.describe('assistant', () => {
   test('speaks French when the site language is French', async ({ page }) => {
     await installMockEngine(page);
     await page.goto('/');
-    await page.getByRole('button', { name: /Switch language to/ }).first().click();
+    await page.getByRole('button', { name: 'Options' }).click();
+    await page.getByRole('menuitem', { name: /Switch language to/ }).click();
     await page.getByRole('button', { name: "Demander à l'assistant" }).click();
     await expect(page.getByRole('dialog', { name: 'Assistant du site' })).toBeVisible();
   });

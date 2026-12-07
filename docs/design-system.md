@@ -4,7 +4,7 @@ Design tokens and component primitives live in `src/index.css`.
 
 ## Color System & Dynamic Palettes
 
-- **Default Theme**: Light (`light`), switching to Dark (`dark`) only when toggled by the user (persisted in `localStorage` under `beligh-theme`).
+- **Theme**: System / Dark / Light, chosen in the header Options menu (icon and label per choice). Default is Light (`light`); `system` follows `prefers-color-scheme` and updates live when the device switches. The choice is saved in `localStorage` under `beligh-theme` only when the user picks one; `index.html` applies it before first paint. Choices are listed in `src/data/core/navigation.json` (`themes`).
 - **4 Dynamic Palettes** (defined in `src/data/core/palettes.json`, CSS tokens in `src/index.css`):
   - `indigo` (default)
   - `emerald`
@@ -29,6 +29,10 @@ Design tokens and component primitives live in `src/index.css`.
 ## Tailwind CSS v4 Guardrail
 
 All custom `.m3-*` classes are placed inside `@layer components` so Tailwind utility overrides (`!min-h-[44px]`, `rounded-full`, responsive padding) always compose cleanly.
+
+## Brand icons
+
+Material Symbols has no third-party logos. `src/shared/components/BrandIcon.tsx` draws the LinkedIn, GitHub, Medium and X logos as inline SVG in the current text color, from **Font Awesome Free** (`@fortawesome/free-brands-svg-icons`, icons licensed **CC BY 4.0**, https://fontawesome.com/license/free; attribution kept in that file). Each icon is imported from its own module, so only those four are bundled. Which social link gets which logo is data: `brand` on each entry of `socials` in `src/data/core/profile.json`. `SocialIconLinks` renders the icon links marked `showInLinks` (LinkedIn and GitHub) in the header (md and up) and the footer (every size); the contact page cards (all four networks) and the LinkedIn/GitHub buttons on the home and About pages use the same component.
 
 ## Motion utilities (M3 Expressive)
 

@@ -20,7 +20,7 @@
 │   ├── robots.txt                 # Crawler directives
 │   └── sitemap.xml                # Search engine sitemap
 └── src/
-    ├── core/                      # App shell: store/ (Redux) and shell/ (Layout, ThemeControls, PwaManager, InstallAppButton, SnackbarHost, WebMcpTools)
+    ├── core/                      # App shell: store/ (Redux) and shell/ (Layout, HeaderMenu, RouteLoadingIndicator, PwaManager, SnackbarHost, WebMcpTools)
     ├── features/                  # On-device tools: agent (assistant + chat UI), embedding, laya, medgemma
     ├── shared/                    # Reusable pieces: components/ (MaterialSymbol, shapes, tones), hooks/ (useI18n, ...), lib/
     ├── data/                      # All website data in JSON + thin typed loaders

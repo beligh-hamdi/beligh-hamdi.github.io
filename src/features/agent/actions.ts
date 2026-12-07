@@ -1,5 +1,6 @@
 import { store } from '../../core/store/store';
-import { setLanguage, setThemeMode, type ThemeMode } from '../../core/store/slices/preferencesSlice';
+import { setLanguage, setThemeMode } from '../../core/store/slices/preferencesSlice';
+import { isThemeMode } from '../../data/core/navigation';
 import { getPostBySlug } from '../../data/posts/posts';
 import type { LanguageCode } from '../../data/i18n';
 
@@ -26,9 +27,9 @@ export function navigateToAction(input: Record<string, unknown>, navigate: (to: 
 export function setPreferencesAction(input: Record<string, unknown>) {
   const rawTheme = asString(input.theme);
   const rawLang = asString(input.language);
-  if (rawTheme && rawTheme !== 'light' && rawTheme !== 'dark') throw new Error('theme must be "light" or "dark".');
+  if (rawTheme && !isThemeMode(rawTheme)) throw new Error('theme must be "system", "light" or "dark".');
   if (rawLang && rawLang !== 'en' && rawLang !== 'fr') throw new Error('language must be "en" or "fr".');
-  if (rawTheme) store.dispatch(setThemeMode(rawTheme as ThemeMode));
+  if (isThemeMode(rawTheme)) store.dispatch(setThemeMode(rawTheme));
   if (rawLang) store.dispatch(setLanguage(rawLang as LanguageCode));
   const { themeMode, language } = store.getState().preferences;
   return { theme: themeMode, language };

@@ -1,8 +1,9 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import { PALETTE_OPTIONS, type PaletteId } from '../../../data/core/palettes';
 import type { LanguageCode } from '../../../data/i18n';
+import { isThemeMode, type ThemeMode } from '../../../data/core/navigation';
 
-export type ThemeMode = 'light' | 'dark';
+export type { ThemeMode };
 
 export const STORAGE_KEYS = {
   theme: 'beligh-theme',
@@ -22,7 +23,7 @@ function loadThemeMode(): ThemeMode {
   if (typeof window === 'undefined') return 'light';
   try {
     const stored = localStorage.getItem(STORAGE_KEYS.theme);
-    if (stored === 'dark' || stored === 'light') return stored;
+    if (isThemeMode(stored)) return stored;
   } catch {
     // Ignore storage access errors
   }
@@ -71,9 +72,6 @@ const preferencesSlice = createSlice({
   name: 'preferences',
   initialState,
   reducers: {
-    toggleThemeMode(state) {
-      state.themeMode = state.themeMode === 'dark' ? 'light' : 'dark';
-    },
     setThemeMode(state, action: PayloadAction<ThemeMode>) {
       state.themeMode = action.payload;
     },
@@ -93,7 +91,6 @@ const preferencesSlice = createSlice({
 });
 
 export const {
-  toggleThemeMode,
   setThemeMode,
   setPalette,
   setLanguage,
