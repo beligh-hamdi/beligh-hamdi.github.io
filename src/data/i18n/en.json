@@ -20,7 +20,8 @@
   },
   "a11y": {
     "opensInNewTab": "(opens in a new tab)",
-    "pageLoaded": "{title} page loaded"
+    "pageLoaded": "{title} page loaded",
+    "pageLoading": "Loading page"
   },
   "controls": {
     "paletteTitle": "Dynamic M3 Palette",
@@ -129,7 +130,6 @@
     "directEmail": "Direct Email",
     "copyEmail": "Copy Email",
     "emailApp": "Default Mail App",
-    "gmail": "Gmail",
     "emailCopied": "Copied {email} to clipboard",
     "remoteAvailability": "Available for remote & hybrid teams",
     "elsewhere": "Elsewhere on the web"

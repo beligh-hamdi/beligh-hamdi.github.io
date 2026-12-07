@@ -38,6 +38,7 @@ All live in `@layer components` in `src/index.css`; keyframes sit outside the la
 | --- | --- | --- |
 | `m3-stagger-enter` | spatial spring | Entrance of cards and heroes |
 | `m3-page-enter` | spatial spring | Route change wrapper in `Layout` (uses `backwards` fill so fixed descendants stay viewport-anchored) |
+| `m3-route-loader` / `m3-route-progress` | spatial pop + effects fade | Route change loading indicator (`src/core/shell/RouteLoadingIndicator.tsx`): a contained morphing shape and an indeterminate top bar play for 420 ms (`ROUTE_LOADER_MS` in `Layout`), then the new page slides in. The page is mounted at once (title, focus, announcement) but `invisible` meanwhile; `<main aria-busy>` is true. Skipped under `prefers-reduced-motion`. |
 | `m3-menu-in` | spatial spring | Palette menu opening from its trigger corner |
 | `m3-icon-swap` | spatial spring | Theme / fullscreen icon swap; give the icon a `key` to replay |
 | `m3-float` | spatial, looping | Slow drift on decorative shapes |

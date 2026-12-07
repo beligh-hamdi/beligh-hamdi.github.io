@@ -13,7 +13,7 @@
 - `src/data/posts/posts.test.ts`: unique slugs, known categories, the display date matches the file name, and posts dated after today stay hidden (the clock is faked).
 - `src/data/search/search.test.ts`: MiniSearch ranking, prefix, typo tolerance, accents, full-text hits.
 - `src/core/store/slices/blogSlice.test.ts`: pure reducer behavior.
-- `src/pages/ContactPage.test.tsx`: no message form, mailto and Gmail links.
+- `src/pages/ContactPage.test.tsx`: no message form, mailto link, no Gmail link.
 
 ## End-to-end tests
 

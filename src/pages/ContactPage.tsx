@@ -1,4 +1,3 @@
-import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useAppDispatch } from '../core/store/hooks';
 import { showSnackbar } from '../core/store/slices/uiSlice';
@@ -23,26 +22,6 @@ export function ContactPage() {
       dispatch(showSnackbar(format(t.contact.emailCopied, { email: profile.email }), 'content_copy'));
     } catch {
       dispatch(showSnackbar(profile.email, 'mail'));
-    }
-  };
-
-  const gmailWebUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(profile.email)}`;
-
-  // On mobile, try the installed Gmail app first; fall back to Gmail on the web.
-  const handleGmail = (event: MouseEvent<HTMLAnchorElement>) => {
-    const ua = navigator.userAgent;
-    const isIos = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    const isAndroid = /Android/i.test(ua);
-    if (isAndroid) {
-      event.preventDefault();
-      window.location.href = `intent://${profile.email}#Intent;scheme=mailto;package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(gmailWebUrl)};end`;
-    } else if (isIos) {
-      event.preventDefault();
-      const timer = window.setTimeout(() => {
-        if (!document.hidden) window.location.href = gmailWebUrl;
-      }, 1200);
-      document.addEventListener('visibilitychange', () => window.clearTimeout(timer), { once: true });
-      window.location.href = `googlegmail:///co?to=${encodeURIComponent(profile.email)}`;
     }
   };
 
@@ -87,16 +66,6 @@ export function ContactPage() {
               <a href={`mailto:${profile.email}`} className="m3-btn-tonal flex-1 !min-h-[48px]">
                 <MaterialSymbol name="open_in_new" size={18} />
                 <span>{t.contact.emailApp}</span>
-              </a>
-              <a
-                href={gmailWebUrl}
-                onClick={handleGmail}
-                target="_blank"
-                rel="noreferrer"
-                className="m3-btn-outlined flex-1 !min-h-[48px]"
-              >
-                <MaterialSymbol name="mail" size={18} />
-                <span>{t.contact.gmail}</span>
               </a>
             </div>
           </div>

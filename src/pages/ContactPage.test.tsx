@@ -27,13 +27,11 @@ describe('ContactPage', () => {
     expect(screen.queryByRole('textbox')).toBeNull();
   });
 
-  it('offers the default mail app and Gmail', () => {
+  it('offers the default mail app and no Gmail link', () => {
     renderPage();
     const mailApp = screen.getByRole('link', { name: new RegExp(t.contact.emailApp) });
     expect(mailApp).toHaveAttribute('href', `mailto:${email}`);
-    const gmail = screen.getByRole('link', { name: new RegExp(t.contact.gmail) });
-    expect(gmail.getAttribute('href')).toMatch(/^https:\/\/mail\.google\.com\/mail\/\?view=cm/);
-    expect(gmail.getAttribute('href')).toContain(encodeURIComponent(email));
+    expect(screen.queryByRole('link', { name: /Gmail/ })).toBeNull();
   });
 
   it('has a copy-email button', () => {

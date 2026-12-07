@@ -13,10 +13,7 @@ test.describe('site', () => {
     await expect(page.locator('form')).toHaveCount(0);
     await expect(page.getByRole('textbox')).toHaveCount(0);
     await expect(page.getByRole('link', { name: /Default Mail App/ })).toHaveAttribute('href', /^mailto:/);
-    await expect(page.getByRole('link', { name: /Gmail/ })).toHaveAttribute(
-      'href',
-      /^https:\/\/mail\.google\.com\/mail\/\?view=cm/,
-    );
+    await expect(page.getByRole('link', { name: /Gmail/ })).toHaveCount(0);
   });
 
   test('language switch updates the page language', async ({ page }) => {

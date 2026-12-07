@@ -939,6 +939,46 @@ html.js [data-prerendered] {
     animation: m3-morph-loader 2.1s var(--m3-spring-spatial-default) infinite;
   }
 
+  /* Route change: contained M3 Expressive loading indicator (shape morph = spatial, so springy) */
+  .m3-route-loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 9999px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-primary);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--md-sys-color-shadow, #000) 18%, transparent);
+    animation:
+      m3-loader-pop var(--m3-duration-spatial-fast) var(--m3-spring-spatial-fast) both,
+      m3-loader-fade var(--m3-duration-effects-fast) var(--m3-spring-effects-fast) both;
+  }
+  .m3-route-loader-shape {
+    width: 34px;
+    height: 34px;
+    animation-duration: 1.1s;
+  }
+
+  /* Route change: indeterminate linear bar on the top edge */
+  .m3-route-progress {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 4px;
+    overflow: hidden;
+    background: var(--md-sys-color-secondary-container);
+    animation: m3-loader-fade var(--m3-duration-effects-fast) var(--m3-spring-effects-fast) both;
+  }
+  .m3-route-progress-bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 45%;
+    border-radius: 9999px;
+    background: var(--md-sys-color-primary);
+    animation: m3-progress-slide 0.9s linear infinite;
+  }
+
   /* Staggered Entrance Reveal */
   .m3-stagger-enter {
     animation: m3-enter-up var(--m3-duration-spatial-default) var(--m3-spring-spatial-default) both;
@@ -1013,6 +1053,33 @@ html.js [data-prerendered] {
   100% {
     border-radius: 50%;
     transform: rotate(360deg) scale(0.92);
+  }
+}
+
+@keyframes m3-loader-pop {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes m3-loader-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes m3-progress-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(240%);
   }
 }
 

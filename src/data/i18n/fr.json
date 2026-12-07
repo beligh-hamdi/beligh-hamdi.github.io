@@ -20,7 +20,8 @@
   },
   "a11y": {
     "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
-    "pageLoaded": "Page {title} chargée"
+    "pageLoaded": "Page {title} chargée",
+    "pageLoading": "Chargement de la page"
   },
   "controls": {
     "paletteTitle": "Palette M3 dynamique",
@@ -129,7 +130,6 @@
     "directEmail": "Courriel direct",
     "copyEmail": "Copier le courriel",
     "emailApp": "App mail par défaut",
-    "gmail": "Gmail",
     "emailCopied": "{email} copié dans le presse-papiers",
     "remoteAvailability": "Disponible pour équipes à distance et hybrides",
     "elsewhere": "Ailleurs sur le web"

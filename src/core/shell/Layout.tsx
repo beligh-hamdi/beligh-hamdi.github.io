@@ -12,6 +12,12 @@ import { PwaManager } from './PwaManager';
 import { InstallAppButton } from './InstallAppButton';
 import { RefreshAppButton } from './RefreshAppButton';
 import { FullscreenToggle } from '../../shared/components/FullscreenToggle';
+import { RouteLoadingIndicator } from './RouteLoadingIndicator';
+
+/** How long the loading indicator plays before the next page slides in. */
+const ROUTE_LOADER_MS = 420;
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
 
 export function Layout({ children }: { children: ReactNode }) {
   const location = useLocation();
@@ -22,6 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
   const [routeAnnouncement, setRouteAnnouncement] = useState('');
   const mainRef = useRef<HTMLElement>(null);
   const isFirstRender = useRef(true);
+  const [routeLoading, setRouteLoading] = useState(false);
 
   // SPA route change: reset scroll, move focus to <main>, and announce the new
   // page title (WCAG 2.4.3 Focus Order, 4.1.3 Status Messages).
@@ -35,7 +42,18 @@ export function Layout({ children }: { children: ReactNode }) {
     const timer = window.setTimeout(() => {
       setRouteAnnouncement(format(t.a11y.pageLoaded, { title: document.title }));
     }, 150);
-    return () => window.clearTimeout(timer);
+    // Play the loading indicator, then let the new page slide in (skipped when motion is reduced).
+    let loaderTimer: number | undefined;
+    if (!prefersReducedMotion()) {
+      setRouteLoading(true);
+      loaderTimer = window.setTimeout(() => setRouteLoading(false), ROUTE_LOADER_MS);
+    } else {
+      setRouteLoading(false);
+    }
+    return () => {
+      window.clearTimeout(timer);
+      window.clearTimeout(loaderTimer);
+    };
   }, [location.pathname]);
 
   const handleNavClick = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -264,10 +282,13 @@ export function Layout({ children }: { children: ReactNode }) {
           id="main-content"
           ref={mainRef}
           tabIndex={-1}
-          className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-28 lg:pb-14"
+          aria-busy={routeLoading}
+          className="relative flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-28 lg:pb-14"
         >
           <PwaManager />
-          <div key={location.pathname} className="m3-page-enter">
+          {routeLoading && <RouteLoadingIndicator />}
+          {/* The page is mounted at once (title, focus), and shown with its entrance once the indicator ends. */}
+          <div key={location.pathname} className={routeLoading ? 'invisible' : 'm3-page-enter'}>
             {children}
           </div>
         </main>
