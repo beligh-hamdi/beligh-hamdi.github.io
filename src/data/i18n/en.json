@@ -402,6 +402,7 @@
       "deletedFreed": "All downloaded models were deleted ({size} freed).",
       "deletedPending": "All downloaded models were deleted. Your browser gives the space back after it restarts.",
       "storagePending": "The deleted models are still counted until you restart the browser.",
+      "storageAppOnly": "No model is stored. What remains is the website itself, kept so it opens fast and works offline (pages, scripts, images and fonts). It is not a model and cannot be deleted here.",
       "showDetails": "Show storage details",
       "hideDetails": "Hide storage details",
       "details": {

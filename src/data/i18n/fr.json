@@ -402,6 +402,7 @@
       "deletedFreed": "Tous les modèles téléchargés ont été supprimés ({size} libérés).",
       "deletedPending": "Tous les modèles téléchargés ont été supprimés. Le navigateur libère l'espace après son redémarrage.",
       "storagePending": "Les modèles supprimés restent comptés jusqu'au redémarrage du navigateur.",
+      "storageAppOnly": "Aucun modèle n'est stocké. Ce qui reste, c'est le site lui-même, gardé pour qu'il s'ouvre vite et fonctionne hors ligne (pages, scripts, images et polices). Ce n'est pas un modèle et cela ne peut pas être supprimé ici.",
       "showDetails": "Afficher les détails du stockage",
       "hideDetails": "Masquer les détails du stockage",
       "details": {

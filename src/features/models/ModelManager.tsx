@@ -4,7 +4,14 @@ import { showSnackbar } from '../../core/store/slices/uiSlice';
 import { useI18n } from '../../shared/hooks/useI18n';
 import { MaterialSymbol } from '../../shared/components/MaterialSymbol';
 import { StorageDetails } from './StorageDetails';
-import { APP_ONLY_STORAGE_BYTES, countLoadedModels, removeAllModels, storageUsed, unloadAllModels } from './manageModels';
+import {
+  APP_ONLY_STORAGE_BYTES,
+  countLoadedModels,
+  hasStoredModels,
+  removeAllModels,
+  storageUsed,
+  unloadAllModels,
+} from './manageModels';
 
 /** Tools page card: unload every loaded model, or delete every downloaded one (after a confirmation). */
 export function ModelManager() {
@@ -13,6 +20,8 @@ export function ModelManager() {
   const m = t.tools.models;
   const loaded = useAppSelector(countLoadedModels);
   const [usage, setUsage] = useState<number | null>(null);
+  /** Whether any model cache holds files (read from cache keys only); null until known or without Cache Storage. */
+  const [modelsStored, setModelsStored] = useState<boolean | null>(null);
   const [busy, setBusy] = useState<'unload' | 'delete' | null>(null);
   const [confirming, setConfirming] = useState(false);
   /** The models were deleted, but the browser still counts their space (it frees it later, often at restart). */
@@ -34,8 +43,9 @@ export function ModelManager() {
   );
 
   const refreshUsage = useCallback(async () => {
-    const bytes = await storageUsed();
+    const [bytes, stored] = await Promise.all([storageUsed(), hasStoredModels()]);
     setUsage(bytes);
+    setModelsStored(stored);
     return bytes;
   }, []);
 
@@ -108,7 +118,13 @@ export function ModelManager() {
             <span>{format(m.storage, { size: size(usage) })}</span>
           </li>
         )}
-        {releasePending && usage !== null && usage > APP_ONLY_STORAGE_BYTES && (
+        {usage !== null && modelsStored === false && usage <= APP_ONLY_STORAGE_BYTES && (
+          <li className="flex items-start gap-2 text-[var(--md-sys-color-on-surface-variant)]">
+            <MaterialSymbol name="info" size={20} className="shrink-0 text-[var(--md-sys-color-primary)]" />
+            <span>{m.storageAppOnly}</span>
+          </li>
+        )}
+        {(releasePending || modelsStored === false) && usage !== null && usage > APP_ONLY_STORAGE_BYTES && (
           <li className="flex items-center gap-2 text-[var(--md-sys-color-on-surface-variant)]">
             <MaterialSymbol name="restart_alt" size={20} className="text-[var(--md-sys-color-primary)]" />
             <span>{m.storagePending}</span>

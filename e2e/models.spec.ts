@@ -57,6 +57,7 @@ test.describe('downloaded models on /tools', () => {
     const names = await page.evaluate(() => caches.keys());
     for (const name of ['assistant-model-v1', 'embedding-model-v1', 'laya-model-v1', 'ort-wasm']) expect(names).not.toContain(name);
     expect(names).toContain('workbox-precache-v2-test');
+    await expect(card).toContainText('No model is stored. What remains is the website itself');
     expect(await page.evaluate(() => localStorage.getItem('beligh-assistant-model'))).toBeNull();
     expect(await page.evaluate(() => localStorage.getItem('beligh-theme-probe'))).toBe('kept');
   });
@@ -87,6 +88,18 @@ test.describe('downloaded models on /tools', () => {
 
     await card.getByRole('button', { name: 'Hide storage details' }).click();
     await expect(details).toHaveCount(0);
+  });
+
+  test('does not call leftover space the website itself when it is over the app-only size', async ({ page }) => {
+    // A reload after a delete: the model caches are empty, but the browser still counts 2.3 GB.
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator.storage, 'estimate', { value: async () => ({ usage: 2.3e9, quota: 1e11 }) });
+    });
+    await page.goto('/tools');
+    const card = page.getByRole('region', { name: 'Downloaded models' });
+    await expect(card).toContainText('This site uses 2.3 GB');
+    await expect(card).toContainText('still counted until you restart the browser');
+    await expect(card).not.toContainText('What remains is the website itself');
   });
 
   test('says when the browser has not given the space back yet', async ({ page }) => {

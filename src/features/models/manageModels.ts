@@ -135,6 +135,19 @@ export async function describeStoredModels(): Promise<StoredModel[]> {
  */
 export const APP_ONLY_STORAGE_BYTES = 150e6;
 
+/** Whether any model cache (MODEL_CACHE_NAMES) holds files, from cache keys only; null without Cache Storage. */
+export async function hasStoredModels(): Promise<boolean | null> {
+  if (typeof caches === 'undefined') return null;
+  try {
+    const counts = await Promise.all(
+      MODEL_CACHE_NAMES.map(async (name) => ((await caches.has(name)) ? (await (await caches.open(name)).keys()).length : 0)),
+    );
+    return counts.some((count) => count > 0);
+  } catch {
+    return null;
+  }
+}
+
 /** Bytes this site stores (all storage, models included), when the browser can tell. */
 export async function storageUsed(): Promise<number | null> {
   try {
